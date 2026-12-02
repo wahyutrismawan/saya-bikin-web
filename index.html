@@ -1,0 +1,4137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPID Kemnaker — Portal Informasi Publik Kementerian Ketenagakerjaan RI</title>
+  <meta name="description" content="Portal resmi Pejabat Pengelola Informasi dan Dokumentasi (PPID) Kementerian Ketenagakerjaan Republik Indonesia. Ajukan permohonan, cek status, dan akses data informasi publik secara transparan." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter with graceful system-ui fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & TOKENS — PPID KEMNAKER (INSTITUTIONAL BLUE #14426D)
+       ========================================================================== */
+    :root {
+      --blue-brand: #14426D;
+      --blue-deep: #0D2D4C;
+      --blue-mid: #1C5D99;
+      --blue-soft: #EDF4FA;
+      --blue-tint: #E1EDF8;
+
+      --teal: #0A8577;
+      --teal-dark: #076A5E;
+      --teal-deeper: #055249;
+      --teal-tint: #E3F5F2;
+
+      --emerald: #00A870;
+      --emerald-tint: #E6F8F1;
+      --crimson: #E11D48;
+      --crimson-tint: #FFF1F2;
+      --crimson-border: #FECDD3;
+
+      --yellow: #FFC933;
+      --amber-tint: #FFFBEB;
+      --amber-border: #FDE68A;
+      --amber-text: #B45309;
+
+      --bg-light: #F6F8FB;
+      --white: #FFFFFF;
+      --border: #DCE4EE;
+      --text-body: #475467;
+      --text-muted: #667085;
+      --youtube-red: #DC2626;
+
+      --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --container-max: 1200px;
+      --section-py: 88px;
+      --section-py-mobile: 56px;
+
+      --radius-btn: 12px;
+      --radius-card: 20px;
+      --radius-spotlight: 24px;
+      --radius-icon: 12px;
+
+      --shadow-sm: 0 2px 8px rgba(13, 45, 76, 0.05);
+      --shadow-card-hover: 0 18px 36px -14px rgba(13, 45, 76, 0.16);
+      --shadow-float: 0 16px 36px -10px rgba(13, 45, 76, 0.28);
+      --shadow-modal: 0 28px 64px -16px rgba(13, 45, 76, 0.36);
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* CRITICAL: overflow-x: clip preserves sticky Navbar while preventing horizontal scrollbars */
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--text-body);
+      background-color: var(--white);
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .Tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 2.5px solid var(--blue-mid);
+      outline-offset: 2px;
+    }
+
+    .SkipLink {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      z-index: 2000;
+      background: var(--blue-deep);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .SkipLink:focus {
+      left: 16px;
+    }
+
+    /* ==========================================================================
+       2. SCROLL PROGRESS BAR & SAFE DIRECTIONAL REVEAL SYSTEM
+       CRITICAL: Default opacity is ALWAYS 1. Hidden state is ONLY applied by JS
+       to below-the-fold elements inside DOMContentLoaded, with fail-safe timers.
+       ========================================================================== */
+    .ScrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 1500;
+      background: transparent;
+      pointer-events: none;
+    }
+    .ScrollProgress__bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-brand) 0%, var(--teal) 100%);
+      transition: width 0.08s linear;
+    }
+
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    /* Applied strictly via JS to below-fold elements only */
+    [data-reveal].is-below-fold {
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    [data-reveal="left"].is-below-fold {
+      transform: translate3d(-36px, 0, 0);
+    }
+    [data-reveal="right"].is-below-fold {
+      transform: translate3d(36px, 0, 0);
+    }
+    [data-reveal="up"].is-below-fold {
+      transform: translate3d(0, 28px, 0);
+    }
+    [data-reveal="scale-up"].is-below-fold {
+      transform: translate3d(0, 24px, 0) scale(0.97);
+    }
+    [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal],
+      [data-reveal].is-below-fold {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. LAYOUT PRIMITIVES (1200px CONTAINER, 12-COLUMN GRID, TYPOGRAPHY)
+       ========================================================================== */
+    .Container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .Section {
+      padding-block: var(--section-py);
+      overflow-x: clip;
+    }
+    .Section--white { background-color: var(--white); }
+    .Section--light { background-color: var(--bg-light); }
+
+    .Grid12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .HeadingH1 {
+      font-family: var(--font-heading);
+      font-size: 52px;
+      line-height: 60px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--blue-deep);
+      margin: 0;
+    }
+
+    .HeadingH2 {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      line-height: 44px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--blue-deep);
+      margin: 0;
+    }
+
+    .HeadingH3 {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      line-height: 26px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--blue-deep);
+      margin: 0;
+    }
+
+    .SectionHeader {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px auto;
+    }
+    .SectionHeader__bar {
+      width: 52px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: var(--yellow);
+      margin: 14px auto 0 auto;
+    }
+    .SectionHeader__sub {
+      margin: 14px 0 0 0;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--text-body);
+    }
+
+    /* ==========================================================================
+       4. REUSABLE COMPONENTS (BUTTONS, CHIPS, CARDS, ICON TILES)
+       ========================================================================== */
+    .Btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--transition-fast), color var(--transition-fast),
+                  border-color var(--transition-fast), transform var(--transition-fast),
+                  box-shadow var(--transition-fast);
+    }
+    .Btn:active {
+      transform: scale(0.98);
+    }
+
+    .Btn--primary {
+      background-color: var(--teal);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(10, 133, 119, 0.22);
+    }
+    .Btn--primary:hover {
+      background-color: var(--teal-dark);
+      box-shadow: 0 8px 18px rgba(10, 133, 119, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .Btn--brand {
+      background-color: var(--blue-brand);
+      color: var(--white);
+    }
+    .Btn--brand:hover {
+      background-color: var(--blue-deep);
+      transform: translateY(-1px);
+    }
+
+    .Btn--outline {
+      background-color: var(--white);
+      color: var(--blue-brand);
+      border-color: var(--blue-brand);
+    }
+    .Btn--outline:hover {
+      background-color: var(--blue-brand);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .Btn--softOutline {
+      background-color: var(--white);
+      color: var(--blue-brand);
+      border-color: var(--border);
+    }
+    .Btn--softOutline:hover {
+      background-color: var(--blue-soft);
+      border-color: var(--blue-brand);
+      transform: translateY(-1px);
+    }
+
+    .Btn--sm {
+      min-height: 44px;
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .Chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .Chip--blue {
+      background-color: var(--blue-tint);
+      color: var(--blue-brand);
+      border: 1px solid #C6DBEE;
+    }
+    .Chip--teal {
+      background-color: var(--teal-tint);
+      color: var(--teal-dark);
+    }
+    .Chip--yellow {
+      background-color: rgba(255, 201, 51, 0.16);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 201, 51, 0.45);
+    }
+    .Chip--youtube {
+      background-color: var(--youtube-red);
+      color: var(--white);
+      font-size: 11px;
+      padding: 3px 9px;
+    }
+
+    .Card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease-out-expo),
+                  box-shadow 0.25s var(--ease-out-expo),
+                  border-color 0.25s ease;
+    }
+    .Card--interactive:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: #B4CBE0;
+    }
+
+    .IconTile {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-icon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .IconTile--brand { background-color: var(--blue-brand); color: var(--white); }
+    .IconTile--teal { background-color: var(--teal); color: var(--white); }
+    .IconTile--midBlue { background-color: var(--blue-mid); color: var(--white); }
+    .IconTile--softBlue { background-color: var(--blue-tint); color: var(--blue-brand); }
+    .IconTile--softTeal { background-color: var(--teal-tint); color: var(--teal-dark); }
+    .IconTile--softAmber { background-color: var(--amber-tint); color: var(--amber-text); border: 1px solid var(--amber-border); }
+
+    /* ==========================================================================
+       5. SECTION 1: TOP BAR (#0D2D4C)
+       ========================================================================== */
+    .TopBar {
+      background-color: var(--blue-deep);
+      color: var(--white);
+      font-size: 13px;
+      line-height: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .TopBar__inner {
+      min-height: 42px;
+      padding-block: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .TopBar__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--yellow);
+      color: var(--blue-deep);
+      font-family: var(--font-heading);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .TopBar__badge:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       6. SECTION 2: STICKY NAVBAR
+       ========================================================================== */
+    .Navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease;
+    }
+    .Navbar.is-scrolled {
+      box-shadow: 0 10px 28px -12px rgba(13, 45, 76, 0.16);
+    }
+    .Navbar__inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .Navbar__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+    }
+    .Navbar__brandTitle {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 18px;
+      line-height: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--blue-deep);
+    }
+    .Navbar__brandSub {
+      display: block;
+      font-size: 11.5px;
+      line-height: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .Navbar__menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .NavItem {
+      position: relative;
+    }
+    .NavItem__trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--blue-deep);
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .NavItem__trigger:hover,
+    .NavItem.is-open .NavItem__trigger {
+      background-color: var(--blue-soft);
+      color: var(--blue-brand);
+    }
+    .NavItem__chevron {
+      transition: transform 0.2s ease;
+    }
+    .NavItem.is-open .NavItem__chevron {
+      transform: rotate(180deg);
+    }
+
+    .NavItem__dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 280px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: var(--shadow-float);
+      display: none;
+      z-index: 1050;
+    }
+    .NavItem.is-open .NavItem__dropdown {
+      display: block;
+    }
+    .NavItem__link {
+      width: 100%;
+      display: block;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .NavItem__link:hover {
+      background-color: var(--blue-soft);
+    }
+    .NavItem__linkTitle {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+    .NavItem__linkDesc {
+      display: block;
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .Navbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .Navbar__mobileToggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--blue-deep);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .MobileNav {
+      display: none;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px 24px 24px;
+    }
+    .MobileNav.is-open {
+      display: block;
+    }
+    .MobileNav__group {
+      padding-block: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .MobileNav__label {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-brand);
+      margin-bottom: 6px;
+    }
+    .MobileNav__links {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .MobileNav__item {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--blue-deep);
+      cursor: pointer;
+    }
+    .MobileNav__item:hover {
+      background: var(--blue-soft);
+    }
+
+    /* ==========================================================================
+       7. SECTION 3: HERO (ARCHITECTURAL GRID + SPOTLIGHT CARD)
+       ========================================================================== */
+    .Hero {
+      position: relative;
+      background-color: var(--blue-soft);
+      /* Subtle crisp architectural blueprint lines — zero blurry AI blobs */
+      background-image:
+        linear-gradient(to right, rgba(20, 66, 109, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 66, 109, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      border-bottom: 1px solid var(--border);
+      padding-block: 72px 84px;
+    }
+    .Hero__grid {
+      align-items: center;
+    }
+    .Hero__left {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .Hero__right {
+      grid-column: span 5;
+    }
+    .Hero__subtext {
+      margin: 0;
+      font-size: 17px;
+      line-height: 28px;
+      color: var(--text-body);
+      max-width: 580px;
+    }
+
+    /* Pill Search Bar with Live Dropdown */
+    .HeroSearch {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      margin-top: 4px;
+    }
+    .HeroSearch__bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1.5px solid #C8D7E6;
+      border-radius: 9999px;
+      padding: 6px 6px 6px 18px;
+      box-shadow: 0 8px 24px -10px rgba(13, 45, 76, 0.12);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .HeroSearch__bar:focus-within {
+      border-color: var(--blue-brand);
+      box-shadow: 0 0 0 4px rgba(20, 66, 109, 0.1);
+    }
+    .HeroSearch__input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--blue-deep);
+      padding: 8px 0;
+    }
+    .HeroSearch__input::placeholder {
+      color: var(--text-muted);
+    }
+    .HeroSearch__btn {
+      min-height: 44px;
+      padding: 10px 24px;
+      border-radius: 9999px;
+      border: none;
+      background-color: var(--teal);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+    .HeroSearch__btn:hover {
+      background-color: var(--teal-dark);
+    }
+
+    .HeroSearch__results {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-float);
+      padding: 8px;
+      z-index: 200;
+      display: none;
+    }
+    .HeroSearch__results.is-open {
+      display: block;
+    }
+    .SearchResultItem {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .SearchResultItem:hover {
+      background: var(--blue-soft);
+    }
+
+    .Hero__ctaRow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    /* Deep Institutional Blue Highlight Card (24px radius) */
+    .SpotlightCard {
+      position: relative;
+      background: linear-gradient(145deg, var(--blue-brand) 0%, var(--blue-deep) 100%);
+      color: var(--white);
+      border-radius: var(--radius-spotlight);
+      border-top: 4px solid var(--yellow);
+      padding: 36px 32px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px -18px rgba(13, 45, 76, 0.42);
+    }
+    .SpotlightCard__pattern {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 180px;
+      height: 180px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .SpotlightCard__body {
+      position: relative;
+      z-index: 2;
+    }
+    .SpotlightCard__title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      margin: 18px 0 14px 0;
+    }
+    .SpotlightCard__date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--emerald);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      margin-bottom: 22px;
+    }
+    .SpotlightCard__quote {
+      margin: 0 0 26px 0;
+      padding-left: 16px;
+      border-left: 3px solid var(--yellow);
+      font-size: 16px;
+      line-height: 26px;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+    .SpotlightCard__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--yellow);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: gap 0.2s ease;
+    }
+    .SpotlightCard__link:hover {
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       8. SECTION 4: PRIMARY ACTIONS (2 LARGE HORIZONTAL CARDS)
+       ========================================================================== */
+    .PrimaryActions {
+      padding-block: 56px;
+    }
+    .ActionCard {
+      grid-column: span 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 30px;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
+    .ActionCard__left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+    .ActionCard__desc {
+      margin: 6px 0 0 0;
+      font-size: 14.5px;
+      line-height: 22px;
+      color: var(--text-body);
+    }
+    .ActionCard__arrow {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background-color: var(--blue-soft);
+      color: var(--blue-brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .ActionCard:hover .ActionCard__arrow {
+      background-color: var(--teal);
+      color: var(--white);
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       9. SECTION 5: LAYANAN INFORMASI PUBLIK (6 EQUAL CARDS)
+       ========================================================================== */
+    .ServicesGrid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .ServiceCard {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px 18px;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
+    .ServiceCard__title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin: 16px 0 6px 0;
+    }
+    .ServiceCard__desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 20px;
+      color: var(--text-body);
+    }
+    .ServiceCard__cue {
+      margin-top: auto;
+      padding-top: 14px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-brand);
+    }
+
+    /* ==========================================================================
+       10. SECTION 6: SUB-LANDING RINGKASAN PERMOHONAN INFORMASI PUBLIK
+       ========================================================================== */
+    .StatsHeader {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .StatsHeader__rule {
+      width: 56px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: var(--blue-brand);
+      margin-top: 12px;
+    }
+    .StatsHeader__sub {
+      margin: 14px 0 0 0;
+      max-width: 600px;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--text-body);
+    }
+    .StatsHeader__pillBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--blue-brand);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .StatsHeader__pillBtn:hover {
+      background-color: var(--blue-soft);
+      border-color: var(--blue-brand);
+      transform: translateY(-1px);
+    }
+
+    .StatsCard {
+      grid-column: span 4;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .StatsCard__head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .StatsCard__title {
+      font-family: var(--font-heading);
+      font-size: 17px;
+      line-height: 23px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--blue-deep);
+      margin: 0 0 4px 0;
+    }
+    .StatsCard__sub {
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Animated 12-Month Vertical Bar Chart */
+    .ChartHelper {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0 0 14px 0;
+    }
+    .ChartWrap {
+      position: relative;
+      display: flex;
+      gap: 8px;
+      height: 204px;
+      padding-top: 10px;
+      margin-bottom: 22px;
+    }
+    .ChartYAxis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+      min-width: 22px;
+      user-select: none;
+    }
+    .ChartPlot {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .ChartGridlines {
+      position: absolute;
+      inset: 0 0 24px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .ChartGridlines span {
+      display: block;
+      width: 100%;
+      border-top: 1px dashed #E2EAF2;
+    }
+    .ChartGridlines span:last-child {
+      border-top-style: solid;
+      border-top-color: var(--border);
+    }
+    .ChartBars {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      align-items: end;
+      padding-bottom: 24px;
+    }
+    .ChartBarCol {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      cursor: pointer;
+      outline: none;
+    }
+    .ChartBarTrack {
+      width: 100%;
+      max-width: 15px;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .ChartBarFill {
+      width: 100%;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, var(--blue-mid) 0%, var(--blue-brand) 100%);
+      transition: height 0.9s var(--ease-out-expo), filter 0.18s ease, transform 0.18s ease;
+    }
+    .ChartBarFill--zero {
+      background: #DCE4EE;
+    }
+    .ChartBarCol:hover .ChartBarFill,
+    .ChartBarCol:focus-visible .ChartBarFill {
+      filter: brightness(1.18);
+      transform: scaleX(1.14);
+    }
+    .ChartBarLabel {
+      position: absolute;
+      bottom: -22px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .ChartTooltip {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+      background: var(--blue-deep);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      box-shadow: 0 10px 22px -6px rgba(13, 45, 76, 0.36);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .ChartTooltip.is-visible {
+      opacity: 1;
+      transform: translate(-50%, -10px);
+    }
+
+    .MiniStatRow {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: auto;
+    }
+    .MiniStatTile {
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+    .MiniStatTile--blue {
+      background: var(--blue-soft);
+      border-color: #CCE0F2;
+    }
+    .MiniStatTile--amber {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+    }
+    .MiniStatTile__num {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 800;
+    }
+    .MiniStatTile__label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+
+    /* Card 2: Status Banners & Alasan Penolakan */
+    .StatusStack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .StatusBanner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      color: var(--white);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .StatusBanner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(13, 45, 76, 0.32);
+    }
+    .StatusBanner--emerald { background-color: var(--emerald); }
+    .StatusBanner--blue { background-color: var(--blue-brand); }
+    .StatusBanner--crimson { background-color: var(--crimson); }
+    .StatusBanner__left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .StatusBanner__icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .StatusBanner__label {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .StatusBanner__num {
+      font-family: var(--font-heading);
+      font-size: 26px;
+      line-height: 30px;
+      font-weight: 800;
+    }
+
+    .RejectBox {
+      margin-top: auto;
+      background-color: var(--crimson-tint);
+      border: 1px solid var(--crimson-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .RejectBox__title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 10px 0;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    .RejectBox__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .RejectBox__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--text-body);
+    }
+    .RejectBox__count {
+      font-weight: 800;
+      color: var(--blue-deep);
+      flex-shrink: 0;
+    }
+
+    /* Card 3: Kategori Pemohon & SLA Banner */
+    .CatStack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .CatRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid #E5ECF5;
+      background: #FAFBFD;
+    }
+    .CatRow__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .CatRow__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .CatRow__label {
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+    .CatRow__pill {
+      min-width: 54px;
+      text-align: center;
+      padding: 6px 12px;
+      border-radius: 10px;
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .SlaDivider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 4px 0 16px 0;
+    }
+    .SlaBanner {
+      background-color: var(--emerald);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      box-shadow: 0 12px 24px -10px rgba(0, 168, 112, 0.45);
+    }
+
+    /* ==========================================================================
+       11. SECTION 7: KONTEN INFORMASI (3 EQUAL CARDS)
+       ========================================================================== */
+    .ContentCard {
+      grid-column: span 4;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ContentCard__media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--blue-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    .ContentCard__media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+    .ContentCard:hover .ContentCard__media svg {
+      transform: scale(1.03);
+    }
+    .ContentCard__playBtn {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 60px;
+      height: 60px;
+      border-radius: 9999px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      background: rgba(13, 45, 76, 0.85);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .ContentCard:hover .ContentCard__playBtn {
+      transform: scale(1.08);
+      background-color: var(--teal);
+    }
+    .ContentCard__body {
+      padding: 22px 24px 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ContentCard__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+    .ContentCard__link:hover {
+      color: var(--teal-dark);
+    }
+
+    /* ==========================================================================
+       12. SECTION 8: BERITA KEMNAKER (4 NEWS CARDS)
+       ========================================================================== */
+    .NewsCard {
+      grid-column: span 3;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .NewsCard__media {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--blue-soft);
+    }
+    .NewsCard__media svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+    .NewsCard:hover .NewsCard__media svg {
+      transform: scale(1.04);
+    }
+    .NewsCard__body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .NewsCard__title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      line-height: 23px;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .NewsCard__date {
+      margin-top: auto;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .NewsFooterCta {
+      text-align: center;
+      margin-top: 38px;
+    }
+
+    /* ==========================================================================
+       13. SECTION 9: MEDIA SOSIAL & GPR KOMDIGI (2 EQUAL COLUMNS)
+       ========================================================================== */
+    .MediaCol {
+      grid-column: span 6;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .MediaCol__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .InstaCard {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-light);
+    }
+    .InstaCard__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .InstaCard__handle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--blue-deep);
+    }
+    .InstaCard__caption {
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 21px;
+      background: var(--white);
+      color: var(--text-body);
+    }
+    .YoutubeGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .YoutubeCard {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--white);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .YoutubeCard:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .YoutubeCard__thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .YoutubeCard__badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+    }
+    .YoutubeCard__title {
+      padding: 10px 12px;
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      line-height: 19px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin: 0;
+    }
+
+    /* GPR Komdigi 5 Articles List (No scrollbar) */
+    .GprList {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .GprItem {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-light);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .GprItem:hover {
+      background: var(--blue-soft);
+      border-color: #B4CBE0;
+    }
+    .GprItem__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--blue-brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .GprItem__label {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal-dark);
+      margin-bottom: 3px;
+    }
+    .GprItem__title {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      line-height: 21px;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+    .GprItem__date {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       14. SECTION 10: FOOTER (#0D2D4C)
+       ========================================================================== */
+    .Footer {
+      background-color: var(--blue-deep);
+      color: rgba(255, 255, 255, 0.85);
+      padding-top: 72px;
+      padding-bottom: 36px;
+    }
+    .Footer__brandCol {
+      grid-column: span 4;
+    }
+    .Footer__navCol {
+      grid-column: span 2;
+    }
+    .Footer__heading {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+      margin: 0 0 16px 0;
+    }
+    .Footer__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .Footer__link {
+      font-size: 14px;
+      line-height: 21px;
+      color: rgba(255, 255, 255, 0.78);
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .Footer__link:hover {
+      color: var(--yellow);
+    }
+    .Footer__socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .SocialIconBtn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    .SocialIconBtn:hover {
+      background: var(--teal);
+      transform: translateY(-2px);
+    }
+    .Footer__bottom {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ==========================================================================
+       15. FLOATING ACTION BUTTONS & QUICK-HELP POPOVER (BOTTOM RIGHT)
+       ========================================================================== */
+    .FloatingDock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .FloatBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .FloatBtn:hover {
+      transform: translateY(-2px);
+    }
+    .FloatBtn--survey {
+      background-color: var(--blue-brand);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 201, 51, 0.65);
+    }
+    .FloatBtn--survey:hover {
+      background-color: var(--blue-deep);
+    }
+    .FloatBtn--help {
+      background-color: var(--teal);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+    .FloatBtn--help:hover {
+      background-color: var(--teal-dark);
+    }
+
+    .HelpPopover {
+      position: fixed;
+      right: 22px;
+      bottom: 136px;
+      width: min(330px, calc(100vw - 32px));
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      z-index: 1250;
+      display: none;
+    }
+    .HelpPopover.is-open {
+      display: block;
+    }
+    .HelpPopover__head {
+      background: var(--blue-brand);
+      color: var(--white);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .HelpPopover__body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .HelpItem {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 19px;
+    }
+
+    /* ==========================================================================
+       16. MODALS (GENERAL SERVICE MODAL & SKM SURVEY 3-TAB POPUP)
+       ========================================================================== */
+    .ModalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1400;
+      background: rgba(13, 45, 76, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .ModalBackdrop.is-open {
+      display: flex;
+    }
+    .ModalDialog {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ModalDialog--wide {
+      max-width: 740px;
+    }
+    .ModalDialog__head {
+      padding: 20px 24px;
+      background: var(--blue-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .ModalDialog__close {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--blue-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ModalDialog__close:hover {
+      background: var(--blue-deep);
+      color: var(--white);
+    }
+    .ModalDialog__body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    /* Form Controls inside Modals */
+    .FormGroup {
+      margin-bottom: 16px;
+    }
+    .FormLabel {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 6px;
+    }
+    .FormControl {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: var(--blue-deep);
+      background: var(--white);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .FormControl:focus {
+      outline: none;
+      border-color: var(--blue-brand);
+      box-shadow: 0 0 0 3px rgba(20, 66, 109, 0.12);
+    }
+    .FormAlert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .FormAlert.is-visible { display: block; }
+    .FormAlert--error {
+      background: var(--crimson-tint);
+      border: 1px solid var(--crimson-border);
+      color: var(--crimson);
+    }
+    .FormAlert--success {
+      background: var(--emerald-tint);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+
+    /* SKM Survey Tabs & Radio Questions */
+    .SurveyTabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .SurveyTabBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-light);
+      color: var(--text-body);
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .SurveyTabBtn.is-active {
+      background: var(--blue-brand);
+      border-color: var(--blue-brand);
+      color: var(--white);
+    }
+    .SurveyPanel {
+      display: none;
+    }
+    .SurveyPanel.is-active {
+      display: block;
+    }
+    .QuestionCard {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--bg-light);
+      margin-bottom: 14px;
+    }
+    .QuestionCard__text {
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      line-height: 21px;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin: 0 0 12px 0;
+    }
+    .RadioGrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .RadioOption {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--blue-deep);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .RadioOption:has(input:checked) {
+      border-color: var(--teal);
+      background: var(--teal-tint);
+      color: var(--teal-deeper);
+    }
+    .RadioOption input {
+      accent-color: var(--teal);
+      width: 17px;
+      height: 17px;
+      margin: 0;
+    }
+
+    .IkmBarTrack {
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: var(--blue-soft);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .IkmBarFill {
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--blue-brand), var(--teal));
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE BREAKPOINTS (TABLET <= 1024px, MOBILE <= 640px)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .Navbar__menu,
+      .Navbar__ctaDesktop {
+        display: none;
+      }
+      .Navbar__mobileToggle {
+        display: inline-flex;
+      }
+      .Hero__left,
+      .Hero__right {
+        grid-column: span 12;
+      }
+      .HeadingH1 {
+        font-size: 40px;
+        line-height: 48px;
+      }
+      .ActionCard {
+        grid-column: span 12;
+      }
+      .ServicesGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .StatsCard {
+        grid-column: span 12;
+      }
+      .ContentCard {
+        grid-column: span 12;
+      }
+      .NewsCard {
+        grid-column: span 6;
+      }
+      .MediaCol {
+        grid-column: span 12;
+      }
+      .Footer__brandCol {
+        grid-column: span 12;
+      }
+      .Footer__navCol {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .Container {
+        padding-inline: 16px;
+      }
+      .Section {
+        padding-block: var(--section-py-mobile);
+      }
+      .Hero {
+        padding-block: 44px 56px;
+      }
+      .HeadingH1 {
+        font-size: 32px;
+        line-height: 40px;
+      }
+      .HeadingH2 {
+        font-size: 26px;
+        line-height: 34px;
+      }
+      .HeroSearch__bar {
+        flex-wrap: wrap;
+        border-radius: 16px;
+        padding: 10px 12px;
+      }
+      .HeroSearch__btn {
+        width: 100%;
+      }
+      .ServicesGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .NewsCard {
+        grid-column: span 12;
+      }
+      .YoutubeGrid,
+      .RadioGrid {
+        grid-template-columns: 1fr;
+      }
+      .Footer__navCol {
+        grid-column: span 12;
+      }
+      .ActionCard {
+        padding: 20px;
+      }
+      .FloatingDock {
+        right: 14px;
+        bottom: 14px;
+      }
+      .FloatBtn {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="SkipLink">Langsung ke konten utama</a>
+
+  <!-- Top 3px Scroll Reading Progress Bar -->
+  <div class="ScrollProgress" aria-hidden="true">
+    <div class="ScrollProgress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 1: TOP BAR (#0D2D4C)
+       ======================================================================== -->
+  <div class="TopBar" role="region" aria-label="Pengumuman MagangHub">
+    <div class="Container TopBar__inner">
+      <span>Temukan tempat magang terbaik favoritmu, raih pengalaman berharga!</span>
+      <a href="#berita" class="TopBar__badge" aria-label="Buka informasi MagangHub Kemnaker">
+        MagangHub
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SECTION 2: STICKY NAVBAR
+       ======================================================================== -->
+  <header class="Navbar" id="mainNavbar">
+    <div class="Container Navbar__inner">
+      <!-- Brand Logo (Crisp Inline Geometric Kemnaker Emblem in #14426D) -->
+      <a href="#" class="Navbar__brand" aria-label="Beranda PPID Kemnaker">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="42" height="42" rx="10" fill="#14426D"/>
+          <g transform="translate(21 21) rotate(45)">
+            <rect x="-10" y="-10" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+            <rect x="-2.75" y="-10" width="5.5" height="5.5" rx="1" fill="#FFFFFF" fill-opacity="0.86"/>
+            <rect x="4.5" y="-10" width="5.5" height="5.5" rx="1" fill="#FFC933"/>
+            <rect x="-10" y="-2.75" width="5.5" height="5.5" rx="1" fill="#FFFFFF" fill-opacity="0.86"/>
+            <rect x="-2.75" y="-2.75" width="5.5" height="5.5" rx="1" fill="#0A8577"/>
+            <rect x="4.5" y="-2.75" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+            <rect x="-10" y="4.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+            <rect x="-2.75" y="4.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF" fill-opacity="0.86"/>
+            <rect x="4.5" y="4.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+          </g>
+        </svg>
+        <div>
+          <span class="Navbar__brandTitle">PPID Kemnaker</span>
+          <span class="Navbar__brandSub">Kementerian Ketenagakerjaan RI</span>
+        </div>
+      </a>
+
+      <!-- Center Dropdown Navigation -->
+      <nav aria-label="Navigasi Utama PPID Kemnaker">
+        <ul class="Navbar__menu">
+          <li class="NavItem">
+            <button type="button" class="NavItem__trigger" aria-expanded="false" aria-haspopup="true">
+              Profil
+              <svg class="NavItem__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="NavItem__dropdown" role="menu">
+              <a href="#layanan" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Profil Singkat PPID</span>
+                <span class="NavItem__linkDesc">Tugas, fungsi, dan wewenang PPID Kemnaker</span>
+              </a>
+              <a href="#layanan" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Struktur Organisasi</span>
+                <span class="NavItem__linkDesc">PPID Utama dan PPID Pelaksana Unit Kerja</span>
+              </a>
+              <a href="#layanan" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Visi, Misi &amp; Maklumat Layanan</span>
+                <span class="NavItem__linkDesc">Komitmen keterbukaan informasi publik</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="NavItem">
+            <button type="button" class="NavItem__trigger" aria-expanded="false" aria-haspopup="true">
+              Informasi Publik
+              <svg class="NavItem__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="NavItem__dropdown" role="menu">
+              <a href="#layanan" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Informasi Berkala</span>
+                <span class="NavItem__linkDesc">Pasal 9 UU KIP — Profil, program, &amp; laporan keuangan</span>
+              </a>
+              <a href="#layanan" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Informasi Serta Merta</span>
+                <span class="NavItem__linkDesc">Pasal 10 UU KIP — Informasi mendesak hajat hidup</span>
+              </a>
+              <a href="#layanan" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Informasi Tersedia Setiap Saat</span>
+                <span class="NavItem__linkDesc">Pasal 11 UU KIP — DIP, regulasi, &amp; perjanjian kerja</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="NavItem">
+            <button type="button" class="NavItem__trigger" aria-expanded="false" aria-haspopup="true">
+              Standar Layanan
+              <svg class="NavItem__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="NavItem__dropdown" role="menu">
+              <button type="button" class="NavItem__link" role="menuitem" data-open-modal="permohonan">
+                <span class="NavItem__linkTitle">Tata Cara Permohonan Informasi</span>
+                <span class="NavItem__linkDesc">Alur pengajuan, waktu layanan, dan biaya (Gratis)</span>
+              </button>
+              <button type="button" class="NavItem__link" role="menuitem" data-open-modal="keberatan">
+                <span class="NavItem__linkTitle">Prosedur Pengajuan Keberatan</span>
+                <span class="NavItem__linkDesc">Mekanisme keberatan sesuai Pasal 35 UU KIP</span>
+              </button>
+              <button type="button" class="NavItem__link" role="menuitem" data-open-survey="identitas">
+                <span class="NavItem__linkTitle">Survei Kepuasan Masyarakat (SKM)</span>
+                <span class="NavItem__linkDesc">Isi kuesioner kepuasan layanan PPID Kemnaker</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="NavItem">
+            <button type="button" class="NavItem__trigger" aria-expanded="false" aria-haspopup="true">
+              Laporan
+              <svg class="NavItem__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="NavItem__dropdown" role="menu">
+              <a href="#ringkasan-statistik" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Ringkasan Statistik 2026</span>
+                <span class="NavItem__linkDesc">Grafik bulanan, status penyelesaian, &amp; SLA</span>
+              </a>
+              <a href="#konten" class="NavItem__link" role="menuitem">
+                <span class="NavItem__linkTitle">Laporan Tahunan Layanan PPID</span>
+                <span class="NavItem__linkDesc">Rekapitulasi akses informasi publik resmi</span>
+              </a>
+              <button type="button" class="NavItem__link" role="menuitem" data-open-survey="ikm">
+                <span class="NavItem__linkTitle">Indeks Kepuasan Masyarakat (IKM)</span>
+                <span class="NavItem__linkDesc">Capaian nilai mutu pelayanan 2026 (91,40)</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right CTA & Mobile Menu Toggle -->
+      <div class="Navbar__actions">
+        <button type="button" class="Btn Btn--primary Btn--sm Navbar__ctaDesktop" data-open-modal="permohonan">
+          Permohonan Informasi
+        </button>
+        <button type="button" class="Navbar__mobileToggle" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <div class="MobileNav" id="mobileNavDrawer" aria-label="Navigasi Mobile">
+      <div class="MobileNav__group">
+        <div class="MobileNav__label">Navigasi Utama</div>
+        <div class="MobileNav__links">
+          <a href="#layanan" class="MobileNav__item">Profil &amp; Informasi Publik</a>
+          <a href="#ringkasan-statistik" class="MobileNav__item">Ringkasan Statistik 2026</a>
+          <a href="#konten" class="MobileNav__item">Konten Informasi</a>
+          <a href="#berita" class="MobileNav__item">Berita Kemnaker</a>
+          <a href="#media-gpr" class="MobileNav__item">Media Sosial &amp; GPR Komdigi</a>
+        </div>
+      </div>
+      <div class="MobileNav__group" style="border-bottom:none;">
+        <div class="MobileNav__label">Layanan Cepat</div>
+        <div class="MobileNav__links" style="gap:8px;margin-top:8px;">
+          <button type="button" class="Btn Btn--primary" style="width:100%;" data-open-modal="permohonan">Permohonan Informasi</button>
+          <button type="button" class="Btn Btn--outline" style="width:100%;" data-open-survey="identitas">Survei Kepuasan Masyarakat</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         SECTION 3: HERO (2 COLUMNS, ARCHITECTURAL GRID, SPOTLIGHT CARD)
+         ====================================================================== -->
+    <section class="Hero" aria-labelledby="hero-heading">
+      <div class="Container">
+        <div class="Grid12 Hero__grid">
+          <!-- Left Column -->
+          <div class="Hero__left" data-reveal="left">
+            <span class="Chip Chip--blue">PPID KEMENTERIAN KETENAGAKERJAAN RI</span>
+
+            <h1 id="hero-heading" class="HeadingH1">
+              Informasi publik ketenagakerjaan yang transparan dan mudah diakses
+            </h1>
+
+            <p class="Hero__subtext">
+              Ajukan permohonan, pantau status, dan temukan dokumen, data, serta laporan resmi Kementerian Ketenagakerjaan dalam satu tempat.
+            </p>
+
+            <!-- Interactive Pill Search Bar -->
+            <div class="HeroSearch" id="heroSearchWrap">
+              <form class="HeroSearch__bar" id="heroSearchForm" role="search" aria-label="Pencarian dokumen dan informasi publik">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input
+                  type="search"
+                  id="heroSearchInput"
+                  class="HeroSearch__input"
+                  placeholder="Cari dokumen, laporan, atau informasi publik…"
+                  aria-label="Cari dokumen, laporan, atau informasi publik"
+                  autocomplete="off"
+                />
+                <button type="submit" class="HeroSearch__btn">Cari</button>
+              </form>
+              <div class="HeroSearch__results" id="heroSearchResults" role="listbox" aria-label="Hasil pencarian cepat"></div>
+            </div>
+
+            <!-- Hero Action Buttons -->
+            <div class="Hero__ctaRow">
+              <button type="button" class="Btn Btn--primary" data-open-modal="permohonan">
+                Ajukan Permohonan
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="Btn Btn--outline" data-open-modal="cek-status">
+                Cek Status
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Deep Institutional Blue Spotlight Card -->
+          <div class="Hero__right" data-reveal="right">
+            <article class="SpotlightCard" aria-labelledby="spotlight-title">
+              <!-- Subtle Geometric Architectural Emblem Accent -->
+              <svg class="SpotlightCard__pattern" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="20" width="140" height="140" rx="18" stroke="#FFFFFF" stroke-width="1.5"/>
+                <rect x="46" y="46" width="88" height="88" rx="12" stroke="#FFC933" stroke-width="1.5"/>
+                <line x1="0" y1="90" x2="180" y2="90" stroke="#FFFFFF" stroke-width="1"/>
+                <line x1="90" y1="0" x2="90" y2="180" stroke="#FFFFFF" stroke-width="1"/>
+              </svg>
+
+              <div class="SpotlightCard__body">
+                <span class="Chip Chip--yellow">SOROTAN</span>
+
+                <h2 id="spotlight-title" class="SpotlightCard__title">Bulan K3 Nasional</h2>
+
+                <div class="SpotlightCard__date">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                  12 Januari – 12 Februari 2026
+                </div>
+
+                <blockquote class="SpotlightCard__quote">
+                  &ldquo;Membangun Ekosistem Pengelolaan K3 Nasional yang Profesional, Andal, dan Kolaboratif&rdquo;
+                </blockquote>
+
+                <button type="button" class="SpotlightCard__link" data-open-modal="sorotan-k3">
+                  Selengkapnya
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: PRIMARY ACTIONS (2 LARGE HORIZONTAL CARDS)
+         ====================================================================== -->
+    <section class="Section Section--white PrimaryActions" aria-label="Formulir Layanan Utama">
+      <div class="Container">
+        <div class="Grid12">
+          <!-- Left Action Card -->
+          <button type="button" class="Card Card--interactive ActionCard" data-open-modal="permohonan" data-reveal="left">
+            <div class="ActionCard__left">
+              <span class="IconTile IconTile--teal" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              </span>
+              <div>
+                <h2 class="HeadingH3">Form Permohonan Informasi Publik</h2>
+                <p class="ActionCard__desc">Ajukan permintaan data atau dokumen ketenagakerjaan secara daring dan terverifikasi.</p>
+              </div>
+            </div>
+            <span class="ActionCard__arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </button>
+
+          <!-- Right Action Card -->
+          <button type="button" class="Card Card--interactive ActionCard" data-open-modal="keberatan" data-reveal="right">
+            <div class="ActionCard__left">
+              <span class="IconTile IconTile--brand" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              </span>
+              <div>
+                <h2 class="HeadingH3">Form Keberatan Informasi Publik</h2>
+                <p class="ActionCard__desc">Sampaikan keberatan resmi atas layanan permohonan sesuai ketentuan Pasal 35 UU KIP.</p>
+              </div>
+            </div>
+            <span class="ActionCard__arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: LAYANAN INFORMASI PUBLIK (6 EQUAL CARDS)
+         ====================================================================== -->
+    <section id="layanan" class="Section Section--light" aria-labelledby="services-heading">
+      <div class="Container">
+        <div class="SectionHeader" data-reveal="up">
+          <h2 id="services-heading" class="HeadingH2">Layanan Informasi Publik</h2>
+          <div class="SectionHeader__bar" aria-hidden="true"></div>
+          <p class="SectionHeader__sub">Akses cepat ke layanan utama PPID Kemnaker</p>
+        </div>
+
+        <div class="ServicesGrid">
+          <!-- 1. Informasi Publik -->
+          <button type="button" class="Card Card--interactive ServiceCard" data-open-modal="info-publik" data-reveal="scale-up" style="--reveal-delay: 0ms;">
+            <span class="IconTile IconTile--brand" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </span>
+            <h3 class="ServiceCard__title">Informasi Publik</h3>
+            <p class="ServiceCard__desc">Daftar Informasi Publik berkala, serta merta, dan setiap saat.</p>
+            <span class="ServiceCard__cue">Akses DIP →</span>
+          </button>
+
+          <!-- 2. Periksa Permohonan -->
+          <button type="button" class="Card Card--interactive ServiceCard" data-open-modal="cek-status" data-reveal="scale-up" style="--reveal-delay: 60ms;">
+            <span class="IconTile IconTile--teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 2 2 4-4"/></svg>
+            </span>
+            <h3 class="ServiceCard__title">Periksa Permohonan</h3>
+            <p class="ServiceCard__desc">Lacak progres permohonan informasi dengan nomor registrasi.</p>
+            <span class="ServiceCard__cue">Lacak →</span>
+          </button>
+
+          <!-- 3. Periksa Keberatan -->
+          <button type="button" class="Card Card--interactive ServiceCard" data-open-modal="cek-status" data-reveal="scale-up" style="--reveal-delay: 120ms;">
+            <span class="IconTile IconTile--midBlue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <h3 class="ServiceCard__title">Periksa Keberatan</h3>
+            <p class="ServiceCard__desc">Pantau tindak lanjut dan keputusan atas pengajuan keberatan.</p>
+            <span class="ServiceCard__cue">Periksa →</span>
+          </button>
+
+          <!-- 4. Statistik Layanan (Anchors smoothly to #ringkasan-statistik) -->
+          <a href="#ringkasan-statistik" class="Card Card--interactive ServiceCard" data-reveal="scale-up" style="--reveal-delay: 180ms;">
+            <span class="IconTile IconTile--brand" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            </span>
+            <h3 class="ServiceCard__title">Statistik Layanan</h3>
+            <p class="ServiceCard__desc">Rekapitulasi data permohonan dan capaian SLA layanan PPID.</p>
+            <span class="ServiceCard__cue">Lihat Grafik →</span>
+          </a>
+
+          <!-- 5. Open Data -->
+          <button type="button" class="Card Card--interactive ServiceCard" data-open-modal="open-data" data-reveal="scale-up" style="--reveal-delay: 240ms;">
+            <span class="IconTile IconTile--teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </span>
+            <h3 class="ServiceCard__title">Open Data</h3>
+            <p class="ServiceCard__desc">Dataset terbuka ketenagakerjaan terintegrasi Satu Data RI.</p>
+            <span class="ServiceCard__cue">Jelajahi →</span>
+          </button>
+
+          <!-- 6. Kanal Pengaduan -->
+          <button type="button" class="Card Card--interactive ServiceCard" data-open-modal="pengaduan" data-reveal="scale-up" style="--reveal-delay: 300ms;">
+            <span class="IconTile IconTile--midBlue" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+            </span>
+            <h3 class="ServiceCard__title">Kanal Pengaduan</h3>
+            <p class="ServiceCard__desc">Sampaikan laporan aspirasi melalui SP4N-LAPOR! dan WBS.</p>
+            <span class="ServiceCard__cue">Sampaikan →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: SUB-LANDING PAGE — RINGKASAN PERMOHONAN INFORMASI PUBLIK
+         ====================================================================== -->
+    <section id="ringkasan-statistik" class="Section Section--white" aria-labelledby="stats-heading">
+      <div class="Container">
+        <div class="StatsHeader" data-reveal="up">
+          <div>
+            <h2 id="stats-heading" class="HeadingH2" style="text-transform:uppercase;">Ringkasan Permohonan Informasi Publik</h2>
+            <div class="StatsHeader__rule" aria-hidden="true"></div>
+            <p class="StatsHeader__sub">
+              Rekapitulasi permohonan informasi publik dan capaian kinerja pelayanan PPID Kementerian Ketenagakerjaan RI Tahun 2026.
+            </p>
+          </div>
+          <button type="button" class="StatsHeader__pillBtn" data-open-modal="detail-statistik">
+            Lihat Detail Statistik
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="Grid12">
+          <!-- CARD 1: STATISTIK PERMOHONAN (ANIMATED 12-MONTH BAR CHART + 2 TILES) -->
+          <article class="Card Card--interactive StatsCard" data-reveal="left" style="--reveal-delay: 0ms;">
+            <div class="StatsCard__head">
+              <h3 class="StatsCard__title">Statistik Permohonan</h3>
+              <div class="StatsCard__sub">Informasi ke PPID Kementerian Ketenagakerjaan RI</div>
+            </div>
+
+            <p class="ChartHelper">Arahkan kursor ke grafik batang untuk rincian</p>
+
+            <div class="ChartWrap" id="monthlyBarChart">
+              <div class="ChartTooltip Tabular" id="chartTooltip" role="status" aria-live="polite"></div>
+              <div class="ChartYAxis Tabular" aria-hidden="true">
+                <span>28</span>
+                <span>21</span>
+                <span>14</span>
+                <span>7</span>
+                <span>0</span>
+              </div>
+              <div class="ChartPlot">
+                <div class="ChartGridlines" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <!-- Fallback static heights rendered inline so chart is visible even before JS; JS animates from 0% -->
+                <div class="ChartBars" id="chartBarsContainer" role="img" aria-label="Grafik batang permohonan informasi bulanan tahun 2026 berjumlah 110 permohonan"></div>
+              </div>
+            </div>
+
+            <div class="MiniStatRow">
+              <div class="MiniStatTile MiniStatTile--blue">
+                <span class="MiniStatTile__num Tabular" style="color:var(--blue-brand);" data-count-to="110">110</span>
+                <span class="MiniStatTile__label">Total Permohonan</span>
+              </div>
+              <div class="MiniStatTile MiniStatTile--amber">
+                <span class="MiniStatTile__num Tabular" style="color:var(--amber-text);" data-count-to="3">3</span>
+                <span class="MiniStatTile__label">Total Keberatan</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: JUMLAH PERMINTAAN (3 STATUS BANNERS + ALASAN PENOLAKAN) -->
+          <article class="Card Card--interactive StatsCard" data-reveal="up" style="--reveal-delay: 100ms;">
+            <div class="StatsCard__head">
+              <h3 class="StatsCard__title">Jumlah Permintaan</h3>
+              <div class="StatsCard__sub">Status Akhir Penyelesaian</div>
+            </div>
+
+            <div class="StatusStack">
+              <div class="StatusBanner StatusBanner--emerald">
+                <div class="StatusBanner__left">
+                  <span class="StatusBanner__icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  </span>
+                  <span class="StatusBanner__label">Dikabulkan Seluruhnya</span>
+                </div>
+                <span class="StatusBanner__num Tabular" data-count-to="74">74</span>
+              </div>
+
+              <div class="StatusBanner StatusBanner--blue">
+                <div class="StatusBanner__left">
+                  <span class="StatusBanner__icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <span class="StatusBanner__label">Sedang Diproses</span>
+                </div>
+                <span class="StatusBanner__num Tabular" data-count-to="35">35</span>
+              </div>
+
+              <div class="StatusBanner StatusBanner--crimson">
+                <div class="StatusBanner__left">
+                  <span class="StatusBanner__icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                  </span>
+                  <span class="StatusBanner__label">Ditolak</span>
+                </div>
+                <span class="StatusBanner__num Tabular" data-count-to="1">1</span>
+              </div>
+            </div>
+
+            <div class="RejectBox">
+              <h4 class="RejectBox__title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                Alasan Penolakan
+              </h4>
+              <ul class="RejectBox__list">
+                <li class="RejectBox__item">
+                  <span>• Informasi tidak dikuasai/ di luar tanggung jawab</span>
+                  <span class="RejectBox__count Tabular">(<span data-count-to="1">1</span>)</span>
+                </li>
+                <li class="RejectBox__item">
+                  <span>• Permohonan tidak jelas</span>
+                  <span class="RejectBox__count Tabular">(<span data-count-to="0">0</span>)</span>
+                </li>
+                <li class="RejectBox__item">
+                  <span>• Permohonan berulang</span>
+                  <span class="RejectBox__count Tabular">(<span data-count-to="0">0</span>)</span>
+                </li>
+                <li class="RejectBox__item">
+                  <span>• Rincian permohonan tidak lengkap</span>
+                  <span class="RejectBox__count Tabular">(<span data-count-to="0">0</span>)</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- CARD 3: KATEGORI PEMOHON INFORMASI & SLA -->
+          <article class="Card Card--interactive StatsCard" data-reveal="right" style="--reveal-delay: 180ms;">
+            <div class="StatsCard__head">
+              <h3 class="StatsCard__title">Kategori</h3>
+              <div class="StatsCard__sub">Pemohon Informasi</div>
+            </div>
+
+            <div class="CatStack">
+              <div class="CatRow">
+                <div class="CatRow__left">
+                  <span class="CatRow__icon" style="background:var(--emerald-tint);color:var(--emerald);" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <span class="CatRow__label">Perorangan</span>
+                </div>
+                <span class="CatRow__pill Tabular" style="background:var(--emerald);" data-count-to="107">107</span>
+              </div>
+
+              <div class="CatRow">
+                <div class="CatRow__left">
+                  <span class="CatRow__icon" style="background:var(--blue-tint);color:var(--blue-brand);" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="CatRow__label">Kelompok</span>
+                </div>
+                <span class="CatRow__pill Tabular" style="background:var(--blue-brand);" data-count-to="0">0</span>
+              </div>
+
+              <div class="CatRow">
+                <div class="CatRow__left">
+                  <span class="CatRow__icon" style="background:var(--crimson-tint);color:var(--crimson);" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+                  </span>
+                  <span class="CatRow__label">Badan Hukum</span>
+                </div>
+                <span class="CatRow__pill Tabular" style="background:var(--crimson);" data-count-to="3">3</span>
+              </div>
+            </div>
+
+            <hr class="SlaDivider" />
+
+            <p style="text-align:center;font-size:13px;line-height:20px;font-weight:600;color:var(--blue-deep);margin:0 0 12px 0;">
+              Waktu Yang Diperlukan Dalam Memenuhi Permintaan Informasi Publik
+            </p>
+
+            <div class="SlaBanner Tabular">
+              <span data-count-to="1">1</span> Hari Kerja
+            </div>
+
+            <p style="text-align:center;font-size:11.5px;line-height:17px;color:var(--text-muted);margin:10px 0 0 0;">
+              Standar Layanan Informasi Publik PPID Kementerian Ketenagakerjaan RI
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: KONTEN INFORMASI (3 EQUAL CARDS)
+         ====================================================================== -->
+    <section id="konten" class="Section Section--light" aria-labelledby="content-heading">
+      <div class="Container">
+        <div class="SectionHeader" data-reveal="up">
+          <h2 id="content-heading" class="HeadingH2">Konten Informasi</h2>
+          <div class="SectionHeader__bar" aria-hidden="true"></div>
+          <p class="SectionHeader__sub">Publikasi edukatif dan dokumentasi resmi PPID Kemnaker</p>
+        </div>
+
+        <div class="Grid12">
+          <!-- Card 1: Video Informasi -->
+          <article class="Card Card--interactive ContentCard" data-reveal="left">
+            <div class="ContentCard__media">
+              <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Video Informasi PPID Kemnaker">
+                <rect width="480" height="300" fill="#14426D"/>
+                <rect x="0" y="232" width="480" height="68" fill="#0D2D4C"/>
+                <g opacity="0.16" stroke="#FFFFFF" stroke-width="1">
+                  <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/>
+                  <line x1="0" y1="180" x2="480" y2="180"/><line x1="120" y1="0" x2="120" y2="232"/>
+                  <line x1="240" y1="0" x2="240" y2="232"/><line x1="360" y1="0" x2="360" y2="232"/>
+                </g>
+                <rect x="28" y="24" width="132" height="28" rx="14" fill="#FFC933"/>
+                <text x="94" y="42" text-anchor="middle" fill="#0D2D4C" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">EDUKASI PUBLIK</text>
+                <rect x="28" y="250" width="230" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.9"/>
+                <rect x="28" y="270" width="150" height="8" rx="4" fill="#0A8577"/>
+                <rect x="380" y="254" width="72" height="22" rx="6" fill="#1C5D99"/>
+                <text x="416" y="269" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">03:45</text>
+              </svg>
+              <button type="button" class="ContentCard__playBtn" aria-label="Putar Video Informasi" data-open-modal="video-preview">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+            </div>
+            <div class="ContentCard__body">
+              <h3 class="HeadingH3">Video Informasi</h3>
+              <a href="#media-gpr" class="ContentCard__link">Lihat semua →</a>
+            </div>
+          </article>
+
+          <!-- Card 2: Infografis -->
+          <article class="Card Card--interactive ContentCard" data-reveal="up" style="--reveal-delay: 80ms;">
+            <div class="ContentCard__media">
+              <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Infografis Data Ketenagakerjaan">
+                <rect width="480" height="300" fill="#EDF4FA"/>
+                <rect x="28" y="24" width="424" height="252" rx="16" fill="#FFFFFF" stroke="#DCE4EE" stroke-width="1.5"/>
+                <rect x="48" y="44" width="110" height="12" rx="6" fill="#14426D"/>
+                <rect x="48" y="64" width="190" height="8" rx="4" fill="#94A3B8"/>
+                <!-- Mini Editorial Bar Graph -->
+                <rect x="52" y="182" width="32" height="66" rx="6" fill="#1C5D99"/>
+                <rect x="96" y="144" width="32" height="104" rx="6" fill="#14426D"/>
+                <rect x="140" y="114" width="32" height="134" rx="6" fill="#0A8577"/>
+                <rect x="184" y="156" width="32" height="92" rx="6" fill="#1C5D99"/>
+                <rect x="228" y="128" width="32" height="120" rx="6" fill="#FFC933"/>
+                <!-- Donut Ring Graphic -->
+                <circle cx="364" cy="158" r="56" stroke="#E1EDF8" stroke-width="18"/>
+                <circle cx="364" cy="158" r="56" stroke="#14426D" stroke-width="18" stroke-dasharray="235 360" stroke-linecap="round" transform="rotate(-90 364 158)"/>
+                <circle cx="364" cy="158" r="56" stroke="#0A8577" stroke-width="18" stroke-dasharray="95 360" stroke-dashoffset="-245" stroke-linecap="round" transform="rotate(-90 364 158)"/>
+                <text x="364" y="164" text-anchor="middle" fill="#0D2D4C" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800">UU KIP</text>
+              </svg>
+            </div>
+            <div class="ContentCard__body">
+              <h3 class="HeadingH3">Infografis</h3>
+              <button type="button" class="ContentCard__link" style="background:none;border:none;cursor:pointer;padding:0;" data-open-modal="info-publik">Lihat semua →</button>
+            </div>
+          </article>
+
+          <!-- Card 3: Galeri Kegiatan -->
+          <article class="Card Card--interactive ContentCard" data-reveal="right" style="--reveal-delay: 160ms;">
+            <div class="ContentCard__media">
+              <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Galeri Kegiatan PPID Kemnaker">
+                <rect width="480" height="300" fill="#E1EDF8"/>
+                <!-- Editorial Architectural Gallery Mosaic -->
+                <rect x="24" y="24" width="268" height="252" rx="14" fill="#14426D"/>
+                <path d="M24 226 L112 152 L176 206 L224 166 L292 226 V276 H24 Z" fill="#0D2D4C"/>
+                <circle cx="88" cy="84" r="24" fill="#FFC933"/>
+                <rect x="308" y="24" width="148" height="118" rx="14" fill="#0A8577"/>
+                <rect x="328" y="54" width="108" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.85"/>
+                <rect x="328" y="74" width="76" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.55"/>
+                <rect x="308" y="158" width="148" height="118" rx="14" fill="#1C5D99"/>
+                <circle cx="382" cy="217" r="28" fill="#FFFFFF" fill-opacity="0.16"/>
+                <path d="M368 217h28M382 203v28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="ContentCard__body">
+              <h3 class="HeadingH3">Galeri Kegiatan</h3>
+              <a href="#berita" class="ContentCard__link">Lihat semua →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8: BERITA KEMNAKER (4 NEWS CARDS IN 1 ROW)
+         ====================================================================== -->
+    <section id="berita" class="Section Section--white" aria-labelledby="news-heading">
+      <div class="Container">
+        <div class="SectionHeader" data-reveal="up">
+          <h2 id="news-heading" class="HeadingH2">Berita Kemnaker</h2>
+          <div class="SectionHeader__bar" aria-hidden="true"></div>
+          <p class="SectionHeader__sub">Informasi kebijakan, program strategis, dan kegiatan terbaru Kementerian Ketenagakerjaan RI</p>
+        </div>
+
+        <div class="Grid12">
+          <!-- News 1 -->
+          <article class="Card Card--interactive NewsCard" data-reveal="up" style="--reveal-delay: 0ms;">
+            <div class="NewsCard__media">
+              <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi forum kebijakan ketenagakerjaan IHRS 2026">
+                <rect width="400" height="250" fill="#14426D"/>
+                <rect x="24" y="24" width="352" height="202" rx="12" fill="#0D2D4C"/>
+                <rect x="44" y="48" width="110" height="24" rx="12" fill="#0A8577"/>
+                <text x="99" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">IHRS 2026</text>
+                <rect x="44" y="92" width="210" height="14" rx="7" fill="#FFFFFF"/>
+                <rect x="44" y="116" width="175" height="10" rx="5" fill="#94B3D1"/>
+                <circle cx="314" cy="146" r="46" fill="#1C5D99"/>
+                <path d="M294 146h40M314 126v40" stroke="#FFC933" stroke-width="5" stroke-linecap="round"/>
+                <rect x="44" y="182" width="120" height="8" rx="4" fill="#FFC933"/>
+              </svg>
+            </div>
+            <div class="NewsCard__body">
+              <span class="Chip Chip--blue">Kebijakan</span>
+              <h3 class="NewsCard__title">Menaker Uraikan Empat Prinsip Kebijakan Ketenagakerjaan Berpusat pada Manusia di IHRS 2026</h3>
+              <span class="NewsCard__date">28 November 2026</span>
+            </div>
+          </article>
+
+          <!-- News 2 -->
+          <article class="Card Card--interactive NewsCard" data-reveal="up" style="--reveal-delay: 75ms;">
+            <div class="NewsCard__media">
+              <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi program MagangHub Kemnaker">
+                <rect width="400" height="250" fill="#0A8577"/>
+                <rect x="24" y="24" width="352" height="202" rx="12" fill="#076A5E"/>
+                <rect x="44" y="48" width="124" height="24" rx="12" fill="#FFC933"/>
+                <text x="106" y="64" text-anchor="middle" fill="#0D2D4C" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">MAGANGHUB</text>
+                <rect x="44" y="94" width="190" height="14" rx="7" fill="#FFFFFF"/>
+                <rect x="44" y="118" width="150" height="10" rx="5" fill="#B2E5DD"/>
+                <rect x="266" y="88" width="88" height="104" rx="12" fill="#14426D"/>
+                <circle cx="310" cy="124" r="18" fill="#FFC933"/>
+                <rect x="284" y="154" width="52" height="10" rx="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="NewsCard__body">
+              <span class="Chip Chip--teal">Program Vokasi</span>
+              <h3 class="NewsCard__title">Menaker: MagangHub Bekali Peserta dengan Pengalaman dan Kompetensi Kerja</h3>
+              <span class="NewsCard__date">24 November 2026</span>
+            </div>
+          </article>
+
+          <!-- News 3 -->
+          <article class="Card Card--interactive NewsCard" data-reveal="up" style="--reveal-delay: 150ms;">
+            <div class="NewsCard__media">
+              <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi kolaborasi Kemnaker dan ITB startup digital">
+                <rect width="400" height="250" fill="#1C5D99"/>
+                <rect x="24" y="24" width="352" height="202" rx="12" fill="#14426D"/>
+                <rect x="44" y="48" width="136" height="24" rx="12" fill="#E1EDF8"/>
+                <text x="112" y="64" text-anchor="middle" fill="#14426D" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">KOLABORASI</text>
+                <rect x="44" y="94" width="200" height="14" rx="7" fill="#FFFFFF"/>
+                <rect x="44" y="118" width="160" height="10" rx="5" fill="#9BC0E2"/>
+                <path d="M276 178 L306 132 L334 152 L356 106" stroke="#FFC933" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="356" cy="106" r="7" fill="#00A870"/>
+              </svg>
+            </div>
+            <div class="NewsCard__body">
+              <span class="Chip Chip--blue">Inovasi Digital</span>
+              <h3 class="NewsCard__title">Kemnaker dan ITB Kembangkan Startup Digital untuk Ciptakan Lapangan Kerja</h3>
+              <span class="NewsCard__date">19 November 2026</span>
+            </div>
+          </article>
+
+          <!-- News 4 -->
+          <article class="Card Card--interactive NewsCard" data-reveal="up" style="--reveal-delay: 225ms;">
+            <div class="NewsCard__media">
+              <svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi pengabdian ASN Kementerian Ketenagakerjaan">
+                <rect width="400" height="250" fill="#0D2D4C"/>
+                <rect x="24" y="24" width="352" height="202" rx="12" fill="#14426D"/>
+                <rect x="44" y="48" width="126" height="24" rx="12" fill="#0A8577"/>
+                <text x="107" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">APARATUR</text>
+                <rect x="44" y="94" width="205" height="14" rx="7" fill="#FFFFFF"/>
+                <rect x="44" y="118" width="145" height="10" rx="5" fill="#94B3D1"/>
+                <rect x="274" y="96" width="76" height="94" rx="12" stroke="#FFC933" stroke-width="3"/>
+                <path d="M296 144l12 12 24-24" stroke="#00A870" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="NewsCard__body">
+              <span class="Chip Chip--teal">Kepegawaian</span>
+              <h3 class="NewsCard__title">Menaker: Pengabdian ASN Tidak Berhenti pada Satu Jabatan</h3>
+              <span class="NewsCard__date">15 November 2026</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="NewsFooterCta" data-reveal="up">
+          <button type="button" class="Btn Btn--outline" data-open-modal="arsip-berita">
+            Lihat Semua Berita
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 9: MEDIA SOSIAL & GPR KOMDIGI (2 COLUMNS)
+         ====================================================================== -->
+    <section id="media-gpr" class="Section Section--light" aria-labelledby="media-heading">
+      <div class="Container">
+        <div class="SectionHeader" data-reveal="up">
+          <h2 id="media-heading" class="HeadingH2">Media Sosial &amp; GPR Komdigi</h2>
+          <div class="SectionHeader__bar" aria-hidden="true"></div>
+          <p class="SectionHeader__sub">Kanal resmi informasi publik Kemnaker dan Government Public Relations Komdigi</p>
+        </div>
+
+        <div class="Grid12">
+          <!-- Left Column: Instagram Post + 2 YouTube Video Cards -->
+          <div class="Card MediaCol" data-reveal="left">
+            <div class="MediaCol__head">
+              <h3 class="HeadingH3">Media Sosial Resmi</h3>
+              <span class="Chip Chip--blue">@kemnaker</span>
+            </div>
+
+            <!-- Instagram Post Card -->
+            <article class="InstaCard">
+              <div class="InstaCard__top">
+                <div class="InstaCard__handle">
+                  <span class="IconTile IconTile--brand" style="width:32px;height:32px;border-radius:8px;" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  </span>
+                  kemnaker
+                </div>
+                <span style="font-size:12px;font-weight:700;color:var(--teal);">Instagram Resmi</span>
+              </div>
+              <svg viewBox="0 0 540 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Postingan Instagram edukasi 4 jenis informasi publik UU KIP">
+                <rect width="540" height="220" fill="#14426D"/>
+                <rect x="24" y="24" width="492" height="172" rx="14" fill="#0D2D4C" stroke="#1C5D99" stroke-width="1.5"/>
+                <rect x="44" y="46" width="168" height="26" rx="13" fill="#FFC933"/>
+                <text x="128" y="63" text-anchor="middle" fill="#0D2D4C" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">UU NO. 14 TAHUN 2008</text>
+                <text x="44" y="108" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">Kenali 4 Jenis Informasi Publik</text>
+                <text x="44" y="136" fill="#CBD9E8" font-family="Inter, sans-serif" font-size="13.5" font-weight="500">Berkala • Serta Merta • Tersedia Setiap Saat • Dikecualikan</text>
+                <rect x="44" y="156" width="150" height="22" rx="6" fill="#0A8577"/>
+                <text x="119" y="171" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">ppid.kemnaker.go.id</text>
+              </svg>
+              <div class="InstaCard__caption">
+                <strong style="color:var(--blue-deep);">kemnaker</strong> Transparansi informasi adalah hak setiap warga negara. Kenali klasifikasi informasi publik sebelum mengajukan permohonan di portal PPID Kemnaker. #PPIDKemnaker #KeterbukaanInformasi
+              </div>
+            </article>
+
+            <!-- 2 YouTube Video Cards -->
+            <div class="YoutubeGrid">
+              <article class="YoutubeCard">
+                <div class="YoutubeCard__thumb">
+                  <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thumbnail YouTube Alur Permohonan Informasi PPID">
+                    <rect width="320" height="180" fill="#0D2D4C"/>
+                    <rect x="16" y="16" width="288" height="148" rx="10" fill="#14426D"/>
+                    <circle cx="160" cy="90" r="24" fill="#DC2626"/>
+                    <polygon points="153 80 172 90 153 100 153 80" fill="#FFFFFF"/>
+                  </svg>
+                  <span class="Chip Chip--youtube YoutubeCard__badge">YouTube</span>
+                </div>
+                <h4 class="YoutubeCard__title">Alur Permohonan Informasi Publik PPID Kemnaker 2026</h4>
+              </article>
+
+              <article class="YoutubeCard">
+                <div class="YoutubeCard__thumb">
+                  <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thumbnail YouTube Sosialisasi Bulan K3 Nasional">
+                    <rect width="320" height="180" fill="#14426D"/>
+                    <rect x="16" y="16" width="288" height="148" rx="10" fill="#1C5D99"/>
+                    <circle cx="160" cy="90" r="24" fill="#DC2626"/>
+                    <polygon points="153 80 172 90 153 100 153 80" fill="#FFFFFF"/>
+                  </svg>
+                  <span class="Chip Chip--youtube YoutubeCard__badge">YouTube</span>
+                </div>
+                <h4 class="YoutubeCard__title">Sosialisasi Bulan K3 Nasional &amp; Budaya Keselamatan Kerja</h4>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right Column: GPR Komdigi 5 Latest Articles (No Scrollbar) -->
+          <div class="Card MediaCol" data-reveal="right">
+            <div class="MediaCol__head">
+              <h3 class="HeadingH3">GPR Komdigi</h3>
+              <button type="button" class="ContentCard__link" style="background:none;border:none;cursor:pointer;padding:0;" data-open-modal="arsip-berita">Lihat semua →</button>
+            </div>
+
+            <ul class="GprList">
+              <li class="GprItem">
+                <span class="GprItem__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                </span>
+                <div>
+                  <span class="GprItem__label">Artikel</span>
+                  <a href="#berita" class="GprItem__title">Pemerintah Perkuat Perlindungan Pekerja Sektor Informal Melalui Integrasi Jaminan Sosial</a>
+                  <span class="GprItem__date">1 Desember 2026</span>
+                </div>
+              </li>
+
+              <li class="GprItem">
+                <span class="GprItem__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                </span>
+                <div>
+                  <span class="GprItem__label">Artikel</span>
+                  <a href="#berita" class="GprItem__title">Transformasi Layanan Publik Digital Kementerian dan Lembaga Dorong Transparansi Data</a>
+                  <span class="GprItem__date">29 November 2026</span>
+                </div>
+              </li>
+
+              <li class="GprItem">
+                <span class="GprItem__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                </span>
+                <div>
+                  <span class="GprItem__label">Artikel</span>
+                  <a href="#berita" class="GprItem__title">Pelatihan Vokasi Berbasis Industri 4.0 Diperluas ke 38 Provinsi Sepanjang 2026</a>
+                  <span class="GprItem__date">25 November 2026</span>
+                </div>
+              </li>
+
+              <li class="GprItem">
+                <span class="GprItem__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                </span>
+                <div>
+                  <span class="GprItem__label">Artikel</span>
+                  <a href="#berita" class="GprItem__title">Sinergi Satu Data Ketenagakerjaan Mempercepat Pemetaan Kebutuhan Talenta Nasional</a>
+                  <span class="GprItem__date">21 November 2026</span>
+                </div>
+              </li>
+
+              <li class="GprItem">
+                <span class="GprItem__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                </span>
+                <div>
+                  <span class="GprItem__label">Artikel</span>
+                  <a href="#berita" class="GprItem__title">Pedoman Keterbukaan Informasi Publik dan Evaluasi Kinerja PPID Kementerian 2026</a>
+                  <span class="GprItem__date">17 November 2026</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SECTION 10: FOOTER (#0D2D4C)
+       ======================================================================== -->
+  <footer class="Footer" aria-label="Footer PPID Kemnaker">
+    <div class="Container">
+      <div class="Grid12">
+        <!-- Brand Column -->
+        <div class="Footer__brandCol">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="42" height="42" rx="10" fill="#14426D"/>
+              <g transform="translate(21 21) rotate(45)">
+                <rect x="-10" y="-10" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+                <rect x="-2.75" y="-10" width="5.5" height="5.5" rx="1" fill="#FFFFFF" fill-opacity="0.86"/>
+                <rect x="4.5" y="-10" width="5.5" height="5.5" rx="1" fill="#FFC933"/>
+                <rect x="-10" y="-2.75" width="5.5" height="5.5" rx="1" fill="#FFFFFF" fill-opacity="0.86"/>
+                <rect x="-2.75" y="-2.75" width="5.5" height="5.5" rx="1" fill="#0A8577"/>
+                <rect x="4.5" y="-2.75" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+                <rect x="-10" y="4.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+                <rect x="-2.75" y="4.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF" fill-opacity="0.86"/>
+                <rect x="4.5" y="4.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+              </g>
+            </svg>
+            <div>
+              <div style="font-family:var(--font-heading);font-size:18px;font-weight:800;color:#FFFFFF;">PPID Kemnaker</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.72);">Kementerian Ketenagakerjaan RI</div>
+            </div>
+          </div>
+
+          <p style="margin:0;font-size:14px;line-height:23px;color:rgba(255,255,255,0.78);max-width:340px;">
+            Pejabat Pengelola Informasi dan Dokumentasi (PPID) Kementerian Ketenagakerjaan RI berkomitmen mewujudkan pelayanan informasi publik yang cepat, tepat, akuntabel, dan transparan sesuai UU No. 14 Tahun 2008.
+          </p>
+
+          <!-- Social Media Icons -->
+          <div class="Footer__socials" aria-label="Media Sosial Kemnaker">
+            <a href="#media-gpr" class="SocialIconBtn" aria-label="Instagram Kemnaker">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#media-gpr" class="SocialIconBtn" aria-label="TikTok Kemnaker">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="#media-gpr" class="SocialIconBtn" aria-label="X Twitter Kemnaker">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M20 4 4 20"/></svg>
+            </a>
+            <a href="#media-gpr" class="SocialIconBtn" aria-label="Facebook Kemnaker">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#media-gpr" class="SocialIconBtn" aria-label="YouTube Kemnaker">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 1: Profil -->
+        <div class="Footer__navCol">
+          <h3 class="Footer__heading">Profil</h3>
+          <ul class="Footer__list">
+            <li><a href="#layanan" class="Footer__link">Tentang PPID</a></li>
+            <li><a href="#layanan" class="Footer__link">Struktur Organisasi</a></li>
+            <li><a href="#layanan" class="Footer__link">Visi &amp; Misi</a></li>
+            <li><a href="#layanan" class="Footer__link">Maklumat Pelayanan</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Informasi Publik -->
+        <div class="Footer__navCol">
+          <h3 class="Footer__heading">Informasi Publik</h3>
+          <ul class="Footer__list">
+            <li><a href="#layanan" class="Footer__link">Informasi Berkala</a></li>
+            <li><a href="#layanan" class="Footer__link">Informasi Serta Merta</a></li>
+            <li><a href="#layanan" class="Footer__link">Tersedia Setiap Saat</a></li>
+            <li><a href="#ringkasan-statistik" class="Footer__link">Ringkasan Statistik</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Layanan -->
+        <div class="Footer__navCol">
+          <h3 class="Footer__heading">Layanan</h3>
+          <ul class="Footer__list">
+            <li><button type="button" class="Footer__link" data-open-modal="permohonan">Form Permohonan</button></li>
+            <li><button type="button" class="Footer__link" data-open-modal="keberatan">Form Keberatan</button></li>
+            <li><button type="button" class="Footer__link" data-open-modal="cek-status">Cek Status Tiket</button></li>
+            <li><button type="button" class="Footer__link" data-open-survey="identitas">Survei Kepuasan (SKM)</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Kontak -->
+        <div class="Footer__navCol">
+          <h3 class="Footer__heading">Kontak</h3>
+          <ul class="Footer__list">
+            <li style="font-size:13.5px;line-height:21px;color:rgba(255,255,255,0.78);">
+              Jl. Jenderal Gatot Subroto Kav. 51, Jakarta Selatan 12950
+            </li>
+            <li><a href="mailto:ppid@kemnaker.go.id" class="Footer__link">ppid@kemnaker.go.id</a></li>
+            <li style="font-size:13.5px;color:rgba(255,255,255,0.78);">Senin–Jumat, 08.00–16.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="Footer__bottom">
+        <span>© 2026 Kementerian Ketenagakerjaan RI. Seluruh hak cipta dilindungi.</span>
+        <span>Portal Resmi PPID — Transparan &amp; Akuntabel</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FLOATING ELEMENTS (BOTTOM RIGHT: SURVEI KEPUASAN + BANTUAN)
+       ======================================================================== -->
+  <div class="FloatingDock" aria-label="Akses Cepat Survei dan Bantuan">
+    <button type="button" class="FloatBtn FloatBtn--survey" data-open-survey="identitas" aria-label="Buka Survei Kepuasan Masyarakat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Survei Kepuasan
+    </button>
+
+    <button type="button" class="FloatBtn FloatBtn--help" id="helpToggleBtn" aria-expanded="false" aria-controls="helpPopover" aria-label="Buka panel Bantuan Cepat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      Bantuan
+    </button>
+  </div>
+
+  <!-- Quick-Help Popover -->
+  <aside class="HelpPopover" id="helpPopover" role="dialog" aria-label="Bantuan Cepat PPID Kemnaker">
+    <div class="HelpPopover__head">
+      <div>
+        <div style="font-family:var(--font-heading);font-size:15px;font-weight:800;">Bantuan Cepat PPID</div>
+        <div style="font-size:12px;opacity:0.82;">Kementerian Ketenagakerjaan RI</div>
+      </div>
+      <button type="button" id="helpCloseBtn" aria-label="Tutup Bantuan" style="width:36px;height:36px;border-radius:8px;border:none;background:rgba(255,255,255,0.16);color:#FFFFFF;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="HelpPopover__body">
+      <div class="HelpItem">
+        <strong style="color:var(--blue-deep);display:block;">Kontak Resmi PPID</strong>
+        Email: ppid@kemnaker.go.id<br />
+        Jl. Jenderal Gatot Subroto Kav. 51, Jakarta Selatan
+      </div>
+      <div class="HelpItem">
+        <strong style="color:var(--blue-deep);display:block;">Jam Layanan</strong>
+        Senin–Jumat: 08.00 – 16.00 WIB<br />
+        Istirahat: 12.00 – 13.00 WIB
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <button type="button" class="Btn Btn--primary Btn--sm" data-open-modal="permohonan">Form Mohon</button>
+        <button type="button" class="Btn Btn--outline Btn--sm" data-open-modal="cek-status">Cek Status</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MODAL 1: GENERAL INTERACTIVE MODAL (PERMOHONAN, KEBERATAN, CEK STATUS, DETAIL STATISTIK)
+       ======================================================================== -->
+  <div class="ModalBackdrop" id="serviceModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="ModalDialog">
+      <div class="ModalDialog__head">
+        <div>
+          <span class="Chip Chip--blue" id="serviceModalChip" style="margin-bottom:8px;">LAYANAN PPID</span>
+          <h2 id="serviceModalTitle" class="HeadingH3" style="font-size:21px;line-height:28px;">Judul Layanan</h2>
+        </div>
+        <button type="button" class="ModalDialog__close" id="serviceModalClose" aria-label="Tutup jendela">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="ModalDialog__body" id="serviceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: SURVEI KEPUASAN MASYARAKAT (SKM) — 3 SUB-MENU TABS
+       ======================================================================== -->
+  <div class="ModalBackdrop" id="surveyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="surveyModalTitle">
+    <div class="ModalDialog ModalDialog--wide">
+      <div class="ModalDialog__head">
+        <div>
+          <span class="Chip Chip--blue" style="margin-bottom:8px;">SURVEI KEPUASAN MASYARAKAT</span>
+          <h2 id="surveyModalTitle" class="HeadingH3" style="font-size:21px;line-height:28px;">Survei Kepuasan Layanan PPID Kemnaker</h2>
+        </div>
+        <button type="button" class="ModalDialog__close" id="surveyModalClose" aria-label="Tutup Survei Kepuasan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 3 Sub-Menu Tabs -->
+      <div class="SurveyTabs" role="tablist" aria-label="Sub-menu Survei Kepuasan">
+        <button type="button" class="SurveyTabBtn is-active" role="tab" aria-selected="true" data-survey-tab="identitas">
+          1. Form Identitas
+        </button>
+        <button type="button" class="SurveyTabBtn" role="tab" aria-selected="false" data-survey-tab="kuesioner">
+          2. Pertanyaan Kuesioner
+          <span class="Chip Chip--teal Tabular" id="surveyProgressBadge" style="padding:2px 8px;font-size:11px;">0/5 dijawab</span>
+        </button>
+        <button type="button" class="SurveyTabBtn" role="tab" aria-selected="false" data-survey-tab="ikm">
+          3. Indeks Kepuasan (IKM)
+        </button>
+      </div>
+
+      <div class="ModalDialog__body">
+        <div class="FormAlert FormAlert--error" id="surveyAlert" role="alert"></div>
+
+        <!-- TAB 1: FORM IDENTITAS -->
+        <div class="SurveyPanel is-active" id="surveyPanel-identitas" role="tabpanel">
+          <div class="FormGroup">
+            <label for="skmNama" class="FormLabel">Nama Lengkap *</label>
+            <input type="text" id="skmNama" class="FormControl" placeholder="Masukkan nama lengkap Anda" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+            <div class="FormGroup">
+              <label for="skmGender" class="FormLabel">Jenis Kelamin *</label>
+              <select id="skmGender" class="FormControl">
+                <option value="">Pilih</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div class="FormGroup">
+              <label for="skmEmail" class="FormLabel">Email *</label>
+              <input type="email" id="skmEmail" class="FormControl" placeholder="nama@email.com" />
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+            <div class="FormGroup">
+              <label for="skmPendidikan" class="FormLabel">Pendidikan Terakhir *</label>
+              <select id="skmPendidikan" class="FormControl">
+                <option value="">Pilih</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA/SMK">SMA/SMK</option>
+                <option value="D3">D3</option>
+                <option value="S1/D4">S1/D4</option>
+                <option value="S2">S2</option>
+                <option value="S3">S3</option>
+              </select>
+            </div>
+
+            <div class="FormGroup">
+              <label for="skmPekerjaan" class="FormLabel">Pekerjaan *</label>
+              <select id="skmPekerjaan" class="FormControl">
+                <option value="">Pilih</option>
+                <option value="PNS">PNS</option>
+                <option value="TNI/Polri">TNI/Polri</option>
+                <option value="Pegawai Swasta">Pegawai Swasta</option>
+                <option value="Wiraswasta">Wiraswasta</option>
+                <option value="Pelajar/Mahasiswa">Pelajar/Mahasiswa</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+            <button type="button" class="Btn Btn--primary" id="skmNextBtn">
+              Lanjut ke Kuesioner →
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: PERTANYAAN KUESIONER (5 EXACT QUESTIONS) -->
+        <div class="SurveyPanel" id="surveyPanel-kuesioner" role="tabpanel">
+          <div id="surveyQuestionsForm">
+            <div class="QuestionCard">
+              <p class="QuestionCard__text">1. Bagaimana menurut Saudara tentang kelengkapan persyaratan yang harus dipenuhi dalam permohonan informasi publik di PPID KEMNAKER?</p>
+              <div class="RadioGrid">
+                <label class="RadioOption"><input type="radio" name="skm_q1" value="Sangat Baik" /> Sangat Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q1" value="Baik" /> Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q1" value="Cukup Baik" /> Cukup Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q1" value="Tidak Baik" /> Tidak Baik</label>
+              </div>
+            </div>
+
+            <div class="QuestionCard">
+              <p class="QuestionCard__text">2. Bagaimana menurut Saudara tentang prosedur/tata cara/alur mekanisme pelayanan Informasi Publik di PPID KEMNAKER?</p>
+              <div class="RadioGrid">
+                <label class="RadioOption"><input type="radio" name="skm_q2" value="Sangat Baik" /> Sangat Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q2" value="Baik" /> Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q2" value="Cukup Baik" /> Cukup Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q2" value="Tidak Baik" /> Tidak Baik</label>
+              </div>
+            </div>
+
+            <div class="QuestionCard">
+              <p class="QuestionCard__text">3. Bagaimana pendapat Saudara mengenai ketepatan waktu PPID KEMNAKER dalam memberikan pelayanan informasi publik?</p>
+              <div class="RadioGrid">
+                <label class="RadioOption"><input type="radio" name="skm_q3" value="Sangat Baik" /> Sangat Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q3" value="Baik" /> Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q3" value="Cukup Baik" /> Cukup Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q3" value="Tidak Baik" /> Tidak Baik</label>
+              </div>
+            </div>
+
+            <div class="QuestionCard">
+              <p class="QuestionCard__text">4. Bagaimana pendapat Saudara tentang pengetahuan dan penguasaan materi petugas data dan informasi publik PPID KEMNAKER dalam memberikan pelayanan informasi publik?</p>
+              <div class="RadioGrid">
+                <label class="RadioOption"><input type="radio" name="skm_q4" value="Sangat Baik" /> Sangat Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q4" value="Baik" /> Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q4" value="Cukup Baik" /> Cukup Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q4" value="Tidak Baik" /> Tidak Baik</label>
+              </div>
+            </div>
+
+            <div class="QuestionCard">
+              <p class="QuestionCard__text">5. Bagaimana pendapat Saudara tentang tanggung jawab petugas data dan informasi publik PPID KEMNAKER dalam memberikan pelayanan informasi publik?</p>
+              <div class="RadioGrid">
+                <label class="RadioOption"><input type="radio" name="skm_q5" value="Sangat Baik" /> Sangat Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q5" value="Baik" /> Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q5" value="Cukup Baik" /> Cukup Baik</label>
+                <label class="RadioOption"><input type="radio" name="skm_q5" value="Tidak Baik" /> Tidak Baik</label>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;">
+              <button type="button" class="Btn Btn--softOutline" data-survey-tab="identitas">← Kembali</button>
+              <button type="button" class="Btn Btn--primary" id="skmSubmitBtn">Kirim Survei</button>
+            </div>
+          </div>
+
+          <!-- Confirmation Card after Submission -->
+          <div id="surveySuccessCard" style="display:none;background:var(--emerald-tint);border:1px solid #A7F3D0;border-radius:16px;padding:24px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+              <span class="IconTile IconTile--teal" style="width:42px;height:42px;border-radius:9999px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <div>
+                <h3 class="HeadingH3" style="color:#065F46;">Terima Kasih atas Partisipasi Anda</h3>
+                <div style="font-size:13px;color:#047857;">Survei Kepuasan Masyarakat PPID Kemnaker berhasil direkam.</div>
+              </div>
+            </div>
+            <div id="surveySummaryContent" style="background:#FFFFFF;border:1px solid #D1FAE5;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:22px;color:var(--blue-deep);margin-bottom:16px;"></div>
+            <button type="button" class="Btn Btn--brand Btn--sm" id="skmResetBtn">Isi Survei Baru</button>
+          </div>
+        </div>
+
+        <!-- TAB 3: INDEKS KEPUASAN MASYARAKAT (IKM) -->
+        <div class="SurveyPanel" id="surveyPanel-ikm" role="tabpanel">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px;">
+            <div style="background:linear-gradient(145deg,var(--blue-brand),var(--blue-deep));color:#FFFFFF;border-radius:16px;padding:20px;border-top:4px solid var(--yellow);">
+              <div style="font-size:12.5px;opacity:0.82;font-weight:600;">Nilai IKM Tahun 2026</div>
+              <div class="Tabular" style="font-family:var(--font-heading);font-size:38px;line-height:44px;font-weight:800;margin:6px 0;">91,40</div>
+              <span style="display:inline-block;background:var(--emerald);color:#FFFFFF;font-size:12px;font-weight:700;padding:4px 10px;border-radius:9999px;">Mutu Pelayanan A — Sangat Baik</span>
+            </div>
+
+            <div style="background:var(--bg-light);border:1px solid var(--border);border-radius:16px;padding:20px;">
+              <div style="font-size:12.5px;color:var(--text-muted);font-weight:700;">Total Responden 2026</div>
+              <div class="Tabular" style="font-family:var(--font-heading);font-size:34px;line-height:40px;font-weight:800;color:var(--blue-deep);margin:6px 0;">1.248</div>
+              <div style="font-size:12.5px;color:var(--text-body);">Pemohon Informasi Publik &amp; Pengunjung Portal</div>
+            </div>
+          </div>
+
+          <h3 class="HeadingH3" style="font-size:16px;margin-bottom:14px;">Capaian Indikator Pelayanan PPID</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--blue-deep);">
+                <span>1. Kelengkapan Persyaratan</span><span class="Tabular">92,1%</span>
+              </div>
+              <div class="IkmBarTrack"><div class="IkmBarFill" style="width:92.1%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--blue-deep);">
+                <span>2. Prosedur &amp; Alur Mekanisme Layanan</span><span class="Tabular">90,8%</span>
+              </div>
+              <div class="IkmBarTrack"><div class="IkmBarFill" style="width:90.8%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--blue-deep);">
+                <span>3. Ketepatan Waktu Pelayanan</span><span class="Tabular">91,6%</span>
+              </div>
+              <div class="IkmBarTrack"><div class="IkmBarFill" style="width:91.6%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--blue-deep);">
+                <span>4. Pengetahuan &amp; Penguasaan Materi Petugas</span><span class="Tabular">90,5%</span>
+              </div>
+              <div class="IkmBarTrack"><div class="IkmBarFill" style="width:90.5%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:var(--blue-deep);">
+                <span>5. Tanggung Jawab Petugas Layanan</span><span class="Tabular">92,0%</span>
+              </div>
+              <div class="IkmBarTrack"><div class="IkmBarFill" style="width:92.0%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CLEAN, SELF-CONTAINED ES6 JAVASCRIPT WITH TRY/CATCH & FAIL-SAFE REVEAL
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        /* --------------------------------------------------------------------
+           1. TOP SCROLL PROGRESS BAR & STICKY NAVBAR ELEVATION
+           -------------------------------------------------------------------- */
+        const progressBar = document.getElementById('scrollProgressBar');
+        const mainNavbar = document.getElementById('mainNavbar');
+
+        const updateScrollUI = () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) progressBar.style.width = `${pct}%`;
+          if (mainNavbar) mainNavbar.classList.toggle('is-scrolled', scrollTop > 10);
+        };
+
+        window.addEventListener('scroll', updateScrollUI, { passive: true });
+        updateScrollUI();
+
+        /* --------------------------------------------------------------------
+           2. SAFE DIRECTIONAL SCROLL-INTO-POSITION ANIMATIONS
+           - Never hides above-the-fold content.
+           - Uses IntersectionObserver + scroll fallback + 2000ms fail-safe.
+           -------------------------------------------------------------------- */
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+
+        const revealElement = (el) => {
+          el.classList.remove('is-below-fold');
+          el.classList.add('is-revealed');
+        };
+
+        if (!prefersReduced && revealNodes.length > 0) {
+          const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+
+          // Only hide elements that are strictly below the initial viewport fold
+          revealNodes.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top > vh * 0.96) {
+              el.classList.add('is-below-fold');
+            }
+          });
+
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    revealElement(entry.target);
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.05, rootMargin: '0px 0px -30px 0px' }
+            );
+
+            revealNodes.forEach((el) => {
+              if (el.classList.contains('is-below-fold')) {
+                observer.observe(el);
+              }
+            });
+          }
+
+          // Scroll fallback check so rapid scrolling never leaves an element hidden
+          const checkVisibleRevealFallback = () => {
+            const curVh = window.innerHeight || 800;
+            revealNodes.forEach((el) => {
+              if (el.classList.contains('is-below-fold')) {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= curVh + 24) {
+                  revealElement(el);
+                }
+              }
+            });
+          };
+
+          window.addEventListener('scroll', checkVisibleRevealFallback, { passive: true });
+          window.addEventListener('resize', checkVisibleRevealFallback, { passive: true });
+
+          // 2000ms fail-safe timer: guarantees any element in/above viewport can never get stuck
+          setTimeout(() => {
+            checkVisibleRevealFallback();
+            if (!('IntersectionObserver' in window)) {
+              revealNodes.forEach(revealElement);
+            }
+          }, 2000);
+        }
+
+        /* --------------------------------------------------------------------
+           3. NAVBAR ACCESSIBLE DROPDOWNS & MOBILE MENU
+           -------------------------------------------------------------------- */
+        const navItems = Array.from(document.querySelectorAll('.NavItem'));
+
+        const closeAllDropdowns = () => {
+          navItems.forEach((item) => {
+            item.classList.remove('is-open');
+            const trigger = item.querySelector('.NavItem__trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+          });
+        };
+
+        navItems.forEach((item) => {
+          const trigger = item.querySelector('.NavItem__trigger');
+          if (!trigger) return;
+          trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = item.classList.contains('is-open');
+            closeAllDropdowns();
+            if (!isOpen) {
+              item.classList.add('is-open');
+              trigger.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.NavItem')) closeAllDropdowns();
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+        if (mobileMenuBtn && mobileNavDrawer) {
+          mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileNavDrawer.classList.toggle('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+          mobileNavDrawer.querySelectorAll('a, button').forEach((el) => {
+            el.addEventListener('click', () => {
+              mobileNavDrawer.classList.remove('is-open');
+              mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        /* --------------------------------------------------------------------
+           4. HERO LIVE SEARCH PREVIEW DROPDOWN
+           -------------------------------------------------------------------- */
+        const searchCatalog = [
+          { title: 'Daftar Informasi Publik (DIP) Kemnaker 2026', tag: 'Informasi Berkala', target: '#layanan' },
+          { title: 'Ringkasan Permohonan Informasi Publik Tahun 2026', tag: 'Statistik 2026', target: '#ringkasan-statistik' },
+          { title: 'Laporan Tahunan Layanan PPID Kementerian Ketenagakerjaan', tag: 'Laporan Resmi', target: '#ringkasan-statistik' },
+          { title: 'Pedoman Bulan K3 Nasional 12 Januari – 12 Februari 2026', tag: 'Sorotan K3', modal: 'sorotan-k3' },
+          { title: 'Formulir Permohonan Informasi Publik Daring', tag: 'Layanan Utama', modal: 'permohonan' },
+          { title: 'Formulir Pengajuan Keberatan Pasal 35 UU KIP', tag: 'Keberatan', modal: 'keberatan' },
+          { title: 'Standar Operasional & Indeks Kepuasan Masyarakat (IKM)', tag: 'Survei SKM', survey: 'ikm' }
+        ];
+
+        const searchForm = document.getElementById('heroSearchForm');
+        const searchInput = document.getElementById('heroSearchInput');
+        const searchResults = document.getElementById('heroSearchResults');
+
+        const renderSearchDropdown = (query) => {
+          if (!searchResults) return;
+          const q = query.trim().toLowerCase();
+          if (!q) {
+            searchResults.classList.remove('is-open');
+            return;
+          }
+          const matches = searchCatalog.filter(
+            (item) => item.title.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q)
+          );
+
+          if (matches.length === 0) {
+            searchResults.innerHTML = `
+              <div style="padding:12px 14px;font-size:13.5px;color:var(--text-muted);">
+                Tidak ditemukan dokumen untuk "<strong>${query.replace(/[<>&"]/g, '')}</strong>". Anda dapat mengajukan permohonan informasi secara langsung.
+              </div>`;
+          } else {
+            searchResults.innerHTML = matches
+              .map(
+                (item, idx) => `
+                  <button type="button" class="SearchResultItem" data-search-idx="${idx}" role="option">
+                    <span style="font-family:var(--font-heading);font-size:13.5px;font-weight:700;color:var(--blue-deep);">${item.title}</span>
+                    <span class="Chip Chip--blue" style="flex-shrink:0;">${item.tag}</span>
+                  </button>`
+              )
+              .join('');
+
+            searchResults.querySelectorAll('.SearchResultItem').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const chosen = matches[Number(btn.dataset.searchIdx)];
+                searchResults.classList.remove('is-open');
+                if (chosen.modal) openServiceModal(chosen.modal);
+                else if (chosen.survey) openSurveyModal(chosen.survey);
+                else if (chosen.target) {
+                  const sec = document.querySelector(chosen.target);
+                  if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+                }
+              });
+            });
+          }
+          searchResults.classList.add('is-open');
+        };
+
+        if (searchInput && searchForm) {
+          searchInput.addEventListener('input', (e) => renderSearchDropdown(e.target.value));
+          searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            renderSearchDropdown(searchInput.value || 'Informasi');
+          });
+          document.addEventListener('click', (e) => {
+            if (!e.target.closest('#heroSearchWrap') && searchResults) {
+              searchResults.classList.remove('is-open');
+            }
+          });
+        }
+
+        /* --------------------------------------------------------------------
+           5. RINGKASAN STATISTIK: ANIMATED 12-MONTH BAR CHART & COUNT-UP NUMBERS
+           Exact total: 22+20+25+22+13+2+1+1+1+1+2+0 = 110
+           -------------------------------------------------------------------- */
+        const monthlyStats = [
+          { short: 'Jan', full: 'Januari 2026', count: 22 },
+          { short: 'Feb', full: 'Februari 2026', count: 20 },
+          { short: 'Mar', full: 'Maret 2026', count: 25 },
+          { short: 'Apr', full: 'April 2026', count: 22 },
+          { short: 'Mei', full: 'Mei 2026', count: 13 },
+          { short: 'Jun', full: 'Juni 2026', count: 2 },
+          { short: 'Jul', full: 'Juli 2026', count: 1 },
+          { short: 'Ags', full: 'Agustus 2026', count: 1 },
+          { short: 'Sep', full: 'September 2026', count: 1 },
+          { short: 'Okt', full: 'Oktober 2026', count: 1 },
+          { short: 'Nov', full: 'November 2026', count: 2 },
+          { short: 'Des', full: 'Desember 2026', count: 0 }
+        ];
+        const maxBarVal = 28;
+        const chartBarsContainer = document.getElementById('chartBarsContainer');
+        const chartTooltip = document.getElementById('chartTooltip');
+        const monthlyBarChart = document.getElementById('monthlyBarChart');
+        const statsSection = document.getElementById('ringkasan-statistik');
+        let statsAnimated = false;
+
+        if (chartBarsContainer) {
+          chartBarsContainer.innerHTML = monthlyStats
+            .map((item, idx) => {
+              const targetPct = item.count > 0 ? Math.max(5, (item.count / maxBarVal) * 100) : 2.5;
+              const zeroCls = item.count === 0 ? ' ChartBarFill--zero' : '';
+              return `
+                <div class="ChartBarCol" tabindex="0" data-month="${item.full}" data-val="${item.count}" aria-label="${item.full}: ${item.count} permohonan">
+                  <div class="ChartBarTrack">
+                    <div class="ChartBarFill${zeroCls}" data-target-height="${targetPct.toFixed(1)}%" style="height:${targetPct.toFixed(1)}%;transition-delay:${idx * 45}ms;"></div>
+                  </div>
+                  <span class="ChartBarLabel">${item.short}</span>
+                </div>`;
+            })
+            .join('');
+
+          const showBarTooltip = (col) => {
+            if (!chartTooltip || !monthlyBarChart) return;
+            const wrapRect = monthlyBarChart.getBoundingClientRect();
+            const colRect = col.getBoundingClientRect();
+            const rawLeft = colRect.left - wrapRect.left + colRect.width / 2;
+            const clampedLeft = Math.max(76, Math.min(wrapRect.width - 76, rawLeft));
+            chartTooltip.textContent = `${col.dataset.month}: ${col.dataset.val} Permohonan`;
+            chartTooltip.style.left = `${clampedLeft}px`;
+            chartTooltip.style.top = '8px';
+            chartTooltip.classList.add('is-visible');
+          };
+
+          const hideBarTooltip = () => {
+            if (chartTooltip) chartTooltip.classList.remove('is-visible');
+          };
+
+          chartBarsContainer.querySelectorAll('.ChartBarCol').forEach((col) => {
+            col.addEventListener('mouseenter', () => showBarTooltip(col));
+            col.addEventListener('focus', () => showBarTooltip(col));
+            col.addEventListener('click', () => showBarTooltip(col));
+            col.addEventListener('mouseleave', hideBarTooltip);
+            col.addEventListener('blur', hideBarTooltip);
+          });
+        }
+
+        const animateCountUp = (el, target, duration) => {
+          const start = performance.now();
+          const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+          const tick = (now) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const current = Math.round(easeOutCubic(progress) * target);
+            el.textContent = current.toLocaleString('id-ID');
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.textContent = target.toLocaleString('id-ID');
+            }
+          };
+          requestAnimationFrame(tick);
+        };
+
+        const runStatsAnimations = (forceReplay = false) => {
+          if (!statsSection) return;
+          if (statsAnimated && !forceReplay) return;
+          statsAnimated = true;
+
+          const bars = Array.from(statsSection.querySelectorAll('.ChartBarFill'));
+          const counters = Array.from(statsSection.querySelectorAll('[data-count-to]'));
+
+          if (prefersReduced) {
+            bars.forEach((b) => { b.style.height = b.dataset.targetHeight || '0%'; });
+            counters.forEach((c) => {
+              const t = parseInt(c.dataset.countTo || '0', 10);
+              c.textContent = t.toLocaleString('id-ID');
+            });
+            return;
+          }
+
+          // Reset to 0 cleanly before animating up
+          bars.forEach((b) => {
+            b.style.transition = 'none';
+            b.style.height = '0%';
+          });
+          counters.forEach((c) => { c.textContent = '0'; });
+
+          // Force layout reflow, then trigger smooth growth & count-up
+          void statsSection.offsetWidth;
+
+          requestAnimationFrame(() => {
+            bars.forEach((b) => {
+              b.style.transition = '';
+              b.style.height = b.dataset.targetHeight || '0%';
+            });
+            counters.forEach((c) => {
+              const target = parseInt(c.dataset.countTo || '0', 10);
+              if (target === 0) {
+                c.textContent = '0';
+              } else {
+                animateCountUp(c, target, 1200);
+              }
+            });
+          });
+        };
+
+        if (statsSection) {
+          if ('IntersectionObserver' in window) {
+            const statsObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    runStatsAnimations(false);
+                    statsObserver.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.15 }
+            );
+            statsObserver.observe(statsSection);
+          } else {
+            runStatsAnimations(false);
+          }
+        }
+
+        /* --------------------------------------------------------------------
+           6. GENERAL SERVICE MODAL (PERMOHONAN, KEBERATAN, CEK STATUS, DETAIL STATISTIK)
+           -------------------------------------------------------------------- */
+        const serviceBackdrop = document.getElementById('serviceModalBackdrop');
+        const serviceClose = document.getElementById('serviceModalClose');
+        const serviceChip = document.getElementById('serviceModalChip');
+        const serviceTitle = document.getElementById('serviceModalTitle');
+        const serviceBody = document.getElementById('serviceModalBody');
+
+        const closeServiceModal = () => {
+          if (serviceBackdrop) serviceBackdrop.classList.remove('is-open');
+        };
+
+        const openServiceModal = (type) => {
+          if (!serviceBackdrop || !serviceChip || !serviceTitle || !serviceBody) return;
+          closeAllDropdowns();
+          closeHelpPopover();
+
+          if (type === 'permohonan') {
+            serviceChip.textContent = 'FORMULIR PERMOHONAN';
+            serviceTitle.textContent = 'Form Permohonan Informasi Publik';
+            serviceBody.innerHTML = `
+              <div class="FormAlert FormAlert--success" id="permohonanFeedback"></div>
+              <form id="permohonanForm">
+                <div class="FormGroup">
+                  <label class="FormLabel" for="pmNama">Nama Pemohon *</label>
+                  <input type="text" id="pmNama" class="FormControl" required placeholder="Nama lengkap atau instansi" />
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                  <div class="FormGroup">
+                    <label class="FormLabel" for="pmKategori">Kategori Pemohon *</label>
+                    <select id="pmKategori" class="FormControl" required>
+                      <option value="Perorangan">Perorangan</option>
+                      <option value="Kelompok">Kelompok</option>
+                      <option value="Badan Hukum">Badan Hukum</option>
+                    </select>
+                  </div>
+                  <div class="FormGroup">
+                    <label class="FormLabel" for="pmEmail">Email Aktif *</label>
+                    <input type="email" id="pmEmail" class="FormControl" required placeholder="pemohon@email.com" />
+                  </div>
+                </div>
+                <div class="FormGroup">
+                  <label class="FormLabel" for="pmRincian">Rincian Informasi yang Dibutuhkan *</label>
+                  <textarea id="pmRincian" class="FormControl" rows="3" required placeholder="Tuliskan dokumen, data, atau informasi yang diminta secara jelas..."></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:10px;">
+                  <button type="button" class="Btn Btn--softOutline Btn--sm" data-close-service>Batal</button>
+                  <button type="submit" class="Btn Btn--primary Btn--sm">Kirim Permohonan</button>
+                </div>
+              </form>`;
+            const form = document.getElementById('permohonanForm');
+            const feedback = document.getElementById('permohonanFeedback');
+            if (form && feedback) {
+              form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const regNo = `PPID-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+                feedback.innerHTML = `Permohonan berhasil dikirim! Nomor registrasi Anda: <strong class="Tabular">${regNo}</strong>. Estimasi standar pemenuhan: 1 Hari Kerja.`;
+                feedback.classList.add('is-visible');
+                form.reset();
+              });
+            }
+          } else if (type === 'keberatan') {
+            serviceChip.textContent = 'PENGAJUAN KEBERATAN';
+            serviceTitle.textContent = 'Form Keberatan Informasi Publik';
+            serviceBody.innerHTML = `
+              <div class="FormAlert FormAlert--success" id="keberatanFeedback"></div>
+              <form id="keberatanForm">
+                <div class="FormGroup">
+                  <label class="FormLabel" for="kbNomor">Nomor Registrasi Permohonan *</label>
+                  <input type="text" id="kbNomor" class="FormControl" required placeholder="Contoh: PPID-2026-4812" />
+                </div>
+                <div class="FormGroup">
+                  <label class="FormLabel" for="kbAlasan">Alasan Keberatan (Pasal 35 UU KIP) *</label>
+                  <select id="kbAlasan" class="FormControl" required>
+                    <option value="Penolakan atas permohonan informasi">Penolakan atas permohonan informasi</option>
+                    <option value="Tidak disediakannya informasi berkala">Tidak disediakannya informasi berkala</option>
+                    <option value="Tidak ditanggapinya permohonan informasi">Tidak ditanggapinya permohonan informasi</option>
+                    <option value="Permohonan tidak dipenuhi sebagaimana diminta">Permohonan tidak dipenuhi sebagaimana diminta</option>
+                  </select>
+                </div>
+                <div class="FormGroup">
+                  <label class="FormLabel" for="kbUraian">Uraian Keberatan *</label>
+                  <textarea id="kbUraian" class="FormControl" rows="3" required placeholder="Jelaskan kronologi dan alasan keberatan Anda..."></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:10px;">
+                  <button type="button" class="Btn Btn--softOutline Btn--sm" data-close-service>Batal</button>
+                  <button type="submit" class="Btn Btn--brand Btn--sm">Ajukan Keberatan</button>
+                </div>
+              </form>`;
+            const form = document.getElementById('keberatanForm');
+            const feedback = document.getElementById('keberatanFeedback');
+            if (form && feedback) {
+              form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                feedback.textContent = 'Pengajuan keberatan Anda telah tercatat dan akan ditindaklanjuti oleh Atasan PPID Kemnaker maksimal 30 hari kerja.';
+                feedback.classList.add('is-visible');
+                form.reset();
+              });
+            }
+          } else if (type === 'cek-status') {
+            serviceChip.textContent = 'PELACAKAN TIKET';
+            serviceTitle.textContent = 'Periksa Status Permohonan / Keberatan';
+            serviceBody.innerHTML = `
+              <form id="cekStatusForm" style="margin-bottom:16px;">
+                <div class="FormGroup">
+                  <label class="FormLabel" for="cekReg">Nomor Registrasi Tiket</label>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <input type="text" id="cekReg" class="FormControl" style="flex:1;" value="PPID-2026-1042" placeholder="Masukkan nomor registrasi..." required />
+                    <button type="submit" class="Btn Btn--primary Btn--sm">Lacak</button>
+                  </div>
+                </div>
+              </form>
+              <div id="cekResultBox" style="background:var(--blue-soft);border:1px solid var(--border);border-radius:14px;padding:16px;font-size:13.5px;line-height:22px;color:var(--blue-deep);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong class="Tabular">Tiket: PPID-2026-1042</strong>
+                  <span style="background:var(--emerald);color:#FFFFFF;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:9999px;">Dikabulkan Seluruhnya</span>
+                </div>
+                <div>Unit Pengelola: <strong>Biro Hubungan Masyarakat — PPID Utama Kemnaker</strong></div>
+                <div>Waktu Penyelesaian: <strong>1 Hari Kerja</strong> (Memenuhi Standar Layanan)</div>
+              </div>`;
+            const form = document.getElementById('cekStatusForm');
+            const box = document.getElementById('cekResultBox');
+            if (form && box) {
+              form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = (document.getElementById('cekReg').value || 'PPID-2026-1042').replace(/[<>&"]/g, '');
+                box.innerHTML = `
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong class="Tabular">Tiket: ${val}</strong>
+                    <span style="background:var(--blue-brand);color:#FFFFFF;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:9999px;">Sedang Diproses</span>
+                  </div>
+                  <div>Status Terkini: <strong>Verifikasi kelengkapan dokumen oleh Petugas PPID Kemnaker.</strong></div>
+                  <div>Estimasi Selesai: <strong>1 Hari Kerja</strong></div>`;
+              });
+            }
+          } else if (type === 'detail-statistik') {
+            serviceChip.textContent = 'STATISTIK LAYANAN 2026';
+            serviceTitle.textContent = 'Detail Rekapitulasi Permohonan Informasi Publik';
+            const rows = monthlyStats
+              .map(
+                (m) => `
+                  <tr>
+                    <td style="padding:8px 12px;border-bottom:1px solid var(--border);font-weight:600;color:var(--blue-deep);">${m.full}</td>
+                    <td class="Tabular" style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:right;font-weight:800;color:var(--blue-brand);">${m.count}</td>
+                  </tr>`
+              )
+              .join('');
+            serviceBody.innerHTML = `
+              <p style="margin:0 0 14px 0;font-size:14px;color:var(--text-body);">
+                Rekapitulasi bulanan permohonan informasi publik PPID Kementerian Ketenagakerjaan RI Tahun 2026 (Total <strong class="Tabular" style="color:var(--blue-deep);">110 Permohonan</strong>, <strong class="Tabular" style="color:var(--amber-text);">3 Keberatan</strong>, SLA <strong style="color:var(--emerald);">1 Hari Kerja</strong>).
+              </p>
+              <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:18px;">
+                <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+                  <thead>
+                    <tr style="background:var(--blue-soft);color:var(--blue-brand);">
+                      <th style="padding:10px 12px;text-align:left;font-weight:800;">Bulan</th>
+                      <th style="padding:10px 12px;text-align:right;font-weight:800;">Jumlah Permohonan</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="Btn Btn--outline Btn--sm" id="replayStatsBtn">Putar Ulang Animasi Grafik</button>
+                <button type="button" class="Btn Btn--primary Btn--sm" data-close-service>Tutup</button>
+              </div>`;
+            const replayBtn = document.getElementById('replayStatsBtn');
+            if (replayBtn) {
+              replayBtn.addEventListener('click', () => {
+                closeServiceModal();
+                setTimeout(() => runStatsAnimations(true), 160);
+              });
+            }
+          } else if (type === 'sorotan-k3') {
+            serviceChip.textContent = 'SOROTAN NASIONAL';
+            serviceTitle.textContent = 'Bulan K3 Nasional 2026';
+            serviceBody.innerHTML = `
+              <div style="background:var(--emerald-tint);color:#065F46;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13.5px;margin-bottom:14px;">
+                Periode Pelaksanaan: 12 Januari – 12 Februari 2026
+              </div>
+              <p style="margin:0 0 12px 0;">
+                Tema Nasional: <strong>&ldquo;Membangun Ekosistem Pengelolaan K3 Nasional yang Profesional, Andal, dan Kolaboratif&rdquo;</strong>.
+              </p>
+              <p style="margin:0 0 18px 0;">
+                Kementerian Ketenagakerjaan RI mengimbau seluruh perusahaan, serikat pekerja, dan pemangku kepentingan untuk melaksanakan kampanye budaya Keselamatan dan Kesehatan Kerja (K3) guna mendukung produktivitas nasional.
+              </p>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" class="Btn Btn--primary Btn--sm" data-close-service>Tutup</button>
+              </div>`;
+          } else {
+            const presets = {
+              'info-publik': {
+                chip: 'DAFTAR INFORMASI PUBLIK',
+                title: 'Klasifikasi Informasi Publik UU KIP',
+                desc: 'Akses dokumen Informasi Berkala (Pasal 9), Informasi Serta Merta (Pasal 10), dan Informasi Tersedia Setiap Saat (Pasal 11) yang telah ditetapkan dalam Daftar Informasi Publik (DIP) Kemnaker 2026.'
+              },
+              'open-data': {
+                chip: 'SATU DATA KETENAGAKERJAAN',
+                title: 'Portal Open Data Kemnaker',
+                desc: 'Dataset terbuka ketenagakerjaan tersedia dalam format CSV/JSON siap olah mencakup statistik pelatihan vokasi, penempatan tenaga kerja, pengawasan K3, dan hubungan industrial.'
+              },
+              'pengaduan': {
+                chip: 'KANAL PENGADUAN RESMI',
+                title: 'Layanan Pengaduan Masyarakat & WBS',
+                desc: 'Sampaikan laporan dugaan pelanggaran norma ketenagakerjaan atau aspirasi layanan publik secara aman melalui kanal resmi SP4N-LAPOR! dan Whistleblowing System Kemnaker.'
+              },
+              'video-preview': {
+                chip: 'VIDEO INFORMASI',
+                title: 'Panduan Layanan PPID Kemnaker RI',
+                desc: 'Video edukasi berdurasi 3 menit 45 detik mengenai tata cara mengajukan permohonan informasi publik secara daring, hak pemohon, serta standar waktu pemenuhan 1 hari kerja.'
+              },
+              'arsip-berita': {
+                chip: 'ARSIP PUBLIKASI',
+                title: 'Indeks Berita & Artikel Kemnaker 2026',
+                desc: 'Seluruh siaran pers, berita kebijakan ketenagakerjaan, dan publikasi GPR Komdigi dapat diakses melalui menu Informasi Publik atau diajukan secara spesifik via Form Permohonan.'
+              }
+            };
+            const item = presets[type] || presets['info-publik'];
+            serviceChip.textContent = item.chip;
+            serviceTitle.textContent = item.title;
+            serviceBody.innerHTML = `
+              <p style="margin:0 0 18px 0;">${item.desc}</p>
+              <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="Btn Btn--outline Btn--sm" data-close-service>Tutup</button>
+                <button type="button" class="Btn Btn--primary Btn--sm" id="jumpToPermohonanBtn">Ajukan Permohonan</button>
+              </div>`;
+            const jumpBtn = document.getElementById('jumpToPermohonanBtn');
+            if (jumpBtn) jumpBtn.addEventListener('click', () => openServiceModal('permohonan'));
+          }
+
+          serviceBody.querySelectorAll('[data-close-service]').forEach((b) => {
+            b.addEventListener('click', closeServiceModal);
+          });
+          serviceBackdrop.classList.add('is-open');
+        };
+
+        document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => openServiceModal(btn.dataset.openModal));
+        });
+        if (serviceClose) serviceClose.addEventListener('click', closeServiceModal);
+        if (serviceBackdrop) {
+          serviceBackdrop.addEventListener('click', (e) => {
+            if (e.target === serviceBackdrop) closeServiceModal();
+          });
+        }
+
+        /* --------------------------------------------------------------------
+           7. SURVEI KEPUASAN MASYARAKAT (SKM) POPUP MODAL & 3 TABS
+           -------------------------------------------------------------------- */
+        const surveyBackdrop = document.getElementById('surveyModalBackdrop');
+        const surveyClose = document.getElementById('surveyModalClose');
+        const surveyAlert = document.getElementById('surveyAlert');
+        const surveyProgressBadge = document.getElementById('surveyProgressBadge');
+        const surveyTabBtns = Array.from(document.querySelectorAll('.SurveyTabs [data-survey-tab]'));
+        const surveyPanels = Array.from(document.querySelectorAll('.SurveyPanel'));
+
+        const showSurveyAlert = (msg) => {
+          if (!surveyAlert) return;
+          if (!msg) {
+            surveyAlert.classList.remove('is-visible');
+            surveyAlert.textContent = '';
+          } else {
+            surveyAlert.textContent = msg;
+            surveyAlert.classList.add('is-visible');
+          }
+        };
+
+        const switchSurveyTab = (tabName) => {
+          showSurveyAlert('');
+          surveyTabBtns.forEach((btn) => {
+            const active = btn.dataset.surveyTab === tabName;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+          });
+          surveyPanels.forEach((panel) => {
+            panel.classList.toggle('is-active', panel.id === `surveyPanel-${tabName}`);
+          });
+        };
+
+        const openSurveyModal = (initialTab = 'identitas') => {
+          closeAllDropdowns();
+          closeHelpPopover();
+          switchSurveyTab(initialTab);
+          if (surveyBackdrop) surveyBackdrop.classList.add('is-open');
+        };
+
+        const closeSurveyModal = () => {
+          if (surveyBackdrop) surveyBackdrop.classList.remove('is-open');
+        };
+
+        document.querySelectorAll('[data-open-survey]').forEach((btn) => {
+          btn.addEventListener('click', () => openSurveyModal(btn.dataset.openSurvey || 'identitas'));
+        });
+        document.querySelectorAll('[data-survey-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchSurveyTab(btn.dataset.surveyTab));
+        });
+        if (surveyClose) surveyClose.addEventListener('click', closeSurveyModal);
+        if (surveyBackdrop) {
+          surveyBackdrop.addEventListener('click', (e) => {
+            if (e.target === surveyBackdrop) closeSurveyModal();
+          });
+        }
+
+        // Update 0/5 progress badge live
+        const updateSurveyProgress = () => {
+          let answered = 0;
+          for (let i = 1; i <= 5; i++) {
+            if (document.querySelector(`input[name="skm_q${i}"]:checked`)) answered++;
+          }
+          if (surveyProgressBadge) surveyProgressBadge.textContent = `${answered}/5 dijawab`;
+          return answered;
+        };
+
+        for (let i = 1; i <= 5; i++) {
+          document.querySelectorAll(`input[name="skm_q${i}"]`).forEach((radio) => {
+            radio.addEventListener('change', updateSurveyProgress);
+          });
+        }
+
+        // Tab 1 -> Tab 2 validation
+        const skmNextBtn = document.getElementById('skmNextBtn');
+        if (skmNextBtn) {
+          skmNextBtn.addEventListener('click', () => {
+            const nama = document.getElementById('skmNama').value.trim();
+            const gender = document.getElementById('skmGender').value;
+            const email = document.getElementById('skmEmail').value.trim();
+            const pend = document.getElementById('skmPendidikan').value;
+            const kerja = document.getElementById('skmPekerjaan').value;
+
+            if (!nama || !gender || !email || !pend || !kerja) {
+              showSurveyAlert('Mohon lengkapi seluruh kolom Form Identitas terlebih dahulu sebelum melanjutkan ke kuesioner.');
+              return;
+            }
+            switchSurveyTab('kuesioner');
+          });
+        }
+
+        // Tab 2 Submit with validation & confirmation summary
+        const skmSubmitBtn = document.getElementById('skmSubmitBtn');
+        const surveyQuestionsForm = document.getElementById('surveyQuestionsForm');
+        const surveySuccessCard = document.getElementById('surveySuccessCard');
+        const surveySummaryContent = document.getElementById('surveySummaryContent');
+        const skmResetBtn = document.getElementById('skmResetBtn');
+
+        if (skmSubmitBtn) {
+          skmSubmitBtn.addEventListener('click', () => {
+            const nama = document.getElementById('skmNama').value.trim();
+            const gender = document.getElementById('skmGender').value;
+            const email = document.getElementById('skmEmail').value.trim();
+            const pend = document.getElementById('skmPendidikan').value;
+            const kerja = document.getElementById('skmPekerjaan').value;
+
+            if (!nama || !gender || !email || !pend || !kerja) {
+              switchSurveyTab('identitas');
+              showSurveyAlert('Mohon lengkapi data identitas terlebih dahulu sebelum mengirim survei.');
+              return;
+            }
+
+            const answers = [];
+            for (let i = 1; i <= 5; i++) {
+              const checked = document.querySelector(`input[name="skm_q${i}"]:checked`);
+              if (!checked) {
+                showSurveyAlert(`Mohon jawab seluruh pertanyaan kuesioner (Pertanyaan ${i} belum dipilih).`);
+                return;
+              }
+              answers.push(checked.value);
+            }
+
+            showSurveyAlert('');
+            if (surveySummaryContent) {
+              const safeNama = nama.replace(/[<>&"]/g, '');
+              const safeEmail = email.replace(/[<>&"]/g, '');
+              surveySummaryContent.innerHTML = `
+                <div><strong>Responden:</strong> ${safeNama} (${gender}, ${pend}, ${kerja})</div>
+                <div><strong>Email:</strong> ${safeEmail}</div>
+                <div style="margin-top:8px;"><strong>Ringkasan Penilaian:</strong></div>
+                <ol style="margin:4px 0 0 18px;padding:0;">
+                  <li>Kelengkapan Persyaratan: <strong>${answers[0]}</strong></li>
+                  <li>Prosedur / Alur Mekanisme: <strong>${answers[1]}</strong></li>
+                  <li>Ketepatan Waktu Pelayanan: <strong>${answers[2]}</strong></li>
+                  <li>Pengetahuan &amp; Penguasaan Materi: <strong>${answers[3]}</strong></li>
+                  <li>Tanggung Jawab Petugas: <strong>${answers[4]}</strong></li>
+                </ol>`;
+            }
+            if (surveyQuestionsForm) surveyQuestionsForm.style.display = 'none';
+            if (surveySuccessCard) surveySuccessCard.style.display = 'block';
+          });
+        }
+
+        if (skmResetBtn) {
+          skmResetBtn.addEventListener('click', () => {
+            ['skmNama', 'skmGender', 'skmEmail', 'skmPendidikan', 'skmPekerjaan'].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.value = '';
+            });
+            for (let i = 1; i <= 5; i++) {
+              document.querySelectorAll(`input[name="skm_q${i}"]`).forEach((r) => { r.checked = false; });
+            }
+            updateSurveyProgress();
+            if (surveyQuestionsForm) surveyQuestionsForm.style.display = 'block';
+            if (surveySuccessCard) surveySuccessCard.style.display = 'none';
+            switchSurveyTab('identitas');
+          });
+        }
+
+        /* --------------------------------------------------------------------
+           8. QUICK-HELP FLOATING POPOVER & GLOBAL ESCAPE KEY HANDLER
+           -------------------------------------------------------------------- */
+        const helpToggleBtn = document.getElementById('helpToggleBtn');
+        const helpPopover = document.getElementById('helpPopover');
+        const helpCloseBtn = document.getElementById('helpCloseBtn');
+
+        const closeHelpPopover = () => {
+          if (helpPopover) helpPopover.classList.remove('is-open');
+          if (helpToggleBtn) helpToggleBtn.setAttribute('aria-expanded', 'false');
+        };
+
+        if (helpToggleBtn && helpPopover) {
+          helpToggleBtn.addEventListener('click', () => {
+            const open = helpPopover.classList.toggle('is-open');
+            helpToggleBtn.setAttribute('aria-expanded', String(open));
+          });
+        }
+        if (helpCloseBtn) helpCloseBtn.addEventListener('click', closeHelpPopover);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeAllDropdowns();
+            closeServiceModal();
+            closeSurveyModal();
+            closeHelpPopover();
+            if (searchResults) searchResults.classList.remove('is-open');
+          }
+        });
+      } catch (err) {
+        // Emergency fail-safe: ensure every element stays 100% visible if any runtime error occurs
+        document.querySelectorAll('[data-reveal]').forEach((el) => {
+          el.classList.remove('is-below-fold');
+          el.classList.add('is-revealed');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
