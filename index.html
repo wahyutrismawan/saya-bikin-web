@@ -2962,16 +2962,24 @@
     }
 
     .footer-app-promo__icon {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 14px;
-      background: rgba(255, 201, 51, 0.16);
-      border: 1px solid rgba(255, 201, 51, 0.35);
-      color: var(--yellow-accent);
+      background: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+    }
+
+    .footer-app-promo__icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .footer-app-promo__title {
@@ -4974,8 +4982,14 @@
       <!-- Ajakan Instal Aplikasi SIAPkerja di Google Play & App Store -->
       <div class="footer-app-promo" aria-label="Unduh Aplikasi SIAPkerja Mobile">
         <div class="footer-app-promo__info">
-          <span class="footer-app-promo__icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span class="footer-app-promo__icon">
+            <img
+              src="https://play-lh.googleusercontent.com/rmbElzQs6WAkR9cWGVmhW3j_c1MQ_BgZtiez1XxeeXscNfpyEOKxIw-iWhwM8MLsKL2bpjLhIyTmPC030_3dzQ=w480-h960-rw"
+              alt="Logo Aplikasi SIAPkerja Kemnaker"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
           </span>
           <div>
             <div class="footer-app-promo__title">Akses Layanan Lebih Praktis dengan Aplikasi SIAPkerja</div>
