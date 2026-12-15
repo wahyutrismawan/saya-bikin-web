@@ -2677,47 +2677,42 @@
           <!-- Splash Screen Popup Login SIAPkerja (Logo 12 bagian menyatu dari cache) -->
           <div class="siapkerja-splash" id="siapkerjaSplash" aria-hidden="true">
             <div class="splash-stage" id="siapkerjaSplashMount"></div>
-            <div class="siapkerja-splash__label">Menghubungkan ke SIAPkerja Kemnaker…</div>
+            <div class="siapkerja-splash__label" id="siapkerjaSplashLabel">Menghubungkan ke SIAPkerja Kemnaker…</div>
             <div class="splash-bar"><div class="splash-bar__fill"></div></div>
           </div>
 
-          <div class="siapkerja-frame-fallback">
+          <!-- Panel SSO Popup (tanpa iframe agar cookie SameSite=Lax tersimpan & tombol tidak terhalang) -->
+          <div class="siapkerja-frame-fallback" style="z-index: 2;">
             <div style="color: #15406a;">
-              <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true">
+              <svg width="52" height="52" viewBox="0 0 100 100" aria-hidden="true">
                 <use href="#official-kemnaker-mark"></use>
               </svg>
             </div>
-            <strong style="color: var(--navy-heading); font-size: 16px;">Login Resmi Akun SIAPkerja</strong>
-            <p class="caption" style="max-width: 420px;">
-              Demi keamanan SSO Kemnaker, silakan masuk melalui jendela login resmi SIAPkerja di bawah ini. Setelah selesai login, halaman otomatis mengarah ke portal PPID.
+            <strong style="color: var(--navy-heading); font-size: 17px;" id="siapkerjaPanelHeading">
+              Autentikasi Resmi SSO SIAPkerja
+            </strong>
+            <p class="caption" id="siapkerjaPanelDesc" style="max-width: 430px; line-height: 1.6;">
+              Klik tombol di bawah untuk membuka jendela login resmi SIAPkerja. Setelah berhasil masuk, tutup jendela login (atau klik <strong>Masuk Dashboard PPID</strong>) untuk langsung dialihkan ke dashboard.
             </p>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
               <button type="button" class="btn btn--primary" id="skFallbackPopupBtn">
-                Masuk via Jendela SIAPkerja ↗
+                Masuk dengan SIAPkerja ↗
               </button>
               <a id="skGoPpidBtn" href="https://ppid.kemnaker.go.id/login" class="btn btn--outline">
-                Lanjut ke Portal PPID →
+                Masuk Dashboard PPID →
               </a>
             </div>
           </div>
-
-          <iframe
-            id="siapkerjaIframe"
-            class="siapkerja-iframe"
-            src=""
-            title="Halaman Login SIAPkerja PPID Kemnaker"
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
         </div>
 
         <div class="siapkerja-footer-bar">
-          <span class="caption" id="siapkerjaStatusNote">Selesai login di jendela SIAPkerja? Halaman akan langsung beralih ke portal PPID.</span>
+          <span class="caption" id="siapkerjaStatusNote">Sesi login SIAPkerja otomatis tersimpan untuk masuk ke Dashboard PPID.</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
             <button type="button" class="btn btn--primary btn--sm" id="skOfficialWindowBtn">
-              Buka Login SIAPkerja ↗
+              Buka Jendela Login ↗
             </button>
             <a id="skDirectLink" href="https://ppid.kemnaker.go.id/login" class="btn btn--outline btn--sm">
-              Masuk Portal PPID →
+              Lanjut ke Dashboard →
             </a>
           </div>
         </div>
