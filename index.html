@@ -1445,7 +1445,7 @@
       background: var(--yellow-accent);
     }
     /* ====== AKHIR BAGIAN 1: LANJUTKAN DENGAN BAGIAN 2 DI BAWAH BARIS INI ====== */
-    /* =========================================================================
+   /* =========================================================================
        8. PRIMARY ACTIONS & KARTU LAYANAN INFORMASI PUBLIK INTERAKTIF
        ========================================================================= */
     .actions-section {
@@ -1505,9 +1505,7 @@
       transform: scaleX(1);
     }
 
-    .action-card__body {
-      flex: 1;
-    }
+    .action-card__body { flex: 1; }
 
     .action-card__body p {
       margin-top: 4px;
@@ -1681,9 +1679,7 @@
       color: var(--teal-primary);
     }
 
-    html[data-theme="dark"] .service-card:hover .service-card__badge {
-      color: #5EEAD4;
-    }
+    html[data-theme="dark"] .service-card:hover .service-card__badge { color: #5EEAD4; }
 
     .service-card__title {
       margin-top: 16px;
@@ -1693,13 +1689,8 @@
       transition: color 0.2s ease;
     }
 
-    .service-card:hover .service-card__title {
-      color: var(--teal-primary);
-    }
-
-    html[data-theme="dark"] .service-card:hover .service-card__title {
-      color: #5EEAD4;
-    }
+    .service-card:hover .service-card__title { color: var(--teal-primary); }
+    html[data-theme="dark"] .service-card:hover .service-card__title { color: #5EEAD4; }
 
     .service-card__desc {
       margin-top: 6px;
@@ -1717,14 +1708,12 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--teal-primary);
-      opacity: 0.78;
+      opacity: 0.8;
       transform: translateX(0);
       transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html[data-theme="dark"] .service-card__cta {
-      color: #5EEAD4;
-    }
+    html[data-theme="dark"] .service-card__cta { color: #5EEAD4; }
 
     .service-card:hover .service-card__cta {
       opacity: 1;
@@ -1732,7 +1721,7 @@
     }
 
     /* =========================================================================
-       9. RINGKASAN STATISTIK 2026 (BAR, STATUS + WAKTU PELAYANAN, PIE KATEGORI)
+       9. RINGKASAN STATISTIK 2026 (PRESISI TINGGI TANPA RUANG KOSONG)
        ========================================================================= */
     .stats-grid {
       display: grid;
@@ -1785,8 +1774,8 @@
     .bar-chart-wrap {
       display: flex;
       gap: 8px;
-      height: 190px;
-      padding-top: 16px;
+      height: 185px;
+      padding-top: 14px;
       margin-bottom: 16px;
     }
 
@@ -1974,24 +1963,14 @@
       font-weight: 800;
     }
 
-    /* Kartu Waktu Pelayanan (Menggantikan Alasan Penolakan) */
+    /* Kartu Waktu Pelayanan Ringkas (Tanpa teks & kotak tambahan di bawahnya) */
     .service-time-card {
-      margin-top: 16px;
-      flex: 1;
-      border-radius: 16px;
-      padding: 18px 16px;
-      background: linear-gradient(155deg, #EDF6F5 0%, #E7F0FA 100%);
-      border: 1px solid #C8E2E4;
+      margin-top: auto;
+      padding-top: 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       text-align: center;
-    }
-
-    html[data-theme="dark"] .service-time-card {
-      background: linear-gradient(155deg, rgba(10, 133, 119, 0.16) 0%, rgba(21, 64, 106, 0.28) 100%);
-      border-color: rgba(94, 234, 212, 0.24);
     }
 
     .service-time-card__kicker {
@@ -2006,20 +1985,12 @@
       color: var(--teal-primary);
     }
 
-    html[data-theme="dark"] .service-time-card__kicker {
-      color: #5EEAD4;
-    }
-
-    .service-time-card__desc {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-body);
-      line-height: 1.45;
-    }
+    html[data-theme="dark"] .service-time-card__kicker { color: #5EEAD4; }
 
     .sla-banner {
-      padding: 13px 14px;
-      border-radius: 13px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
       background: linear-gradient(90deg, #15406a, #0A8577);
       color: #FFFFFF;
       font-size: 23px;
@@ -2028,50 +1999,27 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 8px 18px rgba(10, 133, 119, 0.22);
+      box-shadow: 0 8px 18px rgba(10, 133, 119, 0.2);
     }
 
-    .service-time-meta {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .service-time-pill {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--surface-card);
-      border: 1px solid var(--border-color);
-      font-size: 11.5px;
-      color: var(--text-body);
-      line-height: 1.35;
-    }
-
-    .service-time-pill strong {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text-heading);
-      margin-bottom: 1px;
-    }
-
-    /* Diagram Pie Kategori Pemohon (3 Kategori Baru) */
+    /* Diagram Pie Kategori Pemohon */
     .pie-chart-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex: 1;
       justify-content: space-between;
     }
 
     .pie-visual {
       position: relative;
-      width: 196px;
-      height: 196px;
+      width: 174px;
+      height: 174px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px auto 0;
+      margin: 0 auto;
     }
 
     .pie-svg {
@@ -2083,20 +2031,20 @@
 
     .pie-slice {
       fill: none;
-      stroke-width: 28;
+      stroke-width: 26;
       cursor: pointer;
       transition: stroke-width 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
     }
 
     .pie-slice:hover,
     .pie-slice.is-active {
-      stroke-width: 33;
+      stroke-width: 31;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
     }
 
     .pie-center-info {
       position: absolute;
-      inset: 34px;
+      inset: 31px;
       border-radius: 50%;
       background: var(--surface-card);
       display: flex;
@@ -2104,32 +2052,32 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px;
+      padding: 6px;
       box-shadow: inset 0 0 0 1px var(--border-color);
       pointer-events: none;
     }
 
     .pie-center-info__num {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       line-height: 1.1;
       color: var(--text-heading);
     }
 
     .pie-center-info__label {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
       line-height: 1.25;
-      max-width: 104px;
+      max-width: 96px;
     }
 
     .pie-legend {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       margin-top: auto;
     }
 
@@ -2138,8 +2086,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 13px;
+      padding: 9px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border-color);
       background: var(--surface-soft);
       cursor: pointer;
@@ -2161,8 +2109,8 @@
     }
 
     .pie-swatch {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 4px;
       flex-shrink: 0;
     }
@@ -2185,7 +2133,7 @@
     }
 
     .pie-legend-pct {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--surface-card);
@@ -2363,7 +2311,7 @@
     .media-card__link:hover { text-decoration: underline; }
 
     /* =========================================================================
-       11. BERITA KEMNAKER (TERMASUK FALLBACK RAPI ANTI GAMBAR RUSAK)
+       11. BERITA KEMNAKER
        ========================================================================= */
     .news-grid {
       display: grid;
@@ -2404,9 +2352,7 @@
       z-index: 2;
     }
 
-    .news-card__media.is-img-fallback img {
-      display: none;
-    }
+    .news-card__media.is-img-fallback img { display: none; }
 
     .news-card__fallback {
       position: absolute;
@@ -2422,11 +2368,7 @@
       text-align: center;
     }
 
-    .news-card__fallback svg {
-      width: 44px;
-      height: 44px;
-      opacity: 0.9;
-    }
+    .news-card__fallback svg { width: 44px; height: 44px; opacity: 0.9; }
 
     .news-card__fallback span {
       font-size: 11px;
@@ -2436,9 +2378,7 @@
       opacity: 0.86;
     }
 
-    .news-card:hover .news-card__media img {
-      transform: scale(1.04);
-    }
+    .news-card:hover .news-card__media img { transform: scale(1.04); }
 
     .news-date-badge {
       position: absolute;
@@ -2454,17 +2394,8 @@
       line-height: 1.1;
     }
 
-    .news-date-badge strong {
-      display: block;
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .news-date-badge span {
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748B;
-    }
+    .news-date-badge strong { display: block; font-size: 16px; font-weight: 800; }
+    .news-date-badge span   { font-size: 11px; font-weight: 700; color: #64748B; }
 
     .news-card__body {
       padding: 18px;
@@ -2504,20 +2435,12 @@
       color: var(--text-muted);
     }
 
-    .news-card__read {
-      font-weight: 700;
-      color: var(--teal-primary);
-    }
-
+    .news-card__read { font-weight: 700; color: var(--teal-primary); }
     html[data-theme="dark"] .news-card__read { color: #5EEAD4; }
-
-    .news-footer-cta {
-      margin-top: 32px;
-      text-align: center;
-    }
+    .news-footer-cta { margin-top: 32px; text-align: center; }
 
     /* =========================================================================
-       12. MEDIA SOSIAL (IG + 2 YOUTUBE SEJAJAR) & GPR KOMDIGI PALING BAWAH (3)
+       12. MEDIA SOSIAL (IG + 2 YOUTUBE SEJAJAR) & GPR KOMDIGI PALING BAWAH
        ========================================================================= */
     .social-top-grid {
       display: grid;
@@ -2618,11 +2541,7 @@
       overflow: hidden;
     }
 
-    .yt-card__thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .yt-card__thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     .yt-chip {
       position: absolute;
@@ -2738,11 +2657,7 @@
       color: var(--text-heading);
     }
 
-    .gpr-item__date {
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .gpr-item__date { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
 
     /* =========================================================================
        13. INFORMASI TERDISTRIBUSI & TAUTAN LEMBAGA
@@ -2804,11 +2719,7 @@
 
     .quote-nav button:hover { background: var(--teal-primary); }
 
-    .quote-counter {
-      font-size: 13px;
-      font-weight: 700;
-      color: #B8CCE2;
-    }
+    .quote-counter { font-size: 13px; font-weight: 700; color: #B8CCE2; }
 
     .partners-card {
       background: var(--bg-light);
@@ -2958,25 +2869,25 @@
 
     /* =========================================================================
        15. KONTROL MENGAMBANG:
-           - SLIDER MODE GELAP/TERANG (POJOK KIRI BAWAH)
-           - TOMBOL DISABILITAS BESAR & JELAS (SISI KIRI / KONTRAS TINGGI)
-           - FLOATING DOCK SURVEI & BANTUAN (POJOK KANAN BAWAH)
+           - POJOK KIRI BAWAH: SLIDER MODE GELAP/TERANG (ATAS) + SURVEI (BAWAH)
+           - POJOK KANAN BAWAH: DISABILITAS KUNING (ATAS) + BANTUAN (BAWAH)
        ========================================================================= */
-    /* Slider Mode Gelap / Terang di Pojok Kiri Bawah */
-    .theme-dock-left {
+    .bottom-left-dock {
       position: fixed;
       left: 18px;
       bottom: 20px;
       z-index: 1150;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .theme-slider-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 12px 6px 7px;
+      padding: 6px 13px 6px 7px;
       border-radius: 999px;
       background: var(--surface-card);
       border: 1.5px solid var(--border-strong);
@@ -2994,8 +2905,8 @@
 
     .theme-track {
       position: relative;
-      width: 56px;
-      height: 28px;
+      width: 54px;
+      height: 26px;
       border-radius: 999px;
       background: linear-gradient(90deg, #E0F2FE, #FEF3C7);
       border: 1px solid #CBD5E1;
@@ -3011,13 +2922,7 @@
       border-color: #334155;
     }
 
-    .theme-track__ico {
-      width: 14px;
-      height: 14px;
-      z-index: 1;
-      transition: opacity 0.25s ease;
-    }
-
+    .theme-track__ico { width: 13px; height: 13px; z-index: 1; }
     .theme-track__ico--sun  { color: #D97706; }
     .theme-track__ico--moon { color: #93C5FD; }
 
@@ -3025,8 +2930,8 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #FFFFFF;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
@@ -3043,69 +2948,7 @@
       text-align: left;
     }
 
-    /* Tombol Disabilitas Besar, Kontras Tinggi & Jelas (Terutama di Mobile) */
-    .a11y-big-btn {
-      position: fixed;
-      left: 0;
-      top: 52%;
-      transform: translateY(-50%);
-      z-index: 1180;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 56px;
-      padding: 12px 16px 12px 14px;
-      border-radius: 0 18px 18px 0;
-      background: #A3E635;
-      color: #0B1F38;
-      border: 2px solid #0B1F38;
-      border-left: none;
-      box-shadow: 0 10px 28px rgba(15, 37, 64, 0.28);
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      transition: transform 0.22s ease, background-color 0.2s ease, box-shadow 0.22s ease;
-    }
-
-    .a11y-big-btn:hover,
-    .a11y-big-btn:focus-visible {
-      background: #BEF264;
-      transform: translateY(-50%) translateX(3px);
-      box-shadow: 0 14px 32px rgba(15, 37, 64, 0.35);
-      outline: 3px solid var(--yellow-accent);
-      outline-offset: 2px;
-    }
-
-    .a11y-big-btn svg {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-
-    .a11y-drawer {
-      position: fixed;
-      left: 16px;
-      top: 52%;
-      transform: translateY(-50%) translateX(-12px);
-      width: min(330px, calc(100vw - 32px));
-      background: var(--surface-card);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--shadow-lg);
-      z-index: 1250;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
-    }
-
-    .a11y-drawer.is-open {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    /* Floating Dock Kanan Bawah */
+    /* Pojok Kanan Bawah: Disabilitas (Kuning Senada) + Bantuan */
     .floating-dock {
       position: fixed;
       right: 18px;
@@ -3126,7 +2969,7 @@
       font-size: 13.5px;
       font-weight: 700;
       box-shadow: 0 10px 26px rgba(15, 37, 64, 0.24);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
     .fab-btn:hover { transform: translateY(-2px); }
@@ -3137,30 +2980,56 @@
       color: #FFFFFF;
     }
 
+    /* Tombol Disabilitas Senada (Background Kuning #FFC933 + Teks Navy) */
+    .fab-btn--a11y {
+      padding: 12px 18px;
+      min-height: 50px;
+      background: var(--yellow-accent);
+      color: #0F2540;
+      border: 2px solid rgba(15, 37, 64, 0.16);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(255, 201, 51, 0.36);
+    }
+
+    .fab-btn--a11y:hover {
+      background: #FFD55C;
+      box-shadow: 0 14px 30px rgba(255, 201, 51, 0.45);
+    }
+
+    .fab-btn--a11y svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
     .fab-btn--help {
       padding: 11px 16px;
       background: var(--teal-primary);
       color: #FFFFFF;
     }
 
-    .help-popover {
+    /* Panel Drawer Disabilitas & Bantuan di Pojok Kanan Bawah */
+    .help-popover,
+    .a11y-drawer {
       position: fixed;
       right: 18px;
-      bottom: 132px;
-      width: min(320px, calc(100vw - 32px));
+      bottom: 140px;
+      width: min(330px, calc(100vw - 32px));
       background: var(--surface-card);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 18px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
       box-shadow: var(--shadow-lg);
-      z-index: 1200;
+      z-index: 1250;
       opacity: 0;
       visibility: hidden;
       transform: translateY(10px);
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
     }
 
-    .help-popover.is-open {
+    .help-popover.is-open,
+    .a11y-drawer.is-open {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -3232,7 +3101,7 @@
     html.a11y-links a { text-decoration: underline !important; text-underline-offset: 3px; }
 
     /* =========================================================================
-       16. MODAL POPUP: SIAPKERJA, LIGHTBOX PREVIEW, STATUS, SKM & VIDEO
+       16. MODAL POPUP: LOGIN SIAPKERJA, LIGHTBOX PREVIEW, STATUS, SKM & VIDEO
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -3274,7 +3143,7 @@
     }
 
     .modal-dialog--wide      { max-width: 720px; }
-    .modal-dialog--siapkerja { max-width: 540px; }
+    .modal-dialog--siapkerja { max-width: 520px; }
     .modal-dialog--preview   { max-width: 860px; }
 
     .modal-header {
@@ -3310,43 +3179,163 @@
 
     .modal-body--flush { padding: 0; }
 
-    .siapkerja-stage {
-      position: relative;
-      min-height: 310px;
-      padding: 32px 24px;
+    /* Popup Login SIAPkerja (Panduan & Status Tertaut Hanya di Popup) */
+    .sk-modal-body {
+      padding: 26px 24px 22px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .sk-emblem-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: var(--surface-tint);
+      border: 1.5px solid var(--border-color);
+      color: var(--brand-title);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sk-guide-card {
+      width: 100%;
+      text-align: left;
       background: var(--surface-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
     }
 
-    .siapkerja-splash-box {
+    .sk-guide-card__title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal-primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    html[data-theme="dark"] .sk-guide-card__title { color: #5EEAD4; }
+
+    .sk-guide-steps {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.48;
     }
 
-    .siapkerja-splash-box.is-hidden { display: none; }
-
-    .siapkerja-actions-box {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      max-width: 420px;
-    }
-
-    .siapkerja-actions-box.is-show {
+    .sk-guide-step {
       display: flex;
-      animation: fadeSlideIn 0.35s ease;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .sk-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--navy-official);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .sk-account-field {
+      width: 100%;
+      text-align: left;
+    }
+
+    .sk-account-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .sk-btn-row {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .sk-btn-row .btn {
+      flex: 1;
+      min-width: 185px;
+    }
+
+    /* Tampilan Ketika Akun SIAPkerja Sudah Tertaut */
+    .sk-linked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #059669;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    html[data-theme="dark"] .sk-linked-badge { color: #34D399; }
+
+    .sk-linked-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+    }
+
+    .sk-welcome-box {
+      width: 100%;
+      padding: 18px 18px;
+      border-radius: 16px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-color);
+    }
+
+    .sk-welcome-box__greeting {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-heading);
+    }
+
+    .sk-welcome-box__name {
+      color: var(--teal-primary);
+    }
+
+    html[data-theme="dark"] .sk-welcome-box__name { color: #5EEAD4; }
+
+    .sk-welcome-box__desc {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.55;
     }
 
     .siapkerja-footer-bar {
-      padding: 14px 22px;
-      background: var(--surface-card);
+      padding: 13px 22px;
+      background: var(--surface-soft);
       border-top: 1px solid var(--border-color);
       display: flex;
       align-items: center;
@@ -3536,7 +3525,6 @@
     @media (max-width: 1024px) {
       .nav-menu { display: none; }
       .navbar__actions .btn--primary { display: none; }
-      .sso-status-pill { display: none !important; }
       .mobile-toggle { display: inline-flex; }
 
       .hero__grid       { grid-template-columns: 1fr; gap: 32px; }
@@ -3599,7 +3587,7 @@
       .partners-card { text-align: center; padding: 22px 16px; }
       .partners-grid { grid-template-columns: 1fr; }
 
-      .footer { padding-bottom: 84px; }
+      .footer { padding-bottom: 92px; }
       .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; }
       .footer .brand-ppid { justify-content: center; }
       .footer__socials { justify-content: center; }
@@ -3607,42 +3595,30 @@
       .footer__contact-item { justify-content: center; text-align: center; }
       .footer__bottom { justify-content: center; text-align: center; }
 
-      /* Tombol Disabilitas Lebih Besar & Menonjol di Mobile */
-      .a11y-big-btn {
-        top: 50%;
-        min-height: 60px;
-        min-width: 58px;
-        padding: 12px 15px 12px 13px;
-        border-radius: 0 20px 20px 0;
+      /* Pojok Kiri Bawah (Slider Tema di atas + Tombol Survei di bawah) */
+      .bottom-left-dock { left: 12px; bottom: 14px; gap: 8px; }
+      .theme-slider-btn { padding: 6px 8px; }
+      .theme-slider-label { display: none; }
+      .fab-btn--survey span { display: none; }
+      .fab-btn--survey { width: 48px; height: 48px; padding: 0; }
+
+      /* Pojok Kanan Bawah (Tombol Disabilitas Kuning Besar & Jelas + Bantuan) */
+      .floating-dock { right: 12px; bottom: 14px; gap: 8px; }
+      .fab-btn--a11y {
+        min-height: 54px;
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .fab-btn--a11y svg { width: 26px; height: 26px; }
+      .fab-btn--help span { display: none; }
+      .fab-btn--help { width: 48px; height: 48px; padding: 0; }
+
+      .help-popover,
+      .a11y-drawer {
+        right: 12px;
+        bottom: 132px;
       }
 
-      .a11y-big-btn svg {
-        width: 32px;
-        height: 32px;
-      }
-
-      .a11y-big-btn__text {
-        display: none;
-      }
-
-      /* Slider Mode Gelap/Terang Pojok Kiri Bawah tetap ringkas di HP */
-      .theme-dock-left {
-        left: 12px;
-        bottom: 14px;
-      }
-
-      .theme-slider-btn {
-        padding: 6px 8px;
-      }
-
-      .theme-slider-label {
-        display: none;
-      }
-
-      /* Floating Dock Kanan Bawah */
-      .floating-dock { right: 12px; bottom: 14px; }
-      .fab-btn--survey span, .fab-btn--help span { display: none; }
-      .fab-btn--survey, .fab-btn--help { width: 48px; height: 48px; padding: 0; }
       .radio-grid { grid-template-columns: 1fr; }
     }
 
@@ -3835,7 +3811,7 @@
     </div>
   </div>
 
-  <!-- 2. STICKY NAVBAR -->
+  <!-- 2. STICKY NAVBAR (BERSIH TANPA INDIKATOR SIAPKERJA DI HEADER) -->
   <header class="navbar" id="mainNavbar">
     <div class="container navbar__inner">
       <a class="brand-ppid" href="#beranda" aria-label="PPID Kementerian Ketenagakerjaan RI Beranda">
@@ -3919,11 +3895,6 @@
       </nav>
 
       <div class="navbar__actions">
-        <div class="sso-status-pill" id="ssoStatusPill" title="Akun SIAPkerja tertaut — klik Permohonan Informasi untuk langsung masuk Dashboard PPID">
-          <span class="sso-status-pill__dot" aria-hidden="true"></span>
-          <span>SIAPkerja Tertaut</span>
-          <button type="button" class="sso-status-pill__reset" id="ssoResetSessionBtn" title="Ganti akun / login ulang SIAPkerja" aria-label="Reset sesi login SIAPkerja">✕</button>
-        </div>
         <button type="button" class="btn btn--primary" data-open-siapkerja="permohonan">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
           Permohonan Informasi
@@ -3953,18 +3924,10 @@
         <button type="button" class="mobile-drawer__close" data-close-drawer aria-label="Tutup menu">✕</button>
       </div>
 
-      <div class="mobile-sso-banner" id="mobileSsoBanner">
-        <span style="display:inline-flex;align-items:center;gap:7px;">
-          <span class="sso-status-pill__dot" aria-hidden="true"></span>
-          SIAPkerja Tertaut (Langsung Dashboard)
-        </span>
-        <button type="button" id="mobileSsoResetBtn" style="font-weight:800;font-size:12px;text-decoration:underline;">Ganti</button>
-      </div>
-
       <div class="mobile-drawer__section-label">Menu Utama</div>
 
       <div class="mobile-acc-list" id="mobileAccordion">
-        <!-- Beranda (Langsung) -->
+        <!-- Beranda -->
         <a href="#beranda" class="mobile-acc-direct" data-close-drawer>
           <span class="mobile-acc-left">
             <span class="mobile-acc-ico" aria-hidden="true">
@@ -4277,7 +4240,7 @@
       </div>
     </section>
 
-    <!-- 6. RINGKASAN STATISTIK DATA (WAKTU PELAYANAN + DIAGRAM PIE 3 KATEGORI) -->
+    <!-- 6. RINGKASAN STATISTIK DATA (WAKTU LAYANAN RINGKAS + DIAGRAM PIE PRESISI) -->
     <section id="ringkasan-statistik" class="section section--white">
       <div class="container">
         <div class="section-head reveal">
@@ -4323,7 +4286,7 @@
             </div>
           </div>
 
-          <!-- Panel 2: Status Penyelesaian + WAKTU PELAYANAN (Menggantikan Alasan Penolakan) -->
+          <!-- Panel 2: Status Penyelesaian + Waktu Pelayanan Ringkas (Tanpa Teks/Kotak Tambahan) -->
           <div class="stat-panel reveal delay-1">
             <div class="stat-panel__head">
               <h3 class="stat-panel__title">
@@ -4352,20 +4315,9 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 WAKTU PELAYANAN INFORMASI
               </div>
-              <p class="service-time-card__desc">Rata-rata waktu pemenuhan permintaan informasi publik oleh PPID Kemnaker RI</p>
               <div class="sla-banner">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span><span class="count-num" data-count="1" id="statSlaDays">0</span> Hari Kerja</span>
-              </div>
-              <div class="service-time-meta">
-                <div class="service-time-pill">
-                  <strong>Jam Layanan PTSA</strong>
-                  Senin–Jumat • 08.00–16.00
-                </div>
-                <div class="service-time-pill">
-                  <strong>Tarif / Biaya</strong>
-                  Gratis (Rp 0)
-                </div>
               </div>
             </div>
           </div>
@@ -4398,12 +4350,15 @@
       </div>
     </section>
 
-    <!-- 7. KONTEN INFORMASI (VIDEO YOUTUBE, INFOGRAFIS & GALERI + POPUP LIGHTBOX) -->
+    <!-- 7. KONTEN INFORMASI (IKON EDUKASI & DOKUMENTASI BARU BERBENTUK BUKU TERBUKA) -->
     <section id="konten-informasi" class="section section--light">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
             EDUKASI &amp; DOKUMENTASI
           </span>
           <h2 class="h2-section">Konten Informasi</h2>
@@ -4481,7 +4436,7 @@
       </div>
     </section>
 
-    <!-- 8. BERITA KEMNAKER (ANTI GAMBAR RUSAK + TRANSISI SPLASH) -->
+    <!-- 8. BERITA KEMNAKER -->
     <section id="berita" class="section section--white">
       <div class="container">
         <div class="section-head reveal">
@@ -4696,7 +4651,7 @@
     </section>
   </main>
 
-  <!-- 11. FOOTER RESMI (ALAMAT DIPERBARUI KE GEDUNG B LANTAI I PTSA) -->
+  <!-- 11. FOOTER RESMI -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -4778,8 +4733,8 @@
     </div>
   </footer>
 
-  <!-- 12A. SLIDER MODE GELAP / TERANG (POJOK KIRI BAWAH) -->
-  <div class="theme-dock-left" aria-label="Pengaturan Tema Tampilan">
+  <!-- 12A. POJOK KIRI BAWAH: SLIDER MODE GELAP/TERANG (ATAS) + SURVEI KEPUASAN (BAWAH) -->
+  <div class="bottom-left-dock" aria-label="Pengaturan Tema dan Survei Kepuasan">
     <button type="button" class="theme-slider-btn" id="themeToggleBtn" role="switch" aria-checked="false" aria-label="Ubah mode terang dan gelap">
       <span class="theme-track" aria-hidden="true">
         <svg class="theme-track__ico theme-track__ico--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -4788,19 +4743,32 @@
       </span>
       <span class="theme-slider-label" id="themeLabelText">Terang</span>
     </button>
+
+    <button type="button" class="fab-btn fab-btn--survey" data-open-modal="modalSurvey" aria-label="Buka Survei Kepuasan Masyarakat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Survei Kepuasan</span>
+    </button>
   </div>
 
-  <!-- 12B. TOMBOL DISABILITAS BESAR & JELAS (SISI KIRI — KONTRAS TINGGI) -->
-  <button type="button" class="a11y-big-btn" id="a11yToggleBtn" aria-label="Buka Menu Aksesibilitas Disabilitas" aria-expanded="false" title="Menu Aksesibilitas &amp; Ramah Disabilitas">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="4.5" r="2"/>
-      <path d="M12 8.5v5.5h4.5l2 4.5"/>
-      <path d="M9 11h5.5"/>
-      <path d="M14.5 18.2a5 5 0 1 1-6-5.2"/>
-    </svg>
-    <span class="a11y-big-btn__text">Disabilitas</span>
-  </button>
+  <!-- 12B. POJOK KANAN BAWAH: DISABILITAS (KUNING SENADA, BESAR & JELAS) + BANTUAN -->
+  <div class="floating-dock" aria-label="Aksesibilitas Disabilitas dan Bantuan">
+    <button type="button" class="fab-btn fab-btn--a11y" id="a11yToggleBtn" aria-label="Buka Menu Aksesibilitas Disabilitas" aria-expanded="false" title="Menu Aksesibilitas &amp; Ramah Disabilitas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="2"/>
+        <path d="M12 8.5v5.5h4.5l2 4.5"/>
+        <path d="M9 11h5.5"/>
+        <path d="M14.5 18.2a5 5 0 1 1-6-5.2"/>
+      </svg>
+      <span>Disabilitas</span>
+    </button>
 
+    <button type="button" class="fab-btn fab-btn--help" id="helpToggleBtn" aria-label="Buka Bantuan Cepat" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      <span>Bantuan</span>
+    </button>
+  </div>
+
+  <!-- Panel Drawer Aksesibilitas Disabilitas (Kanan Bawah) -->
   <div class="a11y-drawer" id="a11yDrawer" role="dialog" aria-label="Pengaturan Aksesibilitas Disabilitas">
     <div class="help-popover__head">
       <strong style="display:inline-flex;align-items:center;gap:8px;">
@@ -4821,18 +4789,7 @@
     <button type="button" class="btn btn--outline btn--sm" style="width:100%;margin-top:12px;" data-a11y="reset">Kembalikan Pengaturan Standar</button>
   </div>
 
-  <!-- 12C. FLOATING DOCK KANAN BAWAH (SURVEI & BANTUAN) -->
-  <div class="floating-dock" aria-label="Tombol Akses Cepat">
-    <button type="button" class="fab-btn fab-btn--survey" data-open-modal="modalSurvey" aria-label="Buka Survei Kepuasan Masyarakat">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Survei Kepuasan</span>
-    </button>
-    <button type="button" class="fab-btn fab-btn--help" id="helpToggleBtn" aria-label="Buka Bantuan Cepat" aria-expanded="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-      <span>Bantuan</span>
-    </button>
-  </div>
-
+  <!-- Popover Bantuan Cepat (Kanan Bawah) -->
   <div class="help-popover" id="helpPopover" role="dialog" aria-label="Bantuan Cepat PPID">
     <div class="help-popover__head">
       <strong>Bantuan Layanan PPID</strong>
@@ -4846,7 +4803,7 @@
     </div>
   </div>
 
-  <!-- 13. MODAL POPUP: LOGIN SIAPKERJA -->
+  <!-- 13. MODAL POPUP: LOGIN SIAPKERJA (PANDUAN + SAPAAN SELAMAT DATANG KEMBALI SAAT TERTAUT) -->
   <div class="modal-backdrop" id="modalSiapkerja" role="dialog" aria-modal="true" aria-labelledby="siapkerjaTitle">
     <div class="modal-dialog modal-dialog--siapkerja">
       <div class="modal-header">
@@ -4856,34 +4813,86 @@
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Tutup">✕</button>
       </div>
+
       <div class="modal-body modal-body--flush">
-        <div class="siapkerja-stage">
-          <div class="siapkerja-splash-box" id="siapkerjaSplashBox">
-            <div class="splash-stage splash-stage--sm" id="siapkerjaSplashMount" aria-hidden="true"></div>
-            <div class="splash-brand">
-              <div class="splash-brand__title" style="font-size:17px;">SSO SIAPkerja Kemnaker</div>
-              <div class="splash-brand__sub" id="siapkerjaSplashText">Menyiapkan jendela autentikasi terpadu…</div>
+        <!-- KONDISI 1: BELUM TERTAUT (Tombol Login SIAPkerja + Lanjut ke Dashboard + Panduan Singkat) -->
+        <div class="sk-modal-body" id="skStateUnlinked">
+          <div class="sk-emblem-circle" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>
+          </div>
+          <div>
+            <strong style="font-size:17px; display:block;">Masuk dengan Akun SIAPkerja</strong>
+            <p class="caption" style="margin-top:4px; color:var(--text-body);">Akses layanan permohonan dan keberatan informasi publik secara terpadu.</p>
+          </div>
+
+          <div class="sk-guide-card">
+            <div class="sk-guide-card__title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              Panduan Singkat Login
             </div>
-            <div class="splash-bar" style="width:150px;" aria-hidden="true">
-              <div class="splash-bar__fill"></div>
+            <div class="sk-guide-steps">
+              <div class="sk-guide-step">
+                <span class="sk-step-num">1</span>
+                <span>Klik tombol <strong>Login SIAPkerja</strong> di bawah untuk membuka halaman masuk resmi SIAPkerja.</span>
+              </div>
+              <div class="sk-guide-step">
+                <span class="sk-step-num">2</span>
+                <span>Setelah berhasil masuk ke akun Anda, silakan <strong>tutup (close) tab/jendela login</strong> tersebut.</span>
+              </div>
+              <div class="sk-guide-step">
+                <span class="sk-step-num">3</span>
+                <span>Klik <strong>Lanjut ke Dashboard</strong> pada popup ini untuk langsung membuka Dashboard PPID Kemnaker.</span>
+              </div>
             </div>
           </div>
 
-          <div class="siapkerja-actions-box" id="siapkerjaActionsBox">
-            <div style="color: var(--brand-title);">
-              <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true"><use href="#official-kemnaker-mark"></use></svg>
-            </div>
-            <strong style="font-size: 16.5px;">Autentikasi SIAPkerja Siap</strong>
-            <p class="caption" style="font-size: 13.5px; color: var(--text-body);">Selesaikan login di jendela SSO SIAPkerja. Setelah tertaut, kunjungan berikutnya langsung masuk ke <strong>Dashboard PPID Kemnaker</strong> tanpa login ulang.</p>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
-              <button type="button" class="btn btn--primary" id="skOpenPopupBtn">Buka Jendela Login SIAPkerja ↗</button>
-              <button type="button" class="btn btn--outline" id="skGoDashboardBtn">Langsung Dashboard PPID →</button>
-            </div>
+          <div class="sk-account-field">
+            <label for="skAccountNameInput">Nama / Email Akun SIAPkerja Anda (opsional, untuk pengingat sapaan)</label>
+            <input type="text" id="skAccountNameInput" class="form-control" placeholder="Contoh: Budi Santoso atau budi@email.com" autocomplete="name" />
+          </div>
+
+          <div class="sk-btn-row">
+            <button type="button" class="btn btn--primary" id="skOpenPopupBtn">Login SIAPkerja ↗</button>
+            <button type="button" class="btn btn--outline" id="skGoDashboardBtn">Lanjut ke Dashboard →</button>
           </div>
         </div>
-        <div class="siapkerja-footer-bar">
-          <span class="caption">Sudah login di tab lain atau popup terblokir?</span>
-          <a id="skDirectLink" href="https://ppid.kemnaker.go.id/dashboard" data-ext-link data-ext-theme="dashboard" data-ext-badge="PORTAL PPID KEMNAKER" data-ext-title="Dashboard PPID Kemnaker" data-ext-sub="Menuju Dashboard Layanan Informasi Publik…" class="btn btn--outline btn--sm">Langsung ke Dashboard ↗</a>
+
+        <!-- KONDISI 2: SUDAH TERTAUT (Sapaan Selamat Datang Kembali + Hanya Tombol ke Dashboard) -->
+        <div class="sk-modal-body" id="skStateLinked" style="display:none;">
+          <div class="sk-emblem-circle" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>
+          </div>
+
+          <span class="sk-linked-badge">
+            <span class="sk-linked-dot" aria-hidden="true"></span>
+            Akun SIAPkerja Tertaut
+          </span>
+
+          <div class="sk-welcome-box">
+            <div class="sk-welcome-box__greeting">
+              Selamat datang kembali, <span class="sk-welcome-box__name" id="skWelcomeAccountName">Pengguna SIAPkerja</span>
+            </div>
+            <p class="sk-welcome-box__desc">
+              Akun SIAPkerja Anda masih tertaut di perangkat ini. Silakan klik tombol di bawah untuk langsung masuk ke <strong>Dashboard PPID Kemnaker</strong> tanpa perlu login ulang.
+            </p>
+          </div>
+
+          <div class="sk-btn-row">
+            <button type="button" class="btn btn--primary" id="skLinkedDashboardBtn" style="width:100%;">
+              Masuk ke Dashboard PPID →
+            </button>
+          </div>
+        </div>
+
+        <!-- Footer Modal: Berubah Sesuai Status Tertaut -->
+        <div class="siapkerja-footer-bar" id="skFooterUnlinked">
+          <span class="caption">Ingin membuka halaman login di tab baru?</span>
+          <a id="skDirectLink" href="https://ppid.kemnaker.go.id/login" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Buka Tab Baru ↗</a>
+        </div>
+
+        <div class="siapkerja-footer-bar" id="skFooterLinked" style="display:none;">
+          <span class="caption">Bukan akun Anda atau sesi sudah keluar?</span>
+          <button type="button" id="skSwitchAccountBtn" class="btn btn--outline btn--sm">Ganti Akun / Login Ulang</button>
         </div>
       </div>
     </div>
@@ -5109,7 +5118,8 @@
       };
 
       const THEME_STORAGE_KEY = 'ppid_kemnaker_theme_v1';
-      const SSO_SESSION_KEY = 'ppid_kemnaker_siapkerja_session_v1';
+      const SSO_SESSION_KEY = 'ppid_kemnaker_siapkerja_session_v2';
+      const SSO_LAST_NAME_KEY = 'ppid_kemnaker_siapkerja_name_v2';
       const SSO_SESSION_TTL_MS = 12 * 60 * 60 * 1000; // Berlaku 12 jam
 
       function escapeHtml(str) {
@@ -5242,7 +5252,7 @@
       }
 
       /* =======================================================================
-         2. SLIDER MODE GELAP / TERANG (POJOK KIRI BAWAH)
+         2. SLIDER MODE GELAP / TERANG (POJOK KIRI BAWAH DI ATAS SURVEI)
          ======================================================================= */
       const themeToggleBtn = document.getElementById('themeToggleBtn');
       const themeLabelText = document.getElementById('themeLabelText');
@@ -5262,8 +5272,7 @@
         }
       }
 
-      const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
-      applyTheme(initialTheme, false);
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
 
       if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', function () {
@@ -5359,7 +5368,6 @@
         el.addEventListener('click', function () { toggleMobileDrawer(false); });
       });
 
-      /* Logika Akordeon Mobile (hanya 1 grup terbuka agar rapi & ringkas) */
       const mobileAccordion = document.getElementById('mobileAccordion');
       if (mobileAccordion) {
         mobileAccordion.addEventListener('click', function (e) {
@@ -5384,8 +5392,8 @@
       }
 
       /* =======================================================================
-         5. TRANSISI SPLASH SCREEN HALUS UNTUK SEMUA KANAL EKSTERNAL
-            (Dashboard PPID, Berita, Instagram, YouTube, GPR & Website Lain)
+         5. TRANSISI SPLASH SCREEN HALUS UNTUK KANAL EKSTERNAL
+            (Dashboard PPID, Berita, Instagram, YouTube, GPR & Portal Lain)
          ======================================================================= */
       const extSplashEl = document.getElementById('externalSplash');
       const extSplashMount = document.getElementById('externalSplashLogoMount');
@@ -5455,10 +5463,6 @@
         toggleMobileDrawer(false);
         closeFloatingPanels();
         closeAllModals();
-
-        if (link.id === 'skDirectLink') {
-          markSiapkerjaSessionActive();
-        }
 
         playExternalSplash({
           url: href,
@@ -5622,8 +5626,7 @@
       initHighlightCarousel();
 
       /* =======================================================================
-         8. RINGKASAN STATISTIK 2026
-            (GRAFIK BATANG + STATUS/WAKTU PELAYANAN + DIAGRAM PIE 3 KATEGORI)
+         8. RINGKASAN STATISTIK 2026 (GRAFIK BATANG + DIAGRAM PIE 3 KATEGORI)
          ======================================================================= */
       const DEFAULT_STATS = {
         months: [
@@ -5647,13 +5650,15 @@
         ditolak: 1,
         slaDays: 1,
         categories: [
-          { key: 'mahasiswa', label: 'Mahasiswa / Pelajar', value: 58, color: '#0A8577' },
-          { key: 'umum',      label: 'Masyarakat Umum',     value: 37, color: '#1E5FA3' },
-          { key: 'organisasi',label: 'Organisasi & Komunitas', value: 15, color: '#F59E0B' }
+          { key: 'mahasiswa',  label: 'Mahasiswa / Pelajar',    value: 58, color: '#0A8577' },
+          { key: 'umum',       label: 'Masyarakat Umum',        value: 37, color: '#1E5FA3' },
+          { key: 'organisasi', label: 'Organisasi & Komunitas', value: 15, color: '#F59E0B' }
         ]
       };
 
       let statsAnimatedOnce = false;
+      let activePieCategories = DEFAULT_STATS.categories;
+      let pieEventsBound = false;
 
       function renderBarChart(monthsData) {
         const plotEl = document.getElementById('monthlyBarPlot');
@@ -5686,15 +5691,51 @@
         }).join('');
       }
 
-      /* Diagram Pie Interaktif 3 Kategori Pemohon */
-      function renderCategoryPieChart(categories) {
+      function setPieHighlight(idx) {
         const svgEl = document.getElementById('categoryPieSvg');
         const legendEl = document.getElementById('categoryPieLegend');
         const centerNumEl = document.getElementById('pieCenterNum');
         const centerLabelEl = document.getElementById('pieCenterLabel');
         if (!svgEl || !legendEl) return;
 
+        const list = activePieCategories;
+        const total = list.reduce(function (sum, item) { return sum + (Number(item.value) || 0); }, 0);
+        const slices = svgEl.querySelectorAll('.pie-slice');
+        const legends = legendEl.querySelectorAll('.pie-legend-item');
+
+        if (idx === null || !list[idx]) {
+          slices.forEach(function (s) { s.classList.remove('is-active'); s.style.opacity = '1'; });
+          legends.forEach(function (l) { l.classList.remove('is-active'); });
+          if (centerNumEl) centerNumEl.textContent = total.toLocaleString('id-ID');
+          if (centerLabelEl) centerLabelEl.textContent = 'Total Pemohon';
+          return;
+        }
+
+        const item = list[idx];
+        const val = Math.max(0, Number(item.value) || 0);
+        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+
+        slices.forEach(function (s) {
+          const match = Number(s.getAttribute('data-pie-idx')) === idx;
+          s.classList.toggle('is-active', match);
+          s.style.opacity = match ? '1' : '0.45';
+        });
+        legends.forEach(function (l) {
+          l.classList.toggle('is-active', Number(l.getAttribute('data-pie-idx')) === idx);
+        });
+
+        if (centerNumEl) centerNumEl.textContent = pct + '%';
+        if (centerLabelEl) centerLabelEl.textContent = item.label + ' (' + val.toLocaleString('id-ID') + ')';
+      }
+
+      function renderCategoryPieChart(categories) {
+        const svgEl = document.getElementById('categoryPieSvg');
+        const legendEl = document.getElementById('categoryPieLegend');
+        if (!svgEl || !legendEl) return;
+
         const list = Array.isArray(categories) && categories.length ? categories : DEFAULT_STATS.categories;
+        activePieCategories = list;
+
         const total = list.reduce(function (sum, item) { return sum + (Number(item.value) || 0); }, 0);
         const safeTotal = total > 0 ? total : 1;
 
@@ -5702,7 +5743,7 @@
         const circumference = 2 * Math.PI * radius;
         let offset = 0;
 
-        let svgHtml = '<circle cx="90" cy="90" r="' + radius + '" fill="none" stroke="var(--border-color)" stroke-width="28" opacity="0.45"></circle>';
+        let svgHtml = '<circle cx="90" cy="90" r="' + radius + '" fill="none" stroke="var(--border-color)" stroke-width="26" opacity="0.45"></circle>';
 
         list.forEach(function (item, idx) {
           const val = Math.max(0, Number(item.value) || 0);
@@ -5723,9 +5764,6 @@
 
         svgEl.innerHTML = svgHtml;
 
-        if (centerNumEl) centerNumEl.textContent = total.toLocaleString('id-ID');
-        if (centerLabelEl) centerLabelEl.textContent = 'Total Pemohon';
-
         legendEl.innerHTML = list.map(function (item, idx) {
           const val = Math.max(0, Number(item.value) || 0);
           const pct = total > 0 ? Math.round((val / total) * 100) : 0;
@@ -5743,60 +5781,30 @@
           );
         }).join('');
 
-        function setPieHighlight(idx) {
-          const slices = svgEl.querySelectorAll('.pie-slice');
-          const legends = legendEl.querySelectorAll('.pie-legend-item');
+        setPieHighlight(null);
 
-          if (idx === null || !list[idx]) {
-            slices.forEach(function (s) { s.classList.remove('is-active'); s.style.opacity = '1'; });
-            legends.forEach(function (l) { l.classList.remove('is-active'); });
-            if (centerNumEl) centerNumEl.textContent = total.toLocaleString('id-ID');
-            if (centerLabelEl) centerLabelEl.textContent = 'Total Pemohon';
-            return;
-          }
-
-          const item = list[idx];
-          const val = Math.max(0, Number(item.value) || 0);
-          const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-
-          slices.forEach(function (s) {
-            const match = Number(s.getAttribute('data-pie-idx')) === idx;
-            s.classList.toggle('is-active', match);
-            s.style.opacity = match ? '1' : '0.45';
+        if (!pieEventsBound) {
+          [svgEl, legendEl].forEach(function (container) {
+            container.addEventListener('mouseover', function (e) {
+              const target = e.target.closest('[data-pie-idx]');
+              if (target) setPieHighlight(Number(target.getAttribute('data-pie-idx')));
+            });
+            container.addEventListener('focusin', function (e) {
+              const target = e.target.closest('[data-pie-idx]');
+              if (target) setPieHighlight(Number(target.getAttribute('data-pie-idx')));
+            });
+            container.addEventListener('mouseleave', function () {
+              setPieHighlight(null);
+            });
+            container.addEventListener('focusout', function () {
+              setPieHighlight(null);
+            });
+            container.addEventListener('click', function (e) {
+              const target = e.target.closest('[data-pie-idx]');
+              if (target) setPieHighlight(Number(target.getAttribute('data-pie-idx')));
+            });
           });
-          legends.forEach(function (l) {
-            l.classList.toggle('is-active', Number(l.getAttribute('data-pie-idx')) === idx);
-          });
-
-          if (centerNumEl) centerNumEl.textContent = pct + '%';
-          if (centerLabelEl) centerLabelEl.textContent = item.label + ' (' + val.toLocaleString('id-ID') + ')';
-        }
-
-        function bindPieEvents(container) {
-          container.addEventListener('mouseover', function (e) {
-            const target = e.target.closest('[data-pie-idx]');
-            if (target) setPieHighlight(Number(target.getAttribute('data-pie-idx')));
-          });
-          container.addEventListener('focusin', function (e) {
-            const target = e.target.closest('[data-pie-idx]');
-            if (target) setPieHighlight(Number(target.getAttribute('data-pie-idx')));
-          });
-          container.addEventListener('mouseleave', function () {
-            setPieHighlight(null);
-          });
-          container.addEventListener('focusout', function () {
-            setPieHighlight(null);
-          });
-          container.addEventListener('click', function (e) {
-            const target = e.target.closest('[data-pie-idx]');
-            if (target) setPieHighlight(Number(target.getAttribute('data-pie-idx')));
-          });
-        }
-
-        if (!svgEl.dataset.bound) {
-          bindPieEvents(svgEl);
-          bindPieEvents(legendEl);
-          svgEl.dataset.bound = '1';
+          pieEventsBound = true;
         }
       }
 
@@ -6252,7 +6260,9 @@
       }
 
       /* =======================================================================
-         12. FIX SESI LOGIN SIAPKERJA (JIKA SUDAH TERTAUT -> LANGSUNG DASHBOARD)
+         12. POPUP LOGIN SIAPKERJA (STATUS TERTAUT HANYA DI POPUP + SAPAAN AKUN)
+             - Belum tertaut : Panduan + Tombol Login SIAPkerja & Lanjut Dashboard
+             - Sudah tertaut : "Selamat datang kembali, [Nama]" + Tombol Dashboard
          ======================================================================= */
       let siapkerjaPopupWin = null;
       let siapkerjaPollTimer = null;
@@ -6260,67 +6270,88 @@
       let popupOpenedAt = 0;
       let currentSiapkerjaMode = 'permohonan';
 
-      const ssoStatusPill = document.getElementById('ssoStatusPill');
-      const ssoResetSessionBtn = document.getElementById('ssoResetSessionBtn');
-      const mobileSsoBanner = document.getElementById('mobileSsoBanner');
-      const mobileSsoResetBtn = document.getElementById('mobileSsoResetBtn');
+      const skStateUnlinked = document.getElementById('skStateUnlinked');
+      const skStateLinked = document.getElementById('skStateLinked');
+      const skFooterUnlinked = document.getElementById('skFooterUnlinked');
+      const skFooterLinked = document.getElementById('skFooterLinked');
+      const skAccountNameInput = document.getElementById('skAccountNameInput');
+      const skWelcomeAccountName = document.getElementById('skWelcomeAccountName');
+      const skOpenPopupBtn = document.getElementById('skOpenPopupBtn');
+      const skGoDashboardBtn = document.getElementById('skGoDashboardBtn');
+      const skLinkedDashboardBtn = document.getElementById('skLinkedDashboardBtn');
+      const skSwitchAccountBtn = document.getElementById('skSwitchAccountBtn');
+      const skDirectLink = document.getElementById('skDirectLink');
 
-      function isSiapkerjaSessionActive() {
+      function getSavedAccountName() {
         try {
-          const raw = localStorage.getItem(SSO_SESSION_KEY);
-          if (!raw) return false;
-          const parsed = JSON.parse(raw);
-          if (!parsed || !parsed.loggedIn || !parsed.ts) return false;
-          if (Date.now() - parsed.ts > SSO_SESSION_TTL_MS) {
-            localStorage.removeItem(SSO_SESSION_KEY);
-            return false;
-          }
-          return true;
+          return (localStorage.getItem(SSO_LAST_NAME_KEY) || '').trim();
         } catch (err) {
-          return false;
+          return '';
         }
       }
 
-      function markSiapkerjaSessionActive() {
+      function saveAccountName(name) {
+        const clean = String(name || '').trim();
+        if (!clean) return;
+        try { localStorage.setItem(SSO_LAST_NAME_KEY, clean); } catch (err) {}
+      }
+
+      function getSiapkerjaSession() {
         try {
-          localStorage.setItem(SSO_SESSION_KEY, JSON.stringify({ loggedIn: true, ts: Date.now() }));
+          const raw = localStorage.getItem(SSO_SESSION_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.loggedIn || !parsed.ts) return null;
+          if (Date.now() - parsed.ts > SSO_SESSION_TTL_MS) {
+            localStorage.removeItem(SSO_SESSION_KEY);
+            return null;
+          }
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function markSiapkerjaSessionActive(optionalName) {
+        const typed = skAccountNameInput ? skAccountNameInput.value.trim() : '';
+        const finalName = String(optionalName || typed || getSavedAccountName() || '').trim();
+        if (finalName) saveAccountName(finalName);
+
+        const payload = {
+          loggedIn: true,
+          accountName: finalName || 'Pengguna SIAPkerja',
+          ts: Date.now()
+        };
+        try {
+          localStorage.setItem(SSO_SESSION_KEY, JSON.stringify(payload));
         } catch (err) {}
-        updateSsoStatusUI();
+        return payload;
       }
 
       function clearSiapkerjaSession() {
         try {
           localStorage.removeItem(SSO_SESSION_KEY);
         } catch (err) {}
-        updateSsoStatusUI();
       }
 
-      function updateSsoStatusUI() {
-        const active = isSiapkerjaSessionActive();
-        if (ssoStatusPill) ssoStatusPill.classList.toggle('is-active', active);
-        if (mobileSsoBanner) mobileSsoBanner.classList.toggle('is-active', active);
+      function renderSiapkerjaModalState() {
+        const session = getSiapkerjaSession();
+        const isLinked = Boolean(session);
+
+        if (skStateUnlinked) skStateUnlinked.style.display = isLinked ? 'none' : 'flex';
+        if (skFooterUnlinked) skFooterUnlinked.style.display = isLinked ? 'none' : 'flex';
+        if (skStateLinked) skStateLinked.style.display = isLinked ? 'flex' : 'none';
+        if (skFooterLinked) skFooterLinked.style.display = isLinked ? 'flex' : 'none';
+
+        if (isLinked) {
+          if (skWelcomeAccountName) {
+            skWelcomeAccountName.textContent = session.accountName || 'Pengguna SIAPkerja';
+          }
+        } else if (skAccountNameInput && !skAccountNameInput.value.trim()) {
+          const prevName = getSavedAccountName();
+          if (prevName) skAccountNameInput.value = prevName;
+        }
       }
-
-      // Sinkron status sesi antar tab browser secara real-time
-      window.addEventListener('storage', function (e) {
-        if (e.key === SSO_SESSION_KEY) updateSsoStatusUI();
-      });
-
-      if (ssoResetSessionBtn) {
-        ssoResetSessionBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          clearSiapkerjaSession();
-        });
-      }
-
-      if (mobileSsoResetBtn) {
-        mobileSsoResetBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          clearSiapkerjaSession();
-        });
-      }
-
-      updateSsoStatusUI();
 
       function stopSiapkerjaMonitor() {
         if (siapkerjaPollTimer) {
@@ -6336,30 +6367,33 @@
         siapkerjaPopupWin = null;
       }
 
-      function enterDashboardDirectly(mode, saveSession) {
+      function goToDashboardWithSplash(mode) {
         stopSiapkerjaMonitor();
         closeSiapkerjaExternalPopup();
         closeModal(document.getElementById('modalSiapkerja'));
         toggleMobileDrawer(false);
 
-        if (saveSession !== false) {
-          markSiapkerjaSessionActive();
-        }
-
+        const session = markSiapkerjaSessionActive();
         const isKeberatan = mode === 'keberatan';
+        const displayName = session && session.accountName ? session.accountName : 'Pengguna SIAPkerja';
+
         playExternalSplash({
           url: PORTAL_URLS.dashboard,
           theme: 'dashboard',
           badge: 'AKUN SIAPKERJA TERTAUT',
           title: 'Dashboard PPID Kemnaker',
           sub: isKeberatan
-            ? 'Sesi aktif terdeteksi — langsung menuju Dashboard Pengajuan Keberatan…'
-            : 'Sesi aktif terdeteksi — langsung menuju Dashboard Permohonan Informasi…'
+            ? 'Selamat datang kembali, ' + displayName + ' — mengalihkan ke Dashboard Pengajuan Keberatan…'
+            : 'Selamat datang kembali, ' + displayName + ' — mengalihkan ke Dashboard Permohonan Informasi…'
         });
       }
 
-      function launchSiapkerjaPopupWindow() {
-        const w = 520;
+      function launchSiapkerjaLoginPopup() {
+        if (skAccountNameInput && skAccountNameInput.value.trim()) {
+          saveAccountName(skAccountNameInput.value.trim());
+        }
+
+        const w = 540;
         const h = 680;
         const left = Math.max(0, Math.round((window.screen.width - w) / 2));
         const top = Math.max(0, Math.round((window.screen.height - h) / 2));
@@ -6369,17 +6403,12 @@
         popupOpenedAt = Date.now();
         siapkerjaPopupWin = window.open(PORTAL_URLS.login, 'siapkerja_sso_ppid', features);
 
-        const modalEl = document.getElementById('modalSiapkerja');
-        const splashBox = document.getElementById('siapkerjaSplashBox');
-        const actionsBox = document.getElementById('siapkerjaActionsBox');
-
         if (!siapkerjaPopupWin || siapkerjaPopupWin.closed) {
-          if (splashBox) splashBox.classList.add('is-hidden');
-          if (actionsBox) actionsBox.classList.add('is-show');
+          // Fallback jika browser memblokir popup -> buka tab baru
+          window.open(PORTAL_URLS.login, '_blank', 'noopener,noreferrer');
           return;
         }
 
-        if (modalEl) closeModal(modalEl);
         try { siapkerjaPopupWin.focus(); } catch (err) {}
 
         stopSiapkerjaMonitor();
@@ -6389,21 +6418,25 @@
             return;
           }
 
+          // Ketika jendela login ditutup setelah pengguna login -> ubah popup ke mode tertaut (hanya tombol Dashboard)
           if (siapkerjaPopupWin.closed) {
             const elapsed = Date.now() - popupOpenedAt;
             stopSiapkerjaMonitor();
             siapkerjaPopupWin = null;
             if (popupWasInteracted || elapsed >= 1200) {
-              enterDashboardDirectly(currentSiapkerjaMode, true);
+              markSiapkerjaSessionActive();
+              renderSiapkerjaModalState();
             }
             return;
           }
 
-          // Deteksi same-origin saat website sudah di-host pada domain resmi ppid.kemnaker.go.id
+          // Deteksi otomatis same-origin bila sudah ter-host di domain resmi ppid.kemnaker.go.id
           try {
             const href = siapkerjaPopupWin.location && siapkerjaPopupWin.location.href;
             if (href && href.indexOf('/dashboard') !== -1) {
-              enterDashboardDirectly(currentSiapkerjaMode, true);
+              closeSiapkerjaExternalPopup();
+              markSiapkerjaSessionActive();
+              renderSiapkerjaModalState();
             }
           } catch (crossOriginErr) {
             // Normal di domain *.vercel.app (Same-Origin Policy)
@@ -6417,54 +6450,25 @@
         }
       });
 
-      window.addEventListener('focus', function () {
-        if (siapkerjaPopupWin && !siapkerjaPopupWin.closed && popupWasInteracted && Date.now() - popupOpenedAt > 2500) {
-          enterDashboardDirectly(currentSiapkerjaMode, true);
-        }
-      });
-
       window.addEventListener('message', function (event) {
         if (event && event.data && event.data.type === 'PPID_SSO_SUCCESS') {
-          enterDashboardDirectly(currentSiapkerjaMode, true);
+          closeSiapkerjaExternalPopup();
+          markSiapkerjaSessionActive(event.data.accountName || event.data.name || '');
+          renderSiapkerjaModalState();
         }
       });
 
       function openSiapkerjaFlow(mode) {
         currentSiapkerjaMode = mode || 'permohonan';
-
-        // Jika akun SIAPkerja sudah tertaut -> langsung ke Dashboard tanpa popup login ulang
-        if (isSiapkerjaSessionActive()) {
-          enterDashboardDirectly(currentSiapkerjaMode, true);
-          return;
-        }
-
         const labelEl = document.getElementById('siapkerjaTargetLabel');
-        const splashBox = document.getElementById('siapkerjaSplashBox');
-        const splashMount = document.getElementById('siapkerjaSplashMount');
-        const actionsBox = document.getElementById('siapkerjaActionsBox');
-
         if (labelEl) {
           labelEl.textContent =
             currentSiapkerjaMode === 'keberatan'
               ? 'Tujuan: Form Keberatan Informasi Publik'
               : 'Tujuan: Form Permohonan Informasi Publik';
         }
-
-        if (splashMount) splashMount.innerHTML = window.__PPID_SPLASH_SVG__ || '';
-        if (splashBox) splashBox.classList.remove('is-hidden', 'is-assembled');
-        if (actionsBox) actionsBox.classList.remove('is-show');
-
+        renderSiapkerjaModalState();
         openModal('modalSiapkerja');
-
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            if (splashBox) splashBox.classList.add('is-assembled');
-          });
-        });
-
-        setTimeout(function () {
-          launchSiapkerjaPopupWindow();
-        }, 760);
       }
 
       document.addEventListener('click', function (e) {
@@ -6474,17 +6478,40 @@
         openSiapkerjaFlow(trigger.getAttribute('data-open-siapkerja') || 'permohonan');
       });
 
-      const skOpenPopupBtn = document.getElementById('skOpenPopupBtn');
-      const skGoDashboardBtn = document.getElementById('skGoDashboardBtn');
-      if (skOpenPopupBtn) skOpenPopupBtn.addEventListener('click', launchSiapkerjaPopupWindow);
+      if (skOpenPopupBtn) {
+        skOpenPopupBtn.addEventListener('click', launchSiapkerjaLoginPopup);
+      }
+
+      if (skDirectLink) {
+        skDirectLink.addEventListener('click', function () {
+          if (skAccountNameInput && skAccountNameInput.value.trim()) {
+            saveAccountName(skAccountNameInput.value.trim());
+          }
+        });
+      }
+
       if (skGoDashboardBtn) {
         skGoDashboardBtn.addEventListener('click', function () {
-          enterDashboardDirectly(currentSiapkerjaMode, true);
+          goToDashboardWithSplash(currentSiapkerjaMode);
+        });
+      }
+
+      if (skLinkedDashboardBtn) {
+        skLinkedDashboardBtn.addEventListener('click', function () {
+          goToDashboardWithSplash(currentSiapkerjaMode);
+        });
+      }
+
+      if (skSwitchAccountBtn) {
+        skSwitchAccountBtn.addEventListener('click', function () {
+          clearSiapkerjaSession();
+          renderSiapkerjaModalState();
+          if (skAccountNameInput) skAccountNameInput.focus();
         });
       }
 
       /* =======================================================================
-         13. KONTROL BANTUAN & MENU DISABILITAS BESAR
+         13. KONTROL BANTUAN & MENU DISABILITAS (POJOK KANAN BAWAH)
          ======================================================================= */
       const helpToggleBtn = document.getElementById('helpToggleBtn');
       const helpPopover = document.getElementById('helpPopover');
@@ -6758,7 +6785,7 @@
         }
         ensureInstagramEmbedLoaded();
 
-        // 8. TAB 'statistik' (Mendukung 3 Kategori Pie Baru + Waktu Pelayanan)
+        // 8. TAB 'statistik'
         if (statistikRows.length) {
           const updated = JSON.parse(JSON.stringify(DEFAULT_STATS));
           const monthMap = {
