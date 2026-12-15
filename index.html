@@ -2943,7 +2943,8 @@
         latestNews:     'https://portal.kemnaker.go.id/api/v1/latest-news?limit=4',
         gprProxy:       '/api/gpr',      /* Opsional: Vercel Serverless Function XML GPR */
         ytProxy:        '/api/youtube',  /* Opsional: Vercel Serverless Function RSS YouTube */
-        siapkerjaLogin: 'https://ppid.kemnaker.go.id/login'
+        siapkerjaLogin: 'https://ppid.kemnaker.go.id/login',
+        ppidDashboard:  'https://ppid.kemnaker.go.id/dashboard'
       };
 
       /**
@@ -3848,7 +3849,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         11. SISTEM MODAL & POPUP SSO SIAPKERJA (SPLASH + AUTO KE DASHBOARD PPID)
+         11. SISTEM MODAL & POPUP SSO SIAPKERJA (ANTI-TUMPUK + AUTO KE DASHBOARD)
          ----------------------------------------------------------------------- */
       var siapkerjaPopupWin = null;
       var siapkerjaPollTimer = null;
@@ -3863,6 +3864,17 @@
         document.body.style.overflow = 'hidden';
       }
 
+      /**
+       * Menutup UI modal tertentu tanpa menghentikan timer pemantau jendela SSO.
+       */
+      function hideModalOnly(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('is-open');
+        if (!document.querySelector('.modal-backdrop.is-open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
       function stopSiapkerjaTimers() {
         if (siapkerjaPollTimer) {
           window.clearInterval(siapkerjaPollTimer);
@@ -3872,6 +3884,14 @@
           window.clearTimeout(siapkerjaSplashTimer);
           siapkerjaSplashTimer = null;
         }
+      }
+
+      function removeRedirectSplash() {
+        var oldSplash = document.getElementById('ppidRedirectSplash');
+        if (oldSplash && oldSplash.parentNode) {
+          oldSplash.parentNode.removeChild(oldSplash);
+        }
+        document.body.classList.remove('is-splashing');
       }
 
       function closeAllModals() {
@@ -3932,10 +3952,45 @@
       }
 
       /**
-       * Mengalihkan halaman utama langsung ke Dashboard PPID dengan transisi splash screen.
+       * Menampilkan splash screen layar penuh dari cache saat transisi ke Dashboard PPID
+       * agar tidak memunculkan kembali popup modal yang bertumpuk.
+       */
+      function showFullscreenRedirectSplash(labelText) {
+        removeRedirectSplash();
+        var logoSvg = typeof window.__getKemnakerSplashSvg === 'function'
+          ? window.__getKemnakerSplashSvg()
+          : '';
+
+        var overlay = document.createElement('div');
+        overlay.id = 'ppidRedirectSplash';
+        overlay.className = 'ppid-splash';
+        overlay.setAttribute('role', 'status');
+        overlay.setAttribute('aria-live', 'polite');
+        overlay.innerHTML =
+          '<div class="splash-stage" aria-hidden="true">' + logoSvg + '</div>' +
+          '<div class="splash-brand">' +
+            '<div class="splash-brand__title">PPID</div>' +
+            '<div class="splash-brand__sub">' + escapeHtml(labelText || 'Membuka Dashboard PPID Kemnaker…') + '</div>' +
+          '</div>' +
+          '<div class="splash-bar" aria-hidden="true"><div class="splash-bar__fill"></div></div>';
+
+        document.body.classList.add('is-splashing');
+        document.body.appendChild(overlay);
+
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            overlay.classList.add('is-assembled');
+          });
+        });
+      }
+
+      /**
+       * Menutup jendela popup SSO & modal, lalu langsung beralih ke Dashboard PPID.
        */
       function redirectToPpidDashboard(customUrl) {
         stopSiapkerjaTimers();
+        hideModalOnly('modalSiapkerja');
+
         try {
           if (siapkerjaPopupWin && !siapkerjaPopupWin.closed) {
             siapkerjaPopupWin.close();
@@ -3943,17 +3998,17 @@
         } catch (err) {}
         siapkerjaPopupWin = null;
 
-        var destUrl = customUrl || API_ENDPOINTS.siapkerjaLogin;
-        playModalSiapkerjaSplash('Login berhasil — Membuka Dashboard PPID Kemnaker…', 0);
+        var destUrl = customUrl || API_ENDPOINTS.ppidDashboard;
+        showFullscreenRedirectSplash('Login berhasil — Membuka Dashboard PPID Kemnaker…');
 
         window.setTimeout(function () {
           window.location.href = destUrl;
-        }, 850);
+        }, 750);
       }
 
       /**
-       * Membuka jendela SSO resmi SIAPkerja (top-level popup agar cookie SameSite=Lax tersimpan)
-       * dan memantau penyelesaian login untuk langsung mengarahkan ke Dashboard PPID.
+       * Membuka jendela SSO resmi SIAPkerja & LANGSUNG menutup modal di halaman utama
+       * agar popup tidak bertumpuk.
        */
       function launchSiapkerjaPopupWindow() {
         stopSiapkerjaTimers();
@@ -3970,9 +4025,6 @@
         );
 
         var noteEl = document.getElementById('siapkerjaStatusNote');
-        var headingEl = document.getElementById('siapkerjaPanelHeading');
-        var descEl = document.getElementById('siapkerjaPanelDesc');
-
         if (!siapkerjaPopupWin) {
           if (noteEl) {
             noteEl.textContent = 'Popup diblokir browser. Izinkan popup atau klik "Masuk Dashboard PPID →".';
@@ -3980,23 +4032,18 @@
           return;
         }
 
+        /* Langsung tutup modal latar belakang begitu jendela login SIAPkerja terbuka (anti-tumpuk) */
+        hideModalOnly('modalSiapkerja');
         if (siapkerjaPopupWin.focus) siapkerjaPopupWin.focus();
-        if (headingEl) headingEl.textContent = 'Menunggu Login SIAPkerja Selesai…';
-        if (descEl) {
-          descEl.innerHTML = 'Silakan masuk pada jendela SIAPkerja yang terbuka. Setelah login berhasil, <strong>tutup jendela tersebut</strong> atau klik <strong>Masuk Dashboard PPID →</strong> untuk langsung masuk ke dashboard.';
-        }
-        if (noteEl) {
-          noteEl.textContent = 'Jendela login SIAPkerja aktif — otomatis beralih ke Dashboard PPID setelah login selesai.';
-        }
 
-        /* Pantau status popup: auto-redirect saat same-origin kembali ke dashboard ATAU saat popup ditutup */
+        /* Pantau jendela SSO: tutup otomatis & arahkan ke Dashboard saat login selesai */
         siapkerjaPollTimer = window.setInterval(function () {
           if (!siapkerjaPopupWin) {
             stopSiapkerjaTimers();
             return;
           }
 
-          /* 1. Deteksi otomatis (langsung menutup popup) jika landing page berada di domain sama dengan PPID */
+          /* 1. Deteksi otomatis (langsung close popup) bila sudah di domain yang sama dengan PPID */
           try {
             if (
               siapkerjaPopupWin.location &&
@@ -4010,14 +4057,14 @@
               return;
             }
           } catch (crossOriginErr) {
-            /* Normal saat popup berada di domain account.kemnaker.go.id / ppid.kemnaker.go.id */
+            /* Normal selama domain Vercel berbeda dengan ppid.kemnaker.go.id / account.kemnaker.go.id */
           }
 
-          /* 2. Saat jendela popup ditutup setelah selesai login -> langsung alihkan halaman utama ke Dashboard PPID */
+          /* 2. Saat jendela popup ditutup setelah terlogin -> langsung masuk Dashboard PPID */
           if (siapkerjaPopupWin.closed) {
-            redirectToPpidDashboard(API_ENDPOINTS.siapkerjaLogin);
+            redirectToPpidDashboard(API_ENDPOINTS.ppidDashboard);
           }
-        }, 450);
+        }, 400);
       }
 
       /**
@@ -4041,14 +4088,14 @@
         }
         if (headingEl) headingEl.textContent = 'Autentikasi Resmi SSO SIAPkerja';
         if (descEl) {
-          descEl.innerHTML = 'Klik tombol di bawah untuk membuka jendela login resmi SIAPkerja. Setelah berhasil masuk, tutup jendela login (atau klik <strong>Masuk Dashboard PPID</strong>) untuk langsung dialihkan ke dashboard.';
+          descEl.innerHTML = 'Klik tombol di bawah untuk membuka jendela login resmi SIAPkerja. Modal ini akan otomatis tertutup agar tampilan tidak bertumpuk.';
         }
         if (noteEl) {
           noteEl.textContent = 'Sesi login SIAPkerja otomatis tersimpan untuk masuk ke Dashboard PPID.';
         }
 
         openModal('modalSiapkerja');
-        playModalSiapkerjaSplash('Menghubungkan ke SIAPkerja Kemnaker…', 1050);
+        playModalSiapkerjaSplash('Menghubungkan ke SIAPkerja Kemnaker…', 950);
       }
 
       /* Binding tombol-tombol di dalam Modal SIAPkerja */
@@ -4066,13 +4113,13 @@
       if (skGoPpidBtn) {
         skGoPpidBtn.addEventListener('click', function (e) {
           e.preventDefault();
-          redirectToPpidDashboard(API_ENDPOINTS.siapkerjaLogin);
+          redirectToPpidDashboard(API_ENDPOINTS.ppidDashboard);
         });
       }
       if (skDirectLink) {
         skDirectLink.addEventListener('click', function (e) {
           e.preventDefault();
-          redirectToPpidDashboard(API_ENDPOINTS.siapkerjaLogin);
+          redirectToPpidDashboard(API_ENDPOINTS.ppidDashboard);
         });
       }
 
@@ -4083,13 +4130,14 @@
           event.data &&
           event.data.type === 'PPID_SSO_SUCCESS'
         ) {
-          redirectToPpidDashboard(event.data.redirectUrl || API_ENDPOINTS.siapkerjaLogin);
+          redirectToPpidDashboard(event.data.redirectUrl || API_ENDPOINTS.ppidDashboard);
         }
       });
 
-      /* Bersihkan state modal & timer jika pengguna kembali dengan tombol Back */
+      /* Bersihkan state modal, splash & timer jika pengguna kembali dengan tombol Back */
       window.addEventListener('pageshow', function () {
         closeAllModals();
+        removeRedirectSplash();
       });
 
       document.addEventListener('click', function (e) {
