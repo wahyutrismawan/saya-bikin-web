@@ -262,6 +262,83 @@
       width: 100%;
     }
 
+    /* Variasi Splash Screen Transisi Khusus Berita Kemnaker (Lebih Atraktif) */
+    .ppid-splash--news {
+      background:
+        radial-gradient(circle at 22% 24%, rgba(10, 133, 119, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 78% 76%, rgba(255, 201, 51, 0.22) 0%, transparent 45%),
+        linear-gradient(145deg, #0D2947 0%, #15406a 56%, #0B354D 100%);
+      color: #FFFFFF;
+    }
+
+    .ppid-splash--news .splash-stage::before {
+      content: "";
+      position: absolute;
+      inset: -22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 201, 51, 0.38);
+      animation: splashPulseRing 1.5s ease-out infinite;
+    }
+
+    .ppid-splash--news .splash-stage::after {
+      border-color: rgba(112, 232, 214, 0.45);
+    }
+
+    .ppid-splash--news .splash-logo-svg {
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35));
+    }
+
+    .ppid-splash--news .splash-logo-svg .logo-part {
+      fill: #FFFFFF;
+    }
+
+    .ppid-splash--news .splash-brand__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 201, 51, 0.18);
+      border: 1px solid rgba(255, 201, 51, 0.45);
+      color: #FFC933;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .ppid-splash--news .splash-brand__title {
+      color: #FFFFFF;
+      font-size: 24px;
+    }
+
+    .ppid-splash--news .splash-brand__sub {
+      color: #CFE3F5;
+      max-width: 340px;
+    }
+
+    .ppid-splash--news .splash-bar {
+      width: 220px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .ppid-splash--news .splash-bar__fill {
+      background: linear-gradient(90deg, #FFC933 0%, #3AD4BE 55%, #FFFFFF 100%);
+      background-size: 200% 100%;
+      animation: splashShimmer 1.1s linear infinite;
+    }
+
+    @keyframes splashPulseRing {
+      0%   { transform: scale(0.86); opacity: 0.75; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    @keyframes splashShimmer {
+      0%   { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+
     /* =========================================================================
        3. LAYOUT CONTAINER, GRID & TIPOGRAFI
        ========================================================================= */
@@ -327,16 +404,21 @@
       height: 4px;
       border-radius: 4px;
       background: var(--yellow-accent);
-      margin-top: 12px;
+      margin: 12px auto 0;
     }
 
+    /* Seluruh Judul & Subjudul Seksi Rata Tengah di Mode Desktop maupun Mobile */
     .section-head {
       margin-bottom: 44px;
+      text-align: center;
+      max-width: 740px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .section-head--center {
       text-align: center;
-      max-width: 680px;
+      max-width: 740px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -348,17 +430,22 @@
 
     .section-head--split {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .section-sub {
-      margin-top: 14px;
+      margin: 14px auto 0;
       font-size: 16px;
       color: var(--text-body);
-      max-width: 620px;
+      max-width: 640px;
+      text-align: center;
     }
 
     /* =========================================================================
@@ -685,17 +772,63 @@
       position: relative;
       overflow: hidden;
     }
+
+    /* Lapisan Banner Background Dinamis (Disinkronkan dari Spreadsheet Tab 'banner') */
+    .hero__bg-banner {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.7s var(--ease-out), transform 1.1s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .hero.has-banner .hero__bg-banner {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Overlay Keterbacaan agar Teks Hero Tetap Jelas di Atas Gambar Banner */
+    .hero__bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(241, 246, 252, 0.92) 0%,
+        rgba(246, 250, 255, 0.84) 54%,
+        rgba(21, 64, 106, 0.24) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .hero.has-banner .hero__bg-overlay {
+      opacity: 1;
+    }
+
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 0;
       background-image:
         linear-gradient(to right, rgba(21, 64, 106, 0.035) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(21, 64, 106, 0.035) 1px, transparent 1px);
       background-size: 48px 48px;
       pointer-events: none;
     }
-    .hero__grid { position: relative; z-index: 1; align-items: center; gap: 36px; }
+
+    .hero.has-banner::before {
+      opacity: 0.45;
+    }
+
+    .hero__grid { position: relative; z-index: 2; align-items: center; gap: 36px; }
     .hero__left { grid-column: span 7; }
     .hero__right { grid-column: span 5; }
     .hero__title { margin-top: 18px; }
@@ -723,7 +856,7 @@
     .hero-search__results {
       position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #FFFFFF;
       border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-card);
-      padding: 8px; z-index: 40; display: none; text-align: left;
+      padding: 8px; z-index: 40; display: none;
     }
     .hero-search__results.is-open { display: block; }
     .hero-search__item {
@@ -738,7 +871,6 @@
 
     .hero__cta { margin-top: 22px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 
-    /* Sorotan Navy Card */
     .highlight-card {
       background: linear-gradient(155deg, var(--navy-official) 0%, var(--navy-deep) 100%);
       color: #FFFFFF;
@@ -926,7 +1058,33 @@
     }
     .media-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
     .media-card__stage { position: relative; aspect-ratio: 16 / 10; background: var(--navy-deep); overflow: hidden; }
+    .media-card__stage--clickable { cursor: zoom-in; }
     .media-card__stage img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease-out); }
+
+    /* Lencana Hint Pratinjau pada Infografis & Galeri Kegiatan */
+    .media-zoom-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(18, 33, 63, 0.80);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .media-card__stage--clickable:hover .media-zoom-badge {
+      background: var(--teal-primary);
+      transform: scale(1.04);
+    }
     .media-card:hover .media-card__stage img { transform: scale(1.04); }
     .play-overlay {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -1285,6 +1443,89 @@
     .alert-box--error   { background: var(--danger-soft); color: #A61B3B; border: 1px solid #F7C7D4; }
 
     .video-embed-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
+
+    /* Popup Lightbox Pratinjau Infografis & Galeri Edukasi */
+    .modal-dialog--preview {
+      max-width: 900px;
+    }
+
+    .preview-stage {
+      position: relative;
+      background: #0D1B2A;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      max-height: 68vh;
+    }
+
+    .preview-img {
+      width: auto;
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .preview-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(18, 33, 63, 0.82);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      z-index: 4;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .preview-nav-btn:hover {
+      background: var(--teal-primary);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .preview-nav-btn--prev { left: 12px; }
+    .preview-nav-btn--next { right: 12px; }
+
+    .preview-caption-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .preview-caption-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy-heading);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .preview-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .preview-counter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #EDF4FA;
+      color: var(--navy-official);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
 
     /* =========================================================================
        14. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
@@ -1859,9 +2100,13 @@
 
   <main id="mainContent">
     <!-- =========================================================================
-         3. HERO SECTION (2 KOLOM + SOROTAN SINKRON SPREADSHEET TAB 'sorotan')
+         3. HERO SECTION (BANNER DINAMIS TAB 'banner' + SOROTAN TAB 'sorotan')
          ========================================================================= -->
     <section id="beranda" class="hero">
+      <!-- Lapisan Banner Background Dinamis dari Spreadsheet tab 'banner' -->
+      <div class="hero__bg-banner" id="heroBgBanner" aria-hidden="true"></div>
+      <div class="hero__bg-overlay" aria-hidden="true"></div>
+
       <div class="container">
         <div class="grid-12 hero__grid">
           <div class="hero__left reveal" data-reveal="left">
@@ -2225,8 +2470,19 @@
           </article>
 
           <article class="media-card reveal delay-1" data-reveal="up">
-            <div class="media-card__stage">
+            <div
+              class="media-card__stage media-card__stage--clickable"
+              id="infografisStage"
+              data-open-preview="infografis"
+              role="button"
+              tabindex="0"
+              aria-label="Klik untuk pratinjau penuh Infografis"
+            >
               <img id="infografisImg" src="https://ppid.kemnaker.go.id/v2/img/infografis1.jpeg" alt="Infografis Kemnaker RI" loading="lazy" decoding="async" />
+              <span class="media-zoom-badge" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+                Pratinjau
+              </span>
               <span class="slide-counter" id="infografisCounter">1 / 3</span>
               <div class="slide-controls">
                 <button type="button" class="slide-btn" id="infografisPrev" aria-label="Infografis sebelumnya">‹</button>
@@ -2236,9 +2492,48 @@
             <div class="media-card__body">
               <h3 class="h3-card">Infografis</h3>
               <p class="media-card__caption" id="infografisTitle">Alur &amp; Syarat Permohonan Informasi Publik (Perki No. 1 Tahun 2021).</p>
-              <a href="https://ppid.kemnaker.go.id/informasi-publik" target="_blank" rel="noopener noreferrer" class="media-card__link">
-                Lihat semua →
-              </a>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px;">
+                <button type="button" class="media-card__link" style="margin-top:0;" data-open-preview="infografis">
+                  Perbesar Pratinjau ↗
+                </button>
+                <a href="https://ppid.kemnaker.go.id/informasi-publik" target="_blank" rel="noopener noreferrer" class="caption" style="font-weight:700; color:var(--navy-official);">
+                  Lihat semua →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="media-card reveal delay-2" data-reveal="right">
+            <div
+              class="media-card__stage media-card__stage--clickable"
+              id="galeriStage"
+              data-open-preview="galeri"
+              role="button"
+              tabindex="0"
+              aria-label="Klik untuk pratinjau penuh Galeri Kegiatan"
+            >
+              <img id="galeriImg" src="https://ppid.kemnaker.go.id/uploads/gallery/50/1763613701.jpg" alt="Galeri Kegiatan PPID Kemnaker RI" loading="lazy" decoding="async" />
+              <span class="media-zoom-badge" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+                Pratinjau
+              </span>
+              <span class="slide-counter" id="galeriCounter">1 / 3</span>
+              <div class="slide-controls">
+                <button type="button" class="slide-btn" id="galeriPrev" aria-label="Foto sebelumnya">‹</button>
+                <button type="button" class="slide-btn" id="galeriNext" aria-label="Foto berikutnya">›</button>
+              </div>
+            </div>
+            <div class="media-card__body">
+              <h3 class="h3-card">Galeri Kegiatan</h3>
+              <p class="media-card__caption" id="galeriTitle">Dokumentasi kegiatan sosialisasi, koordinasi, dan pelayanan PPID Kemnaker RI.</p>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px;">
+                <button type="button" class="media-card__link" style="margin-top:0;" data-open-preview="galeri">
+                  Perbesar Pratinjau ↗
+                </button>
+                <a href="https://ppid.kemnaker.go.id/gallery" target="_blank" rel="noopener noreferrer" class="caption" style="font-weight:700; color:var(--navy-official);">
+                  Lihat semua →
+                </a>
+              </div>
             </div>
           </article>
 
@@ -2339,7 +2634,7 @@
         </div>
 
         <div class="news-footer-cta reveal" data-reveal="up">
-          <a href="https://kemnaker.go.id/news" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+          <a href="https://kemnaker.go.id/news/all" id="newsMoreBtn" data-news-splash="true" class="btn btn--outline">
             Selengkapnya di Berita Kemnaker →
           </a>
         </div>
@@ -2912,6 +3207,37 @@
       </div>
     </div>
   </div>
+
+  <!-- =========================================================================
+       18. MODAL POPUP: PRATINJAU LIGHTBOX INFOGRAFIS & GALERI KEGIATAN
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalMediaPreview" role="dialog" aria-modal="true" aria-labelledby="mediaPreviewTitle">
+    <div class="modal-dialog modal-dialog--preview">
+      <div class="modal-header">
+        <div>
+          <h3 id="mediaPreviewTitle">Pratinjau Konten Edukasi</h3>
+          <p id="mediaPreviewSubtitle">PPID Kementerian Ketenagakerjaan RI</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Tutup pratinjau">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="preview-stage">
+          <button type="button" class="preview-nav-btn preview-nav-btn--prev" id="mediaPreviewPrev" aria-label="Gambar sebelumnya">‹</button>
+          <img id="mediaPreviewImg" class="preview-img" src="" alt="Pratinjau Gambar PPID Kemnaker" />
+          <button type="button" class="preview-nav-btn preview-nav-btn--next" id="mediaPreviewNext" aria-label="Gambar berikutnya">›</button>
+        </div>
+        <div class="preview-caption-bar">
+          <p class="preview-caption-text" id="mediaPreviewCaption"></p>
+          <div class="preview-meta-actions">
+            <span class="preview-counter-pill" id="mediaPreviewCounter">1 / 3</span>
+            <a id="mediaPreviewOpenRaw" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+              Buka Ukuran Penuh ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 <!-- ====== AKHIR BAGIAN 2: TEMPEL BAGIAN 3 TEPAT DI BAWAH BARIS INI ====== -->
 <!-- =========================================================================
        SCRIPT UTAMA PPID KEMNAKER RI (VANILLA JS — 1 SPREADSHEET 5 SHEET)
@@ -2921,21 +3247,92 @@
       'use strict';
 
       /* -----------------------------------------------------------------------
-         1. KONFIGURASI 1 GOOGLE SPREADSHEET (5 TAB BERBEDA)
+         1. KONFIGURASI 1 GOOGLE SPREADSHEET (8 TAB BERBEDA)
          -----------------------------------------------------------------------
          ID sudah diisi otomatis dengan file "CMS Data Landing Page PPID Kemnaker 2026".
          Pastikan akses berbagi spreadsheet diatur ke:
          Share -> General access: "Anyone with the link" -> "Viewer".
+         Tab tambahan yang didukung:
+         - banner  : gambar_url (baris 2 = gambar background hero)
+         - video   : judul, youtube_url (link YouTube penuh / youtu.be / shorts / ID)
+         - galeri  : judul, gambar_url
       */
       var SPREADSHEET_CONFIG = {
         spreadsheetId: '151kAj6QHpMG-IzAkyOEdLzMe6DcsgrZn9-i5k9px3u0',
         sheets: {
           statistik:     'statistik',
+          banner:        'banner',
+          video:         'video',
           infografis:    'infografis',
+          galeri:        'galeri',
           terdistribusi: 'terdistribusi',
           sorotan:       'sorotan',
           instagram:     'instagram'
         }
+      };
+
+      var API_ENDPOINTS = {
+        newsFlashes:    'https://portal.kemnaker.go.id/api/v1/news-flashes',
+        latestNews:     'https://portal.kemnaker.go.id/api/v1/latest-news?limit=4',
+        allNewsPage:    'https://kemnaker.go.id/news/all',
+        gprProxy:       '/api/gpr',      /* Opsional: Vercel Serverless Function XML GPR */
+        ytProxy:        '/api/youtube',  /* Opsional: Vercel Serverless Function RSS YouTube */
+        siapkerjaLogin: 'https://ppid.kemnaker.go.id/login',
+        ppidDashboard:  'https://ppid.kemnaker.go.id/dashboard'
+      };
+
+      /**
+       * Membentuk URL ekspor CSV Google Visualization API per nama tab sheet.
+       */
+      function getSheetCsvUrl(sheetName) {
+        if (!SPREADSHEET_CONFIG.spreadsheetId) return '';
+        return (
+          'https://docs.google.com/spreadsheets/d/' +
+          encodeURIComponent(SPREADSHEET_CONFIG.spreadsheetId.trim()) +
+          '/gviz/tq?tqx=out:csv&sheet=' +
+          encodeURIComponent(sheetName)
+        );
+      }
+
+      /**
+       * Mengonversi tautan Google Drive share menjadi URL gambar langsung
+       * agar gambar banner/infografis/galeri dari Google Drive tampil normal.
+       */
+      function normalizeSheetImageUrl(rawUrl) {
+        var s = String(rawUrl || '').trim();
+        if (!s) return '';
+        var driveFile = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+        if (driveFile && driveFile[1]) {
+          return 'https://lh3.googleusercontent.com/d/' + driveFile[1] + '=w1920';
+        }
+        var driveOpen = s.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]+)/i);
+        if (driveOpen && driveOpen[1]) {
+          return 'https://lh3.googleusercontent.com/d/' + driveOpen[1] + '=w1920';
+        }
+        return /^https?:\/\//i.test(s) ? s : '';
+      }
+
+      /**
+       * Mengekstrak Video ID YouTube (11 karakter) dari berbagai format tautan:
+       * youtube.com/watch?v=..., youtu.be/..., youtube.com/shorts/...,
+       * youtube.com/embed/..., youtube.com/live/..., atau ID mentah.
+       */
+      function extractYoutubeId(rawInput) {
+        var s = String(rawInput || '').trim();
+        if (!s) return '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+
+        var patterns = [
+          /[?&]v=([a-zA-Z0-9_-]{11})/i,
+          /youtu\.be\/([a-zA-Z0-9_-]{11})/i,
+          /youtube\.com\/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})/i
+        ];
+        for (var i = 0; i < patterns.length; i++) {
+          var m = s.match(patterns[i]);
+          if (m && m[1]) return m[1];
+        }
+        return '';
+      }
       };
 
       var API_ENDPOINTS = {
@@ -3327,6 +3724,43 @@
           .catch(function () { /* Tetap gunakan Sorotan bawaan jika sheet belum publik */ });
       }
 
+      /**
+       * Sinkronisasi Banner Background Hero dari tab 'banner' pada Google Spreadsheet.
+       * Format sheet 'banner': Baris 1 = header (gambar_url), Baris 2 = URL gambar banner.
+       */
+      function syncBannerFromSheet() {
+        var url = getSheetCsvUrl(SPREADSHEET_CONFIG.sheets.banner);
+        var heroSection = document.getElementById('beranda');
+        var bannerEl = document.getElementById('heroBgBanner');
+        if (!url || !heroSection || !bannerEl) return;
+
+        fetch(url)
+          .then(function (r) { if (!r.ok) throw new Error('CSV banner'); return r.text(); })
+          .then(function (csvText) {
+            var rows = parseCsv(csvText);
+            var imgUrl = '';
+            for (var i = 1; i < rows.length; i++) {
+              for (var c = 0; c < rows[i].length; c++) {
+                var candidate = normalizeSheetImageUrl(rows[i][c]);
+                if (candidate) {
+                  imgUrl = candidate;
+                  break;
+                }
+              }
+              if (imgUrl) break;
+            }
+            if (!imgUrl) return;
+
+            var loader = new Image();
+            loader.onload = function () {
+              bannerEl.style.backgroundImage = 'url("' + imgUrl.replace(/"/g, '%22') + '")';
+              heroSection.classList.add('has-banner');
+            };
+            loader.src = imgUrl;
+          })
+          .catch(function () { /* Tetap gunakan background gradien bawaan jika tab 'banner' belum ada */ });
+      }
+
       /* -----------------------------------------------------------------------
          6. RINGKASAN STATISTIK + COUNT-UP 0->N (TAB 'statistik' SPREADSHEET)
          ----------------------------------------------------------------------- */
@@ -3483,7 +3917,8 @@
       }
 
       /* -----------------------------------------------------------------------
-         7. KONTEN INFORMASI: VIDEO (4), INFOGRAFIS (TAB 'infografis'), GALERI (3)
+         7. KONTEN INFORMASI: VIDEO (TAB 'video'), INFOGRAFIS (TAB 'infografis'),
+            GALERI (TAB 'galeri') + POPUP PRATINJAU LIGHTBOX
          ----------------------------------------------------------------------- */
       var VIDEO_INFO_ITEMS = [
         { id: '7CaAbpOAzWI', title: 'Layanan Keterbukaan Informasi Publik PPID Kementerian Ketenagakerjaan RI.' },
@@ -3503,8 +3938,10 @@
       ];
 
       var vidIdx = 0, infoIdx = 0, galIdx = 0;
+      var activePreviewType = 'infografis';
 
       function renderVideoInfo() {
+        if (!VIDEO_INFO_ITEMS.length) return;
         var item = VIDEO_INFO_ITEMS[vidIdx];
         var thumb = document.getElementById('videoInfoThumb');
         var title = document.getElementById('videoInfoTitle');
@@ -3515,6 +3952,7 @@
       }
 
       function renderInfografis() {
+        if (!INFOGRAFIS_ITEMS.length) return;
         var item = INFOGRAFIS_ITEMS[infoIdx];
         var img = document.getElementById('infografisImg');
         var title = document.getElementById('infografisTitle');
@@ -3525,6 +3963,7 @@
       }
 
       function renderGaleri() {
+        if (!GALERI_ITEMS.length) return;
         var item = GALERI_ITEMS[galIdx];
         var img = document.getElementById('galeriImg');
         var title = document.getElementById('galeriTitle');
@@ -3534,22 +3973,114 @@
         if (counter) counter.textContent = (galIdx + 1) + ' / ' + GALERI_ITEMS.length;
       }
 
+      /**
+       * Merender isi Popup Pratinjau (Lightbox) untuk Infografis atau Galeri Kegiatan.
+       */
+      function renderMediaPreviewModal() {
+        var isGaleri = activePreviewType === 'galeri';
+        var list = isGaleri ? GALERI_ITEMS : INFOGRAFIS_ITEMS;
+        var idx = isGaleri ? galIdx : infoIdx;
+        if (!list.length) return;
+
+        var item = list[idx];
+        var titleEl = document.getElementById('mediaPreviewTitle');
+        var subEl = document.getElementById('mediaPreviewSubtitle');
+        var imgEl = document.getElementById('mediaPreviewImg');
+        var capEl = document.getElementById('mediaPreviewCaption');
+        var cntEl = document.getElementById('mediaPreviewCounter');
+        var rawEl = document.getElementById('mediaPreviewOpenRaw');
+
+        if (titleEl) titleEl.textContent = isGaleri ? 'Pratinjau Galeri Kegiatan' : 'Pratinjau Infografis Edukasi';
+        if (subEl) subEl.textContent = 'Konten Edukasi PPID Kementerian Ketenagakerjaan RI';
+        if (imgEl) { imgEl.src = item.img; imgEl.alt = item.title; }
+        if (capEl) capEl.textContent = item.title;
+        if (cntEl) cntEl.textContent = (idx + 1) + ' / ' + list.length;
+        if (rawEl) rawEl.href = item.img;
+      }
+
+      function openMediaPreviewModal(type) {
+        activePreviewType = type === 'galeri' ? 'galeri' : 'infografis';
+        renderMediaPreviewModal();
+        openModal('modalMediaPreview');
+      }
+
+      function stepMediaPreview(delta) {
+        if (activePreviewType === 'galeri') {
+          galIdx = (galIdx + delta + GALERI_ITEMS.length) % GALERI_ITEMS.length;
+          renderGaleri();
+        } else {
+          infoIdx = (infoIdx + delta + INFOGRAFIS_ITEMS.length) % INFOGRAFIS_ITEMS.length;
+          renderInfografis();
+        }
+        renderMediaPreviewModal();
+      }
+
       var vPrev = document.getElementById('videoInfoPrev');
       var vNext = document.getElementById('videoInfoNext');
       var vPlay = document.getElementById('videoInfoPlayBtn');
-      if (vPrev) vPrev.addEventListener('click', function () { vidIdx = (vidIdx - 1 + VIDEO_INFO_ITEMS.length) % VIDEO_INFO_ITEMS.length; renderVideoInfo(); });
-      if (vNext) vNext.addEventListener('click', function () { vidIdx = (vidIdx + 1) % VIDEO_INFO_ITEMS.length; renderVideoInfo(); });
+      if (vPrev) vPrev.addEventListener('click', function (e) { e.stopPropagation(); vidIdx = (vidIdx - 1 + VIDEO_INFO_ITEMS.length) % VIDEO_INFO_ITEMS.length; renderVideoInfo(); });
+      if (vNext) vNext.addEventListener('click', function (e) { e.stopPropagation(); vidIdx = (vidIdx + 1) % VIDEO_INFO_ITEMS.length; renderVideoInfo(); });
       if (vPlay) vPlay.addEventListener('click', function () { openVideoModal(VIDEO_INFO_ITEMS[vidIdx].id, VIDEO_INFO_ITEMS[vidIdx].title); });
 
       var iPrev = document.getElementById('infografisPrev');
       var iNext = document.getElementById('infografisNext');
-      if (iPrev) iPrev.addEventListener('click', function () { infoIdx = (infoIdx - 1 + INFOGRAFIS_ITEMS.length) % INFOGRAFIS_ITEMS.length; renderInfografis(); });
-      if (iNext) iNext.addEventListener('click', function () { infoIdx = (infoIdx + 1) % INFOGRAFIS_ITEMS.length; renderInfografis(); });
+      if (iPrev) iPrev.addEventListener('click', function (e) { e.stopPropagation(); infoIdx = (infoIdx - 1 + INFOGRAFIS_ITEMS.length) % INFOGRAFIS_ITEMS.length; renderInfografis(); });
+      if (iNext) iNext.addEventListener('click', function (e) { e.stopPropagation(); infoIdx = (infoIdx + 1) % INFOGRAFIS_ITEMS.length; renderInfografis(); });
 
       var gPrev = document.getElementById('galeriPrev');
       var gNext = document.getElementById('galeriNext');
-      if (gPrev) gPrev.addEventListener('click', function () { galIdx = (galIdx - 1 + GALERI_ITEMS.length) % GALERI_ITEMS.length; renderGaleri(); });
-      if (gNext) gNext.addEventListener('click', function () { galIdx = (galIdx + 1) % GALERI_ITEMS.length; renderGaleri(); });
+      if (gPrev) gPrev.addEventListener('click', function (e) { e.stopPropagation(); galIdx = (galIdx - 1 + GALERI_ITEMS.length) % GALERI_ITEMS.length; renderGaleri(); });
+      if (gNext) gNext.addEventListener('click', function (e) { e.stopPropagation(); galIdx = (galIdx + 1) % GALERI_ITEMS.length; renderGaleri(); });
+
+      var mpPrev = document.getElementById('mediaPreviewPrev');
+      var mpNext = document.getElementById('mediaPreviewNext');
+      if (mpPrev) mpPrev.addEventListener('click', function () { stepMediaPreview(-1); });
+      if (mpNext) mpNext.addEventListener('click', function () { stepMediaPreview(1); });
+
+      /* Dukungan klik & keyboard Enter/Space untuk membuka pratinjau Infografis & Galeri */
+      ['infografisStage', 'galeriStage'].forEach(function (stageId) {
+        var el = document.getElementById(stageId);
+        if (!el) return;
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openMediaPreviewModal(el.getAttribute('data-open-preview'));
+          }
+        });
+      });
+
+      /**
+       * Sinkronisasi Video Informasi (Konten Edukasi) dari tab 'video' di Google Spreadsheet.
+       * Format sheet 'video': Baris 1 = header (judul, youtube_url), Baris 2 dst = data video.
+       * Mendukung link penuh YouTube, youtu.be, Shorts, Embed, atau ID video langsung.
+       */
+      function syncVideoInfoFromSheet() {
+        var url = getSheetCsvUrl(SPREADSHEET_CONFIG.sheets.video);
+        if (!url) return;
+        fetch(url)
+          .then(function (r) { if (!r.ok) throw new Error('CSV video'); return r.text(); })
+          .then(function (csvText) {
+            var rows = parseCsv(csvText);
+            var parsed = [];
+            for (var i = 1; i < rows.length; i++) {
+              var col0 = rows[i][0] || '';
+              var col1 = rows[i][1] || '';
+              var idFromCol1 = extractYoutubeId(col1);
+              var idFromCol0 = extractYoutubeId(col0);
+              var ytId = idFromCol1 || idFromCol0;
+              var title = idFromCol1 ? (col0 || 'Video Informasi PPID Kemnaker RI') : (col1 || 'Video Informasi PPID Kemnaker RI');
+              if (ytId) {
+                parsed.push({ id: ytId, title: title });
+              }
+            }
+            if (parsed.length) {
+              VIDEO_INFO_ITEMS = parsed;
+              vidIdx = 0;
+              renderVideoInfo();
+            }
+          })
+          .catch(function () {});
+      }
 
       function syncInfografisFromSheet() {
         var url = getSheetCsvUrl(SPREADSHEET_CONFIG.sheets.infografis);
@@ -3560,9 +4091,9 @@
             var rows = parseCsv(csvText);
             var parsed = [];
             for (var i = 1; i < rows.length; i++) {
-              var title = rows[i][0];
-              var img = rows[i][1];
-              if (title && img && /^https?:\/\//i.test(img)) {
+              var title = rows[i][0] || 'Infografis PPID Kemnaker RI';
+              var img = normalizeSheetImageUrl(rows[i][1]);
+              if (img) {
                 parsed.push({ title: title, img: img });
               }
             }
@@ -3570,6 +4101,34 @@
               INFOGRAFIS_ITEMS = parsed;
               infoIdx = 0;
               renderInfografis();
+            }
+          })
+          .catch(function () {});
+      }
+
+      /**
+       * Sinkronisasi Galeri Kegiatan dari tab 'galeri' di Google Spreadsheet.
+       * Format sheet 'galeri': Baris 1 = header (judul, gambar_url), Baris 2 dst = data foto.
+       */
+      function syncGaleriFromSheet() {
+        var url = getSheetCsvUrl(SPREADSHEET_CONFIG.sheets.galeri);
+        if (!url) return;
+        fetch(url)
+          .then(function (r) { if (!r.ok) throw new Error('CSV galeri'); return r.text(); })
+          .then(function (csvText) {
+            var rows = parseCsv(csvText);
+            var parsed = [];
+            for (var i = 1; i < rows.length; i++) {
+              var title = rows[i][0] || 'Dokumentasi Kegiatan PPID Kemnaker RI';
+              var img = normalizeSheetImageUrl(rows[i][1]);
+              if (img) {
+                parsed.push({ title: title, img: img });
+              }
+            }
+            if (parsed.length) {
+              GALERI_ITEMS = parsed;
+              galIdx = 0;
+              renderGaleri();
             }
           })
           .catch(function () {});
@@ -3854,6 +4413,8 @@
       var siapkerjaPopupWin = null;
       var siapkerjaPollTimer = null;
       var siapkerjaSplashTimer = null;
+      var siapkerjaFocusHandler = null;
+      var siapkerjaBlurHandler = null;
       var siapkerjaActiveTarget = 'permohonan';
 
       function openModal(id) {
@@ -3872,6 +4433,25 @@
         if (el) el.classList.remove('is-open');
         if (!document.querySelector('.modal-backdrop.is-open')) {
           document.body.style.overflow = '';
+        }
+      }
+
+      function stopSiapkerjaTimers() {
+        if (siapkerjaPollTimer) {
+          window.clearInterval(siapkerjaPollTimer);
+          siapkerjaPollTimer = null;
+        }
+        if (siapkerjaSplashTimer) {
+          window.clearTimeout(siapkerjaSplashTimer);
+          siapkerjaSplashTimer = null;
+        }
+        if (siapkerjaFocusHandler) {
+          window.removeEventListener('focus', siapkerjaFocusHandler);
+          siapkerjaFocusHandler = null;
+        }
+        if (siapkerjaBlurHandler) {
+          window.removeEventListener('blur', siapkerjaBlurHandler);
+          siapkerjaBlurHandler = null;
         }
       }
 
@@ -3985,16 +4565,42 @@
       }
 
       /**
-       * Menutup jendela popup SSO & modal, lalu langsung beralih ke Dashboard PPID.
+       * Menampilkan Splash Screen transisi khusus saat tombol "Selengkapnya di Berita Kemnaker"
+       * diklik sebelum berpindah ke https://kemnaker.go.id/news/all.
        */
-      function redirectToPpidDashboard(customUrl) {
-        stopSiapkerjaTimers();
-        hideModalOnly('modalSiapkerja');
+      function showNewsTransitionSplash(targetUrl) {
+        removeRedirectSplash();
+        var logoSvg = typeof window.__getKemnakerSplashSvg === 'function'
+          ? window.__getKemnakerSplashSvg()
+          : '';
 
-        try {
-          if (siapkerjaPopupWin && !siapkerjaPopupWin.closed) {
-            siapkerjaPopupWin.close();
-          }
+        var overlay = document.createElement('div');
+        overlay.id = 'ppidRedirectSplash';
+        overlay.className = 'ppid-splash ppid-splash--news';
+        overlay.setAttribute('role', 'status');
+        overlay.setAttribute('aria-live', 'polite');
+        overlay.innerHTML =
+          '<div class="splash-stage" aria-hidden="true">' + logoSvg + '</div>' +
+          '<div class="splash-brand">' +
+            '<span class="splash-brand__badge">Portal Berita Resmi</span>' +
+            '<div class="splash-brand__title">Berita Kemnaker RI</div>' +
+            '<div class="splash-brand__sub">Membuka indeks berita lengkap Kementerian Ketenagakerjaan…</div>' +
+          '</div>' +
+          '<div class="splash-bar" aria-hidden="true"><div class="splash-bar__fill"></div></div>';
+
+        document.body.classList.add('is-splashing');
+        document.body.appendChild(overlay);
+
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            overlay.classList.add('is-assembled');
+          });
+        });
+
+        window.setTimeout(function () {
+          window.location.href = targetUrl || API_ENDPOINTS.allNewsPage;
+        }, 1050);
+      }
         } catch (err) {}
         siapkerjaPopupWin = null;
 
@@ -4032,16 +4638,56 @@
           return;
         }
 
-        /* Langsung tutup modal latar belakang begitu jendela login SIAPkerja terbuka (anti-tumpuk) */
+        /* 1. Langsung tutup modal HTML di halaman utama begitu jendela SIAPkerja terbuka (anti-tumpuk) */
         hideModalOnly('modalSiapkerja');
         if (siapkerjaPopupWin.focus) siapkerjaPopupWin.focus();
 
-        /* Pantau jendela SSO: tutup otomatis & arahkan ke Dashboard saat login selesai */
+        var openedAt = Date.now();
+        var popupWasFocused = false;
+
+        siapkerjaBlurHandler = function () {
+          popupWasFocused = true;
+        };
+        window.addEventListener('blur', siapkerjaBlurHandler);
+
+        /* 2. Saat pengguna selesai login & kembali mengklik tab utama -> otomatis tutup popup Chrome & masuk Dashboard */
+        siapkerjaFocusHandler = function () {
+          if (popupWasFocused && Date.now() - openedAt > 2000) {
+            redirectToPpidDashboard(API_ENDPOINTS.ppidDashboard);
+          }
+        };
+        window.addEventListener('focus', siapkerjaFocusHandler);
+
+        /* 3. Pantau jendela SSO secara berkala */
         siapkerjaPollTimer = window.setInterval(function () {
           if (!siapkerjaPopupWin) {
             stopSiapkerjaTimers();
             return;
           }
+
+          /* Deteksi otomatis bila berada pada origin yang sama */
+          try {
+            if (
+              siapkerjaPopupWin.location &&
+              siapkerjaPopupWin.location.origin === window.location.origin &&
+              siapkerjaPopupWin.location.pathname &&
+              siapkerjaPopupWin.location.pathname !== '/login' &&
+              siapkerjaPopupWin.location.pathname !== '/'
+            ) {
+              var detectedDashboardUrl = siapkerjaPopupWin.location.href;
+              redirectToPpidDashboard(detectedDashboardUrl);
+              return;
+            }
+          } catch (crossOriginErr) {
+            /* Normal selama domain Vercel berbeda dengan ppid.kemnaker.go.id / account.kemnaker.go.id */
+          }
+
+          /* Jika jendela popup ditutup manual setelah terlogin -> langsung masuk Dashboard PPID */
+          if (siapkerjaPopupWin.closed) {
+            redirectToPpidDashboard(API_ENDPOINTS.ppidDashboard);
+          }
+        }, 350);
+      }
 
           /* 1. Deteksi otomatis (langsung close popup) bila sudah di domain yang sama dengan PPID */
           try {
@@ -4141,6 +4787,19 @@
       });
 
       document.addEventListener('click', function (e) {
+        var newsSplashLink = e.target.closest('[data-news-splash]');
+        if (newsSplashLink) {
+          e.preventDefault();
+          showNewsTransitionSplash(newsSplashLink.getAttribute('href') || API_ENDPOINTS.allNewsPage);
+          return;
+        }
+
+        var previewTrigger = e.target.closest('[data-open-preview]');
+        if (previewTrigger && !e.target.closest('.slide-btn')) {
+          openMediaPreviewModal(previewTrigger.getAttribute('data-open-preview'));
+          return;
+        }
+
         var modalBtn = e.target.closest('[data-open-modal]');
         if (modalBtn) {
           var modalId = modalBtn.getAttribute('data-open-modal');
@@ -4179,6 +4838,12 @@
           closeAllModals();
           closeAllPopovers();
           toggleMobileDrawer(false);
+          return;
+        }
+        var previewModal = document.getElementById('modalMediaPreview');
+        if (previewModal && previewModal.classList.contains('is-open')) {
+          if (e.key === 'ArrowLeft') stepMediaPreview(-1);
+          else if (e.key === 'ArrowRight') stepMediaPreview(1);
         }
       });
 
@@ -4363,9 +5028,12 @@
       fetchLiveNewsFlashes();
       fetchLiveBeritaKemnaker();
       fetchOptionalVercelFeeds();
+      syncBannerFromSheet();
       syncSorotanFromSheet();
       syncStatistikFromSheet();
+      syncVideoInfoFromSheet();
       syncInfografisFromSheet();
+      syncGaleriFromSheet();
       syncTerdistribusiFromSheet();
       syncInstagramLatestFromSheet();
 
