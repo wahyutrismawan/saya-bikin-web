@@ -4484,7 +4484,6 @@
           <h2 class="h2-section">Ringkasan Permohonan Informasi Publik</h2>
           <span class="accent-bar" aria-hidden="true"></span>
           <p class="section-sub">Rekapitulasi permohonan informasi publik, waktu pelayanan, dan sebaran kategori pemohon PPID Kementerian Ketenagakerjaan RI Tahun 2026.</p>
-          <div class="section-head__action">
         </div>
         <div class="stats-grid">
           <!-- Panel 1: Grafik Batang Bulanan -->
@@ -4842,6 +4841,7 @@
             src="https://widget.komdigi.go.id/gpr-widget-kominfo.min.js"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';var s=document.createElement('script');s.type='text/javascript';s.src='https://widget.kominfo.go.id/gpr-widget-kominfo.min.js';this.parentNode.appendChild(s);}"
           ></script>
+        </div>
       </div>
     </section>
 
@@ -7567,8 +7567,8 @@
         }
       }
 
-        } catch (err) {}
-
+      /* Auto-Update Opsional YouTube jika API Vercel aktif */
+      async function syncOptionalVercelApis() {
         try {
           const ytRes = await fetch('/api/youtube');
           if (ytRes.ok) {
