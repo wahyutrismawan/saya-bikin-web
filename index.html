@@ -4447,11 +4447,11 @@
             </div>
             <div class="stat-totals">
               <div class="stat-total-box stat-total-box--blue">
-                <div class="stat-total-box__num count-num" data-count="110" id="statTotalPermohonan">0</div>
+                <div class="stat-total-box__num count-num" data-count="0" id="statTotalPermohonan">0</div>
                 <div class="stat-total-box__label">Total Permohonan</div>
               </div>
               <div class="stat-total-box stat-total-box--amber">
-                <div class="stat-total-box__num count-num" data-count="3" id="statTotalKeberatan">0</div>
+                <div class="stat-total-box__num count-num" data-count="0" id="statTotalKeberatan">0</div>
                 <div class="stat-total-box__label">Total Keberatan</div>
               </div>
             </div>
@@ -4469,15 +4469,15 @@
             <div class="status-stack">
               <div class="status-bar status-bar--green">
                 <div class="status-bar__left"><span class="status-bar__icon" aria-hidden="true">✓</span><span>DIKABULKAN SELURUHNYA</span></div>
-                <span class="status-bar__num count-num" data-count="74" id="statDikabulkan">0</span>
+                <span class="status-bar__num count-num" data-count="0" id="statDikabulkan">0</span>
               </div>
               <div class="status-bar status-bar--blue">
                 <div class="status-bar__left"><span class="status-bar__icon" aria-hidden="true">◷</span><span>SEDANG DIPROSES</span></div>
-                <span class="status-bar__num count-num" data-count="35" id="statDiproses">0</span>
+                <span class="status-bar__num count-num" data-count="0" id="statDiproses">0</span>
               </div>
               <div class="status-bar status-bar--red">
                 <div class="status-bar__left"><span class="status-bar__icon" aria-hidden="true">✕</span><span>DITOLAK</span></div>
-                <span class="status-bar__num count-num" data-count="1" id="statDitolak">0</span>
+                <span class="status-bar__num count-num" data-count="0" id="statDitolak">0</span>
               </div>
             </div>
 
@@ -4485,7 +4485,7 @@
               <p class="service-time-card__desc">Rata-rata waktu pemenuhan permintaan informasi publik oleh PPID Kemnaker RI</p>
               <div class="sla-banner">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
-                <span><span class="count-num" data-count="10" id="statSlaDays">0</span> Hari Kerja</span>
+                <span><span class="count-num" data-count="0" id="statSlaDays">0</span> Hari Kerja</span>
               </div>
             </div>
           </div>
@@ -4504,7 +4504,7 @@
               <div class="pie-visual" aria-label="Diagram pie kategori pemohon informasi">
                 <svg class="pie-svg" id="categoryPieSvg" viewBox="0 0 180 180" role="img" aria-label="Proporsi Mahasiswa/Pelajar, Masyarakat Umum, dan Organisasi &amp; Komunitas"></svg>
                 <div class="pie-center-info">
-                  <div class="pie-center-info__num" id="pieCenterNum">110</div>
+                  <div class="pie-center-info__num" id="pieCenterNum">0</div>
                   <div class="pie-center-info__label" id="pieCenterLabel">Total Pemohon</div>
                 </div>
               </div>
@@ -6274,12 +6274,12 @@
          ======================================================================= */
       const DEFAULT_STATS = {
         months: [
-          { label: 'Jan', value: 16 },
-          { label: 'Feb', value: 21 },
-          { label: 'Mar', value: 19 },
-          { label: 'Apr', value: 14 },
-          { label: 'Mei', value: 24 },
-          { label: 'Jun', value: 16 },
+          { label: 'Jan', value: 0 },
+          { label: 'Feb', value: 0 },
+          { label: 'Mar', value: 0 },
+          { label: 'Apr', value: 0 },
+          { label: 'Mei', value: 0 },
+          { label: 'Jun', value: 0 },
           { label: 'Jul', value: 0 },
           { label: 'Agu', value: 0 },
           { label: 'Sep', value: 0 },
@@ -6287,16 +6287,16 @@
           { label: 'Nov', value: 0 },
           { label: 'Des', value: 0 }
         ],
-        totalPermohonan: 110,
-        totalKeberatan: 3,
-        dikabulkan: 74,
-        diproses: 35,
-        ditolak: 1,
-        slaDays: 10,
+        totalPermohonan: 0,
+        totalKeberatan: 0,
+        dikabulkan: 0,
+        diproses: 0,
+        ditolak: 0,
+        slaDays: 0,
         categories: [
-          { key: 'mahasiswa',  label: 'Mahasiswa / Pelajar',    value: 58, color: '#0A8577' },
-          { key: 'umum',       label: 'Masyarakat Umum',        value: 37, color: '#1E5FA3' },
-          { key: 'organisasi', label: 'Organisasi & Komunitas', value: 15, color: '#F59E0B' }
+          { key: 'mahasiswa',  label: 'Mahasiswa / Pelajar',    value: 0, color: '#0A8577' },
+          { key: 'umum',       label: 'Masyarakat Umum',        value: 0, color: '#1E5FA3' },
+          { key: 'organisasi', label: 'Organisasi & Komunitas', value: 0, color: '#F59E0B' }
         ]
       };
 
@@ -6335,43 +6335,7 @@
         }).join('');
       }
 
-      function setPieHighlight(idx) {
-        const svgEl = document.getElementById('categoryPieSvg');
-        const legendEl = document.getElementById('categoryPieLegend');
-        const centerNumEl = document.getElementById('pieCenterNum');
-        const centerLabelEl = document.getElementById('pieCenterLabel');
-        if (!svgEl || !legendEl) return;
-
-        const list = activePieCategories;
-        const total = list.reduce(function (sum, item) { return sum + (Number(item.value) || 0); }, 0);
-        const slices = svgEl.querySelectorAll('.pie-slice');
-        const legends = legendEl.querySelectorAll('.pie-legend-item');
-
-        if (idx === null || !list[idx]) {
-          slices.forEach(function (s) { s.classList.remove('is-active'); s.style.opacity = '1'; });
-          legends.forEach(function (l) { l.classList.remove('is-active'); });
-          if (centerNumEl) centerNumEl.textContent = total.toLocaleString('id-ID');
-          if (centerLabelEl) centerLabelEl.textContent = 'Total Pemohon';
-          return;
-        }
-
-        const item = list[idx];
-        const val = Math.max(0, Number(item.value) || 0);
-        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-
-        slices.forEach(function (s) {
-          const match = Number(s.getAttribute('data-pie-idx')) === idx;
-          s.classList.toggle('is-active', match);
-          s.style.opacity = match ? '1' : '0.45';
-        });
-        legends.forEach(function (l) {
-          l.classList.toggle('is-active', Number(l.getAttribute('data-pie-idx')) === idx);
-        });
-
-        if (centerNumEl) centerNumEl.textContent = pct + '%';
-        if (centerLabelEl) centerLabelEl.textContent = item.label + ' (' + val.toLocaleString('id-ID') + ')';
-      }
-
+      function setPieHighlight
       function renderCategoryPieChart(categories) {
         const svgEl = document.getElementById('categoryPieSvg');
         const legendEl = document.getElementById('categoryPieLegend');
@@ -6410,7 +6374,6 @@
 
         legendEl.innerHTML = list.map(function (item, idx) {
           const val = Math.max(0, Number(item.value) || 0);
-          const pct = total > 0 ? Math.round((val / total) * 100) : 0;
           return (
             '<div class="pie-legend-item" data-pie-idx="' + idx + '" tabindex="0">' +
               '<div class="pie-legend-left">' +
@@ -6419,7 +6382,6 @@
               '</div>' +
               '<div class="pie-legend-val">' +
                 '<span>' + val.toLocaleString('id-ID') + '</span>' +
-                '<span class="pie-legend-pct">' + pct + '%</span>' +
               '</div>' +
             '</div>'
           );
