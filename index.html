@@ -2643,30 +2643,53 @@
       background: var(--surface-tint);
     }
 
-    /* Jalur Gulir Kiri-ke-Kanan (Horizontal Snap Scroller) */
+/* Jalur Gulir Otomatis + Gradasi Fade Kiri & Kanan (Ikuti Mode Terang/Gelap) */
     .h-scroll-track {
       display: flex;
       gap: 16px;
       overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding: 4px 2px 14px;
+      padding: 10px 44px 16px;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 44px,
+        #000000 calc(100% - 44px),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 44px,
+        #000000 calc(100% - 44px),
+        transparent 100%
+      );
     }
 
     .h-scroll-track::-webkit-scrollbar {
-      height: 6px;
+      display: none;
     }
 
-    .h-scroll-track::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .h-scroll-track::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 999px;
+    @media (max-width: 768px) {
+      .h-scroll-track {
+        padding: 8px 24px 14px;
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000000 24px,
+          #000000 calc(100% - 24px),
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent 0%,
+          #000000 24px,
+          #000000 calc(100% - 24px),
+          transparent 100%
+        );
+      }
     }
 
     /* Kartu Program Unggulan (Karirhub, Skillhub, Sertihub, Bizhub, Maganghub) */
@@ -5748,10 +5771,123 @@
       }
 
       /* Tombol panah gulir kiri-kanan untuk Program Unggulan & Layanan Lain */
+/* Auto-scroll mulus tanpa putus + tetap kompatibel dengan tombol panah & swipe HP */
+      const autoScrollControllers = {};
+
+      function initSeamlessAutoScroll(trackId, speedPxPerSec) {
+        const track = document.getElementById(trackId);
+        if (!track || track.dataset.autoScrollInit === '1') return;
+
+        const originalItems = Array.from(track.children);
+        const originalCount = originalItems.length;
+        if (originalCount < 2) return;
+
+        // Gandakan item agar perputaran gulir menyambung mulus tanpa lompat
+        originalItems.forEach(function (node) {
+          const clone = node.cloneNode(true);
+          clone.setAttribute('data-clone', 'true');
+          track.appendChild(clone);
+        });
+        track.dataset.autoScrollInit = '1';
+
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let pos = track.scrollLeft;
+        let lastTime = performance.now();
+        let isHover = false;
+        let isTouching = false;
+        let isFocused = false;
+        let manualPauseUntil = 0;
+        let wasPaused = false;
+        let touchResumeTimer = null;
+
+        function getLoopWidth() {
+          const first = track.children[0];
+          const firstClone = track.children[originalCount];
+          if (!first || !firstClone) return track.scrollWidth / 2;
+          return Math.max(1, firstClone.offsetLeft - first.offsetLeft);
+        }
+
+        track.addEventListener('mouseenter', function () { isHover = true; });
+        track.addEventListener('mouseleave', function () { isHover = false; });
+        track.addEventListener('focusin', function () { isFocused = true; });
+        track.addEventListener('focusout', function () { isFocused = false; });
+
+        track.addEventListener('touchstart', function () {
+          isTouching = true;
+          if (touchResumeTimer) clearTimeout(touchResumeTimer);
+        }, { passive: true });
+
+        function handleTouchEnd() {
+          if (touchResumeTimer) clearTimeout(touchResumeTimer);
+          touchResumeTimer = setTimeout(function () {
+            isTouching = false;
+          }, 1600);
+        }
+        track.addEventListener('touchend', handleTouchEnd, { passive: true });
+        track.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+
+        autoScrollControllers[trackId] = {
+          nudge: function (dir) {
+            const loopW = getLoopWidth();
+            manualPauseUntil = performance.now() + 800;
+
+            if (dir < 0 && track.scrollLeft <= 20) {
+              track.scrollLeft = track.scrollLeft + loopW;
+            } else if (dir > 0 && track.scrollLeft >= loopW - 20) {
+              track.scrollLeft = track.scrollLeft - loopW;
+            }
+
+            const step = Math.max(260, Math.round(track.clientWidth * 0.72));
+            track.scrollBy({ left: dir * step, behavior: 'smooth' });
+          }
+        };
+
+        if (prefersReduced) return;
+
+        function tick(now) {
+          const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
+          lastTime = now;
+
+          const paused = isHover || isTouching || isFocused || document.hidden || now < manualPauseUntil;
+          if (paused) {
+            wasPaused = true;
+            requestAnimationFrame(tick);
+            return;
+          }
+
+          const loopW = getLoopWidth();
+          if (wasPaused) {
+            pos = track.scrollLeft % loopW;
+            wasPaused = false;
+          }
+
+          pos += speedPxPerSec * dt;
+          if (pos >= loopW) pos -= loopW;
+          if (pos < 0) pos += loopW;
+          track.scrollLeft = pos;
+
+          requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // Aktifkan gulir otomatis (angka = kecepatan piksel/detik)
+      initSeamlessAutoScroll('programScrollTrack', 36);
+      initSeamlessAutoScroll('otherServicesTrack', 32);
+
+      /* Tombol panah gulir kiri-kanan tetap berfungsi normal */
       document.querySelectorAll('[data-scroll-target]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const targetId = btn.getAttribute('data-scroll-target');
           const dir = Number(btn.getAttribute('data-scroll-dir')) || 1;
+          const ctrl = autoScrollControllers[targetId];
+          if (ctrl) {
+            ctrl.nudge(dir);
+            return;
+          }
           const track = document.getElementById(targetId);
           if (!track) return;
           const step = Math.max(260, Math.round(track.clientWidth * 0.72));
