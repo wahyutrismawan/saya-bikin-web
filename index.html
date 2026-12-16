@@ -1939,7 +1939,57 @@
       color: var(--text-heading);
       flex-shrink: 0;
     }
+/* Indikator Loading Bar Sinkronisasi Data Statistik */
+    .stats-loading {
+      max-width: 340px;
+      margin: -18px auto 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.35s ease, max-height 0.35s ease, margin 0.35s ease;
+      max-height: 80px;
+      overflow: hidden;
+    }
 
+    .stats-loading.is-hidden {
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+      pointer-events: none;
+    }
+
+    .stats-loading__track {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-color);
+      overflow: hidden;
+    }
+
+    .stats-loading__bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 42%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--navy-official), var(--teal-primary), var(--yellow-accent));
+      animation: statsIndeterminate 1.25s ease-in-out infinite;
+    }
+
+    @keyframes statsIndeterminate {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+
+    .stats-loading__text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    
     .pie-legend-pct {
       font-size: 11px;
       font-weight: 700;
@@ -4429,7 +4479,13 @@
             </a>
           </div>
         </div>
-
+    <!-- Loading Bar Sementara Menunggu Data Spreadsheet -->
+        <div class="stats-loading" id="statsLoadingWrap" role="status" aria-live="polite">
+          <div class="stats-loading__track" aria-hidden="true">
+            <div class="stats-loading__bar"></div>
+          </div>
+          <span class="stats-loading__text" id="statsLoadingText">Sedang memuat data statistik terbaru…</span>
+        </div>
         <div class="stats-grid">
           <!-- Panel 1: Grafik Batang Bulanan -->
           <div class="stat-panel reveal">
@@ -6335,7 +6391,41 @@
         }).join('');
       }
 
-      function setPieHighlight
+    function setPieHighlight(idx) {
+        const svgEl = document.getElementById('categoryPieSvg');
+        const legendEl = document.getElementById('categoryPieLegend');
+        const centerNumEl = document.getElementById('pieCenterNum');
+        const centerLabelEl = document.getElementById('pieCenterLabel');
+        if (!svgEl || !legendEl) return;
+
+        const list = activePieCategories;
+        const total = list.reduce(function (sum, item) { return sum + (Number(item.value) || 0); }, 0);
+        const slices = svgEl.querySelectorAll('.pie-slice');
+        const legends = legendEl.querySelectorAll('.pie-legend-item');
+
+        if (idx === null || !list[idx]) {
+          slices.forEach(function (s) { s.classList.remove('is-active'); s.style.opacity = '1'; });
+          legends.forEach(function (l) { l.classList.remove('is-active'); });
+          if (centerNumEl) centerNumEl.textContent = total.toLocaleString('id-ID');
+          if (centerLabelEl) centerLabelEl.textContent = 'Total Pemohon';
+          return;
+        }
+
+        const item = list[idx];
+        const val = Math.max(0, Number(item.value) || 0);
+
+        slices.forEach(function (s) {
+          const match = Number(s.getAttribute('data-pie-idx')) === idx;
+          s.classList.toggle('is-active', match);
+          s.style.opacity = match ? '1' : '0.45';
+        });
+        legends.forEach(function (l) {
+          l.classList.toggle('is-active', Number(l.getAttribute('data-pie-idx')) === idx);
+        });
+
+        if (centerNumEl) centerNumEl.textContent = val.toLocaleString('id-ID');
+        if (centerLabelEl) centerLabelEl.textContent = item.label;
+      }
       function renderCategoryPieChart(categories) {
         const svgEl = document.getElementById('categoryPieSvg');
         const legendEl = document.getElementById('categoryPieLegend');
@@ -7451,6 +7541,14 @@
           }
 
           applyStatsToDOM(updated);
+          if (statsAnimatedOnce) {
+            animateCountNumbers(false);
+          }
+        }
+
+        const loadingWrap = document.getElementById('statsLoadingWrap');
+        if (loadingWrap) {
+          loadingWrap.classList.add('is-hidden');
         }
       }
 
