@@ -6308,10 +6308,117 @@
       });
 
       /* =======================================================================
-         9. HERO SOROTAN CAROUSEL
+         9. HERO SOROTAN CAROUSEL & SINKRONISASI BANNER BACKGROUND
          ======================================================================= */
       let highlightIndex = 0;
       let highlightTimer = null;
+      let defaultBannerSlides = [];
+      let defaultBannerIdx = 0;
+      const sorotanBannerMap = {};
+
+      function createHeroBgImg(url, kind) {
+        const imgEl = document.createElement('img');
+        imgEl.className = 'hero__bg-slide';
+        imgEl.src = url;
+        imgEl.alt = '';
+        imgEl.setAttribute('aria-hidden', 'true');
+        imgEl.setAttribute('data-banner-kind', kind);
+        imgEl.referrerPolicy = 'no-referrer';
+        imgEl.decoding = 'async';
+        return imgEl;
+      }
+
+      function stopDefaultBannerRotation() {
+        if (window.__heroBannerTimer) {
+          clearInterval(window.__heroBannerTimer);
+          window.__heroBannerTimer = null;
+        }
+      }
+
+      function startDefaultBannerRotation() {
+        stopDefaultBannerRotation();
+        if (defaultBannerSlides.length <= 1) return;
+        window.__heroBannerTimer = setInterval(function () {
+          const activeSlide = document.querySelector('#highlightSlidesContainer .highlight-slide.is-active');
+          const overrideUrl = activeSlide ? activeSlide.getAttribute('data-bg-url') : '';
+          if (overrideUrl && sorotanBannerMap[overrideUrl]) return;
+
+          defaultBannerSlides[defaultBannerIdx].classList.remove('is-active');
+          defaultBannerIdx = (defaultBannerIdx + 1) % defaultBannerSlides.length;
+          defaultBannerSlides[defaultBannerIdx].classList.add('is-active');
+        }, 7000);
+      }
+
+      function syncHeroBannerWithHighlight() {
+        const heroEl = document.getElementById('beranda');
+        const bgEl = document.getElementById('heroBgBanner');
+        if (!heroEl || !bgEl) return;
+
+        const activeSlide = document.querySelector('#highlightSlidesContainer .highlight-slide.is-active');
+        const sorotanUrl = activeSlide ? (activeSlide.getAttribute('data-bg-url') || '') : '';
+        const sorotanImgEl = sorotanUrl ? sorotanBannerMap[sorotanUrl] : null;
+        const allSlides = bgEl.querySelectorAll('.hero__bg-slide');
+
+        if (sorotanImgEl) {
+          stopDefaultBannerRotation();
+          allSlides.forEach(function (el) {
+            el.classList.toggle('is-active', el === sorotanImgEl);
+          });
+          heroEl.classList.add('has-banner');
+          return;
+        }
+
+        if (defaultBannerSlides.length) {
+          const currentDefault = defaultBannerSlides[defaultBannerIdx] || defaultBannerSlides[0];
+          allSlides.forEach(function (el) {
+            el.classList.toggle('is-active', el === currentDefault);
+          });
+          heroEl.classList.add('has-banner');
+          startDefaultBannerRotation();
+        } else {
+          allSlides.forEach(function (el) { el.classList.remove('is-active'); });
+          heroEl.classList.remove('has-banner');
+        }
+      }
+
+      function setDefaultHeroBanners(urls) {
+        const bgEl = document.getElementById('heroBgBanner');
+        if (!bgEl) return;
+
+        stopDefaultBannerRotation();
+        bgEl.querySelectorAll('.hero__bg-slide[data-banner-kind="default"]').forEach(function (el) {
+          el.remove();
+        });
+
+        defaultBannerIdx = 0;
+        defaultBannerSlides = urls.map(function (url) {
+          const imgEl = createHeroBgImg(url, 'default');
+          bgEl.appendChild(imgEl);
+          return imgEl;
+        });
+
+        requestAnimationFrame(syncHeroBannerWithHighlight);
+      }
+
+      function registerSorotanBanners(urls) {
+        const bgEl = document.getElementById('heroBgBanner');
+        if (!bgEl) return;
+
+        const uniqueUrls = Array.from(new Set(urls.filter(Boolean)));
+        uniqueUrls.forEach(function (url) {
+          if (sorotanBannerMap[url]) return;
+          const preload = new Image();
+          preload.referrerPolicy = 'no-referrer';
+          preload.onload = function () {
+            if (sorotanBannerMap[url]) return;
+            const imgEl = createHeroBgImg(url, 'sorotan');
+            bgEl.appendChild(imgEl);
+            sorotanBannerMap[url] = imgEl;
+            requestAnimationFrame(syncHeroBannerWithHighlight);
+          };
+          preload.src = url;
+        });
+      }
 
       function setHighlightSlide(index) {
         const slides = document.querySelectorAll('#highlightSlidesContainer .highlight-slide');
@@ -6321,6 +6428,7 @@
         highlightIndex = ((index % slides.length) + slides.length) % slides.length;
         slides.forEach(function (s, i) { s.classList.toggle('is-active', i === highlightIndex); });
         dots.forEach(function (d, i) { d.classList.toggle('is-active', i === highlightIndex); });
+        syncHeroBannerWithHighlight();
       }
 
       function restartHighlightAutoplay() {
@@ -6340,10 +6448,12 @@
             restartHighlightAutoplay();
           };
         }
+        syncHeroBannerWithHighlight();
         restartHighlightAutoplay();
       }
 
       initHighlightCarousel();
+
 
       /* =======================================================================
          10. RINGKASAN STATISTIK 2026 (GRAFIK BATANG + DIAGRAM PIE 3 KATEGORI)
@@ -7331,17 +7441,16 @@
         ]);
 
         // 1. TAB 'banner'
-// 1. TAB 'banner' (Multi-banner fade otomatis setiap 7 detik)
+
+        // 1. TAB 'banner' (Default multi-banner jika sorotan tidak punya gambar)
         if (bannerRows.length) {
-          const heroEl = document.getElementById('beranda');
-          const bgEl = document.getElementById('heroBgBanner');
           const candidateUrls = bannerRows
             .map(function (r) {
               return normalizeImageUrl(pickField(r, ['gambar_url', 'banner_url', 'url', 'gambar', 'image', '_col0']));
             })
             .filter(Boolean);
 
-          if (candidateUrls.length && heroEl && bgEl) {
+          if (candidateUrls.length) {
             const loadedUrls = (await Promise.all(
               candidateUrls.map(function (url) {
                 return new Promise(function (resolve) {
@@ -7355,40 +7464,11 @@
             )).filter(Boolean);
 
             if (loadedUrls.length) {
-              bgEl.innerHTML = '';
-              const slides = loadedUrls.map(function (url) {
-                const imgEl = document.createElement('img');
-                imgEl.className = 'hero__bg-slide';
-                imgEl.src = url;
-                imgEl.alt = '';
-                imgEl.setAttribute('aria-hidden', 'true');
-                imgEl.referrerPolicy = 'no-referrer';
-                imgEl.decoding = 'async';
-                bgEl.appendChild(imgEl);
-                return imgEl;
-              });
-
-              requestAnimationFrame(function () {
-                slides[0].classList.add('is-active');
-                heroEl.classList.add('has-banner');
-              });
-
-              if (window.__heroBannerTimer) {
-                clearInterval(window.__heroBannerTimer);
-                window.__heroBannerTimer = null;
-              }
-
-              if (slides.length > 1) {
-                let activeBannerIdx = 0;
-                window.__heroBannerTimer = setInterval(function () {
-                  slides[activeBannerIdx].classList.remove('is-active');
-                  activeBannerIdx = (activeBannerIdx + 1) % slides.length;
-                  slides[activeBannerIdx].classList.add('is-active');
-                }, 7000);
-              }
+              setDefaultHeroBanners(loadedUrls);
             }
           }
         }
+
 
         // 2. TAB 'video'
         if (videoRows.length) {
@@ -7438,7 +7518,7 @@
           }
         }
 
-        // 5. TAB 'sorotan'
+        // 5. TAB 'sorotan' (Otomatis ganti background banner sesuai gambar sorotan)
         if (sorotanRows.length) {
           const slidesWrap = document.getElementById('highlightSlidesContainer');
           const dotsWrap = document.getElementById('highlightDotsContainer');
@@ -7447,6 +7527,8 @@
           });
 
           if (validSorotan.length && slidesWrap && dotsWrap) {
+            const sorotanBgUrls = [];
+
             slidesWrap.innerHTML = validSorotan.map(function (r, idx) {
               const badge = pickField(r, ['badge', 'label', 'kategori']) || 'SOROTAN';
               const judul = pickField(r, ['judul', 'title', '_col1', '_col0']);
@@ -7454,9 +7536,14 @@
               const kutipan = pickField(r, ['kutipan', 'deskripsi', 'ringkasan', 'keterangan']);
               const link = pickField(r, ['link', 'url', 'tautan']) || 'https://kemnaker.go.id';
               const btnText = pickField(r, ['teks_tombol', 'label_tombol']) || 'Selengkapnya →';
+              const bgUrl = normalizeImageUrl(pickField(r, [
+                'gambar_url', 'banner_url', 'image_url', 'background_url', 'gambar', 'image', 'banner', 'foto'
+              ]));
+
+              if (bgUrl) sorotanBgUrls.push(bgUrl);
 
               return (
-                '<div class="highlight-slide' + (idx === 0 ? ' is-active' : '') + '" data-highlight-slide="' + idx + '">' +
+                '<div class="highlight-slide' + (idx === 0 ? ' is-active' : '') + '" data-highlight-slide="' + idx + '"' + (bgUrl ? ' data-bg-url="' + escapeHtml(bgUrl) + '"' : '') + '>' +
                   '<span class="chip chip--yellow">' + escapeHtml(badge) + '</span>' +
                   '<h2 class="highlight-card__title">' + escapeHtml(judul) + '</h2>' +
                   (tanggal ? '<div class="highlight-card__date">' + escapeHtml(tanggal) + '</div>' : '') +
@@ -7472,10 +7559,15 @@
               return '<button type="button" class="highlight-dot' + (idx === 0 ? ' is-active' : '') + '" data-highlight-dot="' + idx + '" aria-label="Slide ' + (idx + 1) + '"></button>';
             }).join('');
 
+            if (sorotanBgUrls.length) {
+              registerSorotanBanners(sorotanBgUrls);
+            }
+
             highlightIndex = 0;
             initHighlightCarousel();
           }
         }
+
 
         // 6. TAB 'terdistribusi'
         if (terdistribusiRows.length) {
