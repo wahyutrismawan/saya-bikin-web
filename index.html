@@ -7704,7 +7704,7 @@
         }
 
         function titleFromSlug(link) {
-                function normalizeNewsSlug(link) {
+        function normalizeNewsSlug(link) {
           const clean = String(link || '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
           const parts = clean.split('/news/detail/');
           return parts[1] || clean;
