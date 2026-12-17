@@ -7955,22 +7955,20 @@
           }
 
           // Jalur 2: Render halaman live https://kemnaker.go.id/news/all (mendukung SPA & HTML biasa)
-          if (!finalItems.length) {
-            const [renderedMd, proxy1, proxy2, proxy3] = await Promise.all([
-              fetchTextTimeout('https://r.jina.ai/' + TARGET_URL, 8000),
-              fetchTextTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(TARGET_URL), 7000),
-            ]);
+        let finalItems = [];
 
-            finalItems = parseKemnakerMarkdown(renderedMd);
+        try {
+          const [renderedMd, proxyHtml] = await Promise.all([
+            fetchTextTimeout('https://r.jina.ai/' + TARGET_URL, 8000),
+            fetchTextTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(TARGET_URL), 7000)
+          ]);
 
-            if (!finalItems.length) {
-              const htmlList = [proxy1, proxy2, proxy3];
-              for (let i = 0; i < htmlList.length; i++) {
-                const parsed = parseKemnakerHtml(htmlList[i]);
-                if (parsed.length) { finalItems = parsed; break; }
-              }
-            }
+          finalItems = parseKemnakerMarkdown(renderedMd);
+
+          if (!finalItems.length && proxyHtml) {
+            finalItems = parseKemnakerHtml(proxyHtml);
           }
+        } catch (err) {}
 
       syncLiveKemnakerNews();
 
