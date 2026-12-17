@@ -2293,6 +2293,27 @@
     .news-card__read { font-weight: 700; color: var(--teal-primary); }
     html[data-theme="dark"] .news-card__read { color: #5EEAD4; }
     .news-footer-cta { margin-top: 32px; text-align: center; }
+    
+    /* Kartu placeholder saat berita sedang dimuat */
+    .news-card--skeleton {
+      pointer-events: none;
+    }
+
+    .news-skeleton-box {
+      background: linear-gradient(90deg, var(--surface-soft) 25%, var(--border-color) 50%, var(--surface-soft) 75%);
+      background-size: 200% 100%;
+      animation: newsShimmer 1.35s ease-in-out infinite;
+      border-radius: 10px;
+    }
+
+    .news-card--skeleton .news-card__media {
+      background: var(--surface-soft);
+    }
+
+    @keyframes newsShimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
 
     /* =========================================================================
        12. MEDIA SOSIAL (IG + 2 YOUTUBE SEJAJAR) & GPR KOMDIGI PALING BAWAH
@@ -4681,69 +4702,51 @@
         </div>
 
         <div class="news-grid" id="newsGrid">
-          <a class="news-card reveal delay-1" href="https://kemnaker.go.id/news/detail/kemnaker-luncurkan-digitalisasi-layanan-standardisasi-kompetensi-kerja-dan-pelatihan-vokasi" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">
-            <div class="news-card__media">
-              <div class="news-card__fallback" aria-hidden="true">
-                <svg viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>
-                <span>Binalavotas • Kemnaker RI</span>
-              </div>
-              <img src="https://portal.kemnaker.go.id/storage/attachments/261/eef/54d/cR6dWckAaMZR06XZ5sHTNdkTS020JJg7Cq10HhkC.jpg" alt="Kemnaker Luncurkan Digitalisasi Layanan Standardisasi Kompetensi Kerja dan Pelatihan Vokasi" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-img-fallback')" />
-              <div class="news-date-badge"><strong>14</strong><span>Des</span></div>
-            </div>
+          <!-- 4 Kartu Loading Sementara (Otomatis diganti berita saat selesai muat) -->
+          <div class="news-card news-card--skeleton" aria-hidden="true">
+            <div class="news-card__media"><div class="news-skeleton-box" style="width:100%;height:100%;border-radius:0;"></div></div>
             <div class="news-card__body">
-              <span class="news-card__cat">Binalavotas</span>
-              <h3 class="news-card__title">Kemnaker Luncurkan Digitalisasi Layanan Standardisasi Kompetensi Kerja dan Pelatihan Vokasi</h3>
-              <div class="news-card__foot"><span>14 Des 2026</span><span class="news-card__read">Baca ↗</span></div>
+              <div class="news-skeleton-box" style="width:88px;height:22px;border-radius:999px;"></div>
+              <div class="news-skeleton-box" style="width:100%;height:16px;margin-top:12px;"></div>
+              <div class="news-skeleton-box" style="width:76%;height:16px;margin-top:8px;"></div>
+              <div class="news-card__foot"><div class="news-skeleton-box" style="width:92px;height:14px;"></div><div class="news-skeleton-box" style="width:48px;height:14px;"></div></div>
             </div>
-          </a>
+          </div>
+          <div class="news-card news-card--skeleton" aria-hidden="true">
+            <div class="news-card__media"><div class="news-skeleton-box" style="width:100%;height:100%;border-radius:0;"></div></div>
+            <div class="news-card__body">
+              <div class="news-skeleton-box" style="width:96px;height:22px;border-radius:999px;"></div>
+              <div class="news-skeleton-box" style="width:100%;height:16px;margin-top:12px;"></div>
+              <div class="news-skeleton-box" style="width:70%;height:16px;margin-top:8px;"></div>
+              <div class="news-card__foot"><div class="news-skeleton-box" style="width:92px;height:14px;"></div><div class="news-skeleton-box" style="width:48px;height:14px;"></div></div>
+            </div>
+          </div>
+          <div class="news-card news-card--skeleton" aria-hidden="true">
+            <div class="news-card__media"><div class="news-skeleton-box" style="width:100%;height:100%;border-radius:0;"></div></div>
+            <div class="news-card__body">
+              <div class="news-skeleton-box" style="width:84px;height:22px;border-radius:999px;"></div>
+              <div class="news-skeleton-box" style="width:100%;height:16px;margin-top:12px;"></div>
+              <div class="news-skeleton-box" style="width:80%;height:16px;margin-top:8px;"></div>
+              <div class="news-card__foot"><div class="news-skeleton-box" style="width:92px;height:14px;"></div><div class="news-skeleton-box" style="width:48px;height:14px;"></div></div>
+            </div>
+          </div>
+          <div class="news-card news-card--skeleton" aria-hidden="true">
+            <div class="news-card__media"><div class="news-skeleton-box" style="width:100%;height:100%;border-radius:0;"></div></div>
+            <div class="news-card__body">
+              <div class="news-skeleton-box" style="width:104px;height:22px;border-radius:999px;"></div>
+              <div class="news-skeleton-box" style="width:100%;height:16px;margin-top:12px;"></div>
+              <div class="news-skeleton-box" style="width:68%;height:16px;margin-top:8px;"></div>
+              <div class="news-card__foot"><div class="news-skeleton-box" style="width:92px;height:14px;"></div><div class="news-skeleton-box" style="width:48px;height:14px;"></div></div>
+            </div>
+          </div>
+        </div>
 
-          <a class="news-card reveal delay-2" href="https://kemnaker.go.id/news/detail/melalui-pendidikan-vokasi-menaker-siapkan-angkatan-kerja-unggul" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">
-            <div class="news-card__media">
-              <div class="news-card__fallback" aria-hidden="true">
-                <svg viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>
-                <span>Binalavotas • Kemnaker RI</span>
-              </div>
-              <img src="https://portal.kemnaker.go.id/storage/attachments/f01/582/b12/e7bGi9K0HYmCal7RDKXoIu9gC7KJIfjT8FxiDcRK.jpg" alt="Melalui Pendidikan Vokasi, Menaker Siapkan Angkatan Kerja Unggul" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-img-fallback')" />
-              <div class="news-date-badge"><strong>14</strong><span>Des</span></div>
-            </div>
-            <div class="news-card__body">
-              <span class="news-card__cat">Binalavotas</span>
-              <h3 class="news-card__title">Melalui Pendidikan Vokasi, Menaker Siapkan Angkatan Kerja Unggul</h3>
-              <div class="news-card__foot"><span>14 Des 2026</span><span class="news-card__read">Baca ↗</span></div>
-            </div>
-          </a>
-
-          <a class="news-card reveal delay-3" href="https://kemnaker.go.id/news/detail/kemnaker-dan-pt-kawasan-industri-indonesia-sinergikan-pengembangan-sdm-dan-penempatan-tenaga-kerja" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">
-            <div class="news-card__media">
-              <div class="news-card__fallback" aria-hidden="true">
-                <svg viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>
-                <span>Kementerian • Kemnaker RI</span>
-              </div>
-              <img src="https://portal.kemnaker.go.id/storage/attachments/d44/af8/524/bYmq1n340CspOKq2Aaht6v1iBYmHAdldMObitRki.jpg" alt="Kemnaker dan PT Kawasan Industri Indonesia Sinergikan Pengembangan SDM dan Penempatan Tenaga Kerja" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-img-fallback')" />
-              <div class="news-date-badge"><strong>14</strong><span>Des</span></div>
-            </div>
-            <div class="news-card__body">
-              <span class="news-card__cat">Kementerian</span>
-              <h3 class="news-card__title">Kemnaker dan PT Kawasan Industri Indonesia Sinergikan Pengembangan SDM dan Penempatan Tenaga Kerja</h3>
-              <div class="news-card__foot"><span>14 Des 2026</span><span class="news-card__read">Baca ↗</span></div>
-            </div>
-          </a>
-
-          <a class="news-card reveal delay-4" href="https://kemnaker.go.id/news/detail/wamenaker-ajak-kampus-tanamkan-kesadaran-k3-kepada-mahasiswa-sejak-dini" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">
-            <div class="news-card__media">
-              <div class="news-card__fallback" aria-hidden="true">
-                <svg viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>
-                <span>Binwasnaker &amp; K3 • Kemnaker RI</span>
-              </div>
-              <img src="https://portal.kemnaker.go.id/storage/attachments/5eb/9ec/5e6/OGFLfxU5u3znm1WITRGofmzShzDTkwXT32IA37ua.jpeg" alt="Wamenaker Ajak Kampus Tanamkan Kesadaran K3 kepada Mahasiswa sejak Dini" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('is-img-fallback')" />
-              <div class="news-date-badge"><strong>14</strong><span>Des</span></div>
-            </div>
-            <div class="news-card__body">
-              <span class="news-card__cat">Binwasnaker &amp; K3</span>
-              <h3 class="news-card__title">Wamenaker Ajak Kampus Tanamkan Kesadaran K3 kepada Mahasiswa sejak Dini</h3>
-              <div class="news-card__foot"><span>14 Des 2026</span><span class="news-card__read">Baca ↗</span></div>
-            </div>
-          </a>
+        <!-- Loading Bar Berita (Persis Seperti Seksi Statistik) -->
+        <div class="stats-loading" id="newsLoadingWrap" role="status" aria-live="polite">
+          <div class="stats-loading__track" aria-hidden="true">
+            <div class="stats-loading__bar"></div>
+          </div>
+          <span class="stats-loading__text" id="newsLoadingText">Sedang memuat berita terbaru…</span>
         </div>
 
         <div class="news-footer-cta reveal">
@@ -7598,9 +7601,10 @@
       }
 
       syncAllSpreadsheetData();
-            /* Auto-Update 4 Berita Terbaru Kemnaker langsung dari browser (tanpa file backend) */
+      /* Auto-Update 4 Berita Terbaru Kemnaker + Loading Bar (Multi-Jalur) */
       async function syncLiveKemnakerNews() {
         const newsGridEl = document.getElementById('newsGrid');
+        const loadingWrap = document.getElementById('newsLoadingWrap');
         if (!newsGridEl) return;
 
         const LIMIT = 4;
@@ -7609,6 +7613,45 @@
           'Binalavotas', 'Binwasnaker & K3', 'Binwasnaker', 'Binapenta & PKK',
           'Binapenta', 'PHI & Jamsos', 'Barenbang', 'Sekretariat Jenderal',
           'Inspektorat Jenderal', 'Kementerian', 'Siaran Pers'
+        ];
+
+        const FALLBACK_NEWS = [
+          {
+            title: 'Kemnaker Luncurkan Digitalisasi Layanan Standardisasi Kompetensi Kerja dan Pelatihan Vokasi',
+            cat: 'Binalavotas',
+            dateFull: '14 Des 2026',
+            day: '14',
+            month: 'Des',
+            img: 'https://portal.kemnaker.go.id/storage/attachments/261/eef/54d/cR6dWckAaMZR06XZ5sHTNdkTS020JJg7Cq10HhkC.jpg',
+            link: 'https://kemnaker.go.id/news/detail/kemnaker-luncurkan-digitalisasi-layanan-standardisasi-kompetensi-kerja-dan-pelatihan-vokasi'
+          },
+          {
+            title: 'Melalui Pendidikan Vokasi, Menaker Siapkan Angkatan Kerja Unggul',
+            cat: 'Binalavotas',
+            dateFull: '14 Des 2026',
+            day: '14',
+            month: 'Des',
+            img: 'https://portal.kemnaker.go.id/storage/attachments/f01/582/b12/e7bGi9K0HYmCal7RDKXoIu9gC7KJIfjT8FxiDcRK.jpg',
+            link: 'https://kemnaker.go.id/news/detail/melalui-pendidikan-vokasi-menaker-siapkan-angkatan-kerja-unggul'
+          },
+          {
+            title: 'Kemnaker dan PT Kawasan Industri Indonesia Sinergikan Pengembangan SDM dan Penempatan Tenaga Kerja',
+            cat: 'Kementerian',
+            dateFull: '14 Des 2026',
+            day: '14',
+            month: 'Des',
+            img: 'https://portal.kemnaker.go.id/storage/attachments/d44/af8/524/bYmq1n340CspOKq2Aaht6v1iBYmHAdldMObitRki.jpg',
+            link: 'https://kemnaker.go.id/news/detail/kemnaker-dan-pt-kawasan-industri-indonesia-sinergikan-pengembangan-sdm-dan-penempatan-tenaga-kerja'
+          },
+          {
+            title: 'Wamenaker Ajak Kampus Tanamkan Kesadaran K3 kepada Mahasiswa sejak Dini',
+            cat: 'Binwasnaker & K3',
+            dateFull: '14 Des 2026',
+            day: '14',
+            month: 'Des',
+            img: 'https://portal.kemnaker.go.id/storage/attachments/5eb/9ec/5e6/OGFLfxU5u3znm1WITRGofmzShzDTkwXT32IA37ua.jpeg',
+            link: 'https://kemnaker.go.id/news/detail/wamenaker-ajak-kampus-tanamkan-kesadaran-k3-kepada-mahasiswa-sejak-dini'
+          }
         ];
 
         function toAbsUrl(raw, base) {
@@ -7647,7 +7690,7 @@
 
         async function fetchTextTimeout(url, ms) {
           const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 7000) : null;
+          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 5000) : null;
           try {
             const res = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
             if (!res.ok) return '';
@@ -7659,20 +7702,6 @@
           }
         }
 
-        async function fetchViaCorsProxy(targetUrl) {
-          // Proxy 1: AllOrigins (JSON)
-          const raw1 = await fetchTextTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(targetUrl), 7000);
-          if (raw1) {
-            try {
-              const parsed = JSON.parse(raw1);
-              if (parsed && parsed.contents) return parsed.contents;
-            } catch (e) {}
-          }
-          // Proxy 2: CodeTabs (Raw)
-          const raw2 = await fetchTextTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(targetUrl), 7000);
-          return raw2 || '';
-        }
-
         function parseKemnakerHtml(html) {
           const items = [];
           const seen = new Set();
@@ -7680,7 +7709,6 @@
 
           const doc = new DOMParser().parseFromString(html, 'text/html');
 
-          // 1. Cek JSON tersemat (__NEXT_DATA__ / JSON-LD)
           function walkJson(node) {
             if (!node || typeof node !== 'object' || items.length >= LIMIT) return;
             if (Array.isArray(node)) { node.forEach(walkJson); return; }
@@ -7712,7 +7740,6 @@
             try { walkJson(JSON.parse(s.textContent || '')); } catch (e) {}
           });
 
-          // 2. Cek langsung elemen kartu berita di HTML
           if (items.length < LIMIT) {
             const anchors = doc.querySelectorAll('a[href*="/news/detail/"]');
             for (let i = 0; i < anchors.length && items.length < LIMIT; i++) {
@@ -7747,94 +7774,116 @@
               });
             }
           }
-
           return items.slice(0, LIMIT);
         }
 
-        async function fetchGoogleNewsFallback() {
-          const rssUrl = 'https://news.google.com/rss/search?q=site:kemnaker.go.id/news/detail&hl=id&gl=ID&ceid=ID:id';
-
-          // Jalur A: rss2json (native CORS JSON)
-          const jsonText = await fetchTextTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl), 7000);
-          if (jsonText) {
-            try {
-              const data = JSON.parse(jsonText);
-              if (data && Array.isArray(data.items) && data.items.length) {
-                return data.items.slice(0, LIMIT).map(function (it) {
-                  const cleanTitle = String(it.title || '').replace(/\s+-\s+Kemnaker.*$/i, '').trim();
-                  const d = formatNewsDate(it.pubDate || '');
-                  return {
-                    title: cleanTitle,
-                    cat: detectCategory(cleanTitle),
-                    dateFull: d.full,
-                    day: d.day,
-                    month: d.month,
-                    img: toAbsUrl(it.thumbnail || ''),
-                    link: it.link || 'https://kemnaker.go.id/news/all'
-                  };
-                }).filter(function (x) { return Boolean(x.title); });
-              }
-            } catch (e) {}
-          }
-
-          // Jalur B: Parse XML RSS lewat CORS proxy
-          const xmlText = await fetchViaCorsProxy(rssUrl);
-          if (!xmlText) return [];
-          const xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml');
-          const nodes = Array.from(xmlDoc.querySelectorAll('item')).slice(0, LIMIT);
-          return nodes.map(function (node) {
-            const rawTitle = (node.querySelector('title') && node.querySelector('title').textContent) || '';
-            const cleanTitle = rawTitle.replace(/\s+-\s+Kemnaker.*$/i, '').trim();
-            const link = (node.querySelector('link') && node.querySelector('link').textContent) || 'https://kemnaker.go.id/news/all';
-            const pubDate = (node.querySelector('pubDate') && node.querySelector('pubDate').textContent) || '';
-            const d = formatNewsDate(pubDate);
-            return {
-              title: cleanTitle,
-              cat: detectCategory(cleanTitle),
-              dateFull: d.full,
-              day: d.day,
-              month: d.month,
-              img: '',
-              link: link.trim()
-            };
-          }).filter(function (x) { return Boolean(x.title); });
-        }
-
         function renderNewsCards(items) {
-          if (!items || !items.length) return;
           newsGridEl.innerHTML = items.slice(0, LIMIT).map(function (item) {
-            const imgUrl = normalizeImageUrl(item.img || '');
+            const imgUrl = normalizeImageUrl(item.img || item.image || '');
+            const cat = item.cat || item.category || 'Kemnaker';
+            const dateFull = item.dateFull || item.date || 'Terbaru';
+            const parts = dateFull.trim().split(/\s+/);
+            const day = item.day || parts[0] || '';
+            const month = item.month || (parts[1] ? parts[1].slice(0, 3) : '');
+
             return (
-              '<a class="news-card reveal is-visible" href="' + escapeHtml(item.link) + '" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">' +
+              '<a class="news-card reveal is-visible" href="' + escapeHtml(item.link || 'https://kemnaker.go.id/news/all') + '" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">' +
                 '<div class="news-card__media' + (imgUrl ? '' : ' is-img-fallback') + '">' +
                   '<div class="news-card__fallback" aria-hidden="true">' +
                     '<svg viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>' +
-                    '<span>' + escapeHtml(item.cat) + ' • Kemnaker RI</span>' +
+                    '<span>' + escapeHtml(cat) + ' • Kemnaker RI</span>' +
                   '</div>' +
                   (imgUrl
                     ? '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add(\'is-img-fallback\')" />'
                     : '') +
-                  (item.day
-                    ? '<div class="news-date-badge"><strong>' + escapeHtml(item.day) + '</strong><span>' + escapeHtml(item.month) + '</span></div>'
+                  (day
+                    ? '<div class="news-date-badge"><strong>' + escapeHtml(day) + '</strong><span>' + escapeHtml(month) + '</span></div>'
                     : '') +
                 '</div>' +
                 '<div class="news-card__body">' +
-                  '<span class="news-card__cat">' + escapeHtml(item.cat) + '</span>' +
+                  '<span class="news-card__cat">' + escapeHtml(cat) + '</span>' +
                   '<h3 class="news-card__title">' + escapeHtml(item.title) + '</h3>' +
-                  '<div class="news-card__foot"><span>' + escapeHtml(item.dateFull || 'Terbaru') + '</span><span class="news-card__read">Baca ↗</span></div>' +
+                  '<div class="news-card__foot"><span>' + escapeHtml(dateFull) + '</span><span class="news-card__read">Baca ↗</span></div>' +
                 '</div>' +
               '</a>'
             );
           }).join('');
         }
 
+        let finalItems = [];
+
         try {
-          let items = [];
-          const html = await fetchViaCorsProxy('https://kemnaker.go.id/news/all');
-          if (html) items = parseKemnakerHtml(html);
-          if (!items.length) items = await fetchGoogleNewsFallback();
-          if (items.length) renderNewsCards(items);
+          // Jalur 1: API Vercel (/api/berita) jika file api/berita.js sudah dipasang
+          const apiRaw = await fetchTextTimeout('/api/berita?limit=' + LIMIT, 5000);
+          if (apiRaw) {
+            try {
+              const apiJson = JSON.parse(apiRaw);
+              const list = Array.isArray(apiJson) ? apiJson : (Array.isArray(apiJson.items) ? apiJson.items : []);
+              if (list.length) finalItems = list.slice(0, LIMIT);
+            } catch (e) {}
+          }
+
+          // Jalur 2: Tab 'berita' di Google Spreadsheet (jika tab tersedia & terisi)
+          if (!finalItems.length) {
+            const sheetRows = await fetchSheetRows('berita');
+            if (sheetRows.length) {
+              finalItems = sheetRows.map(function (r) {
+                const title = pickField(r, ['judul', 'title', '_col0']);
+                const cat = pickField(r, ['kategori', 'category', 'unit', '_col1']) || 'Kemnaker';
+                const d = formatNewsDate(pickField(r, ['tanggal', 'date', 'waktu', '_col2']));
+                const img = normalizeImageUrl(pickField(r, ['gambar_url', 'image_url', 'gambar', 'thumbnail', '_col3']));
+                const link = pickField(r, ['link', 'url', 'tautan', '_col4']) || 'https://kemnaker.go.id/news/all';
+                return title ? { title: title, cat: cat, dateFull: d.full, day: d.day, month: d.month, img: img, link: link } : null;
+              }).filter(Boolean).slice(0, LIMIT);
+            }
+          }
+
+          // Jalur 3: Proxy publik paralel ke kemnaker.go.id/news/all
+          if (!finalItems.length) {
+            const target = 'https://kemnaker.go.id/news/all';
+            const results = await Promise.all([
+              fetchTextTimeout('https://corsproxy.io/?url=' + encodeURIComponent(target), 5000),
+              fetchTextTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(target), 5000),
+              fetchTextTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(target), 5000)
+            ]);
+            for (let i = 0; i < results.length; i++) {
+              const parsed = parseKemnakerHtml(results[i]);
+              if (parsed.length) { finalItems = parsed; break; }
+            }
+          }
+
+          // Jalur 4: Feed Google News RSS khusus kemnaker.go.id
+          if (!finalItems.length) {
+            const rssUrl = 'https://news.google.com/rss/search?q=site:kemnaker.go.id/news/detail&hl=id&gl=ID&ceid=ID:id';
+            const rssJsonText = await fetchTextTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl), 5000);
+            if (rssJsonText) {
+              try {
+                const rssJson = JSON.parse(rssJsonText);
+                if (rssJson && Array.isArray(rssJson.items) && rssJson.items.length) {
+                  finalItems = rssJson.items.slice(0, LIMIT).map(function (it) {
+                    const cleanTitle = String(it.title || '').replace(/\s+-\s+Kemnaker.*$/i, '').trim();
+                    const d = formatNewsDate(it.pubDate || '');
+                    return {
+                      title: cleanTitle,
+                      cat: detectCategory(cleanTitle),
+                      dateFull: d.full,
+                      day: d.day,
+                      month: d.month,
+                      img: toAbsUrl(it.thumbnail || ''),
+                      link: it.link || 'https://kemnaker.go.id/news/all'
+                    };
+                  }).filter(function (x) { return Boolean(x.title); });
+                }
+              } catch (e) {}
+            }
+          }
         } catch (err) {}
+
+        renderNewsCards(finalItems.length ? finalItems : FALLBACK_NEWS);
+
+        if (loadingWrap) {
+          loadingWrap.classList.add('is-hidden');
+        }
       }
 
       syncLiveKemnakerNews();
