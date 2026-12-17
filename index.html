@@ -7704,6 +7704,210 @@
         }
 
         function titleFromSlug(link) {
+                function normalizeNewsSlug(link) {
+          const clean = String(link || '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+          const parts = clean.split('/news/detail/');
+          return parts[1] || clean;
+        }
+
+        function normalizeTitleKey(title) {
+          return String(title || '')
+            .replace(/(\.\.\.|…)+$/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '')
+            .slice(0, 26);
+        }
+
+        function titleFromSlug(link) {
+          const slugPart = (String(link).split('/news/detail/')[1] || '').split(/[?#]/)[0].replace(/\/+$/, '');
+          let decoded = slugPart;
+          try { decoded = decodeURIComponent(slugPart); } catch (e) {}
+          const lowerWords = { dan: 1, di: 1, ke: 1, dari: 1, untuk: 1, pada: 1, yang: 1, kepada: 1, dalam: 1, dengan: 1, oleh: 1, serta: 1 };
+          const upperWords = { k3: 'K3', bsu: 'BSU', bmn: 'BMN', sdm: 'SDM', ri: 'RI', tka: 'TKA', wlkp: 'WLKP', ppid: 'PPID', upt: 'UPT', asn: 'ASN', phk: 'PHK', umk: 'UMK', ump: 'UMP', thr: 'THR', umkm: 'UMKM', pt: 'PT' };
+          return decoded
+            .replace(/[-_]+/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .map(function (w, idx) {
+              const lw = w.toLowerCase();
+              if (upperWords[lw]) return upperWords[lw];
+              if (idx > 0 && lowerWords[lw]) return lw;
+              return lw.charAt(0).toUpperCase() + lw.slice(1);
+            })
+            .join(' ');
+        }
+
+        function detectCategorySafe(primaryText, fallbackText) {
+          const pLow = String(primaryText || '').toLowerCase();
+          for (let i = 0; i < KNOWN_CATS.length; i++) {
+            if (pLow.indexOf(KNOWN_CATS[i].toLowerCase()) !== -1) return KNOWN_CATS[i];
+          }
+          const fLow = String(fallbackText || '').toLowerCase();
+          const hits = [];
+          for (let i = 0; i < KNOWN_CATS.length; i++) {
+            if (fLow.indexOf(KNOWN_CATS[i].toLowerCase()) !== -1) hits.push(KNOWN_CATS[i]);
+          }
+          return hits.length === 1 ? hits[0] : 'Kemnaker';
+        }
+
+        function findNearestImage(insideText, backText) {
+          const imgPattern = /https?:\/\/portal\.kemnaker\.go\.id\/storage\/attachments\/[^\s)"']+|https?:\/\/[^\s)"']+\.(?:jpg|jpeg|png|webp)(?:\?[^\s)"']*)?/gi;
+          const insideMatches = String(insideText || '').match(imgPattern);
+          if (insideMatches && insideMatches.length) return insideMatches[0];
+          const backMatches = String(backText || '').match(imgPattern);
+          if (backMatches && backMatches.length) return backMatches[backMatches.length - 1];
+          return '';
+        }
+
+        function upsertUniqueNews(items, candidate) {
+          if (!candidate || !candidate.link || !candidate.title) return;
+          const candSlug = normalizeNewsSlug(candidate.link);
+          const candTKey = normalizeTitleKey(candidate.title);
+
+          if (/(\.\.\.|…)$/.test(candidate.title)) {
+            const fromSlug = titleFromSlug(candidate.link);
+            if (fromSlug.length > candidate.title.length) {
+              candidate.title = fromSlug;
+            }
+          }
+
+          let existing = null;
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            const itSlug = normalizeNewsSlug(it.link);
+            const itTKey = normalizeTitleKey(it.title);
+            const sameSlug = candSlug && itSlug && candSlug === itSlug;
+            const sameTitle = candTKey.length >= 18 && itTKey.length >= 18 &&
+              (candTKey.indexOf(itTKey) === 0 || itTKey.indexOf(candTKey) === 0);
+            if (sameSlug || sameTitle) {
+              existing = it;
+              break;
+            }
+          }
+
+          if (existing) {
+            if (!existing.img && candidate.img) existing.img = candidate.img;
+            if ((!existing.day || existing.dateFull === 'Terbaru') && candidate.day) {
+              existing.day = candidate.day;
+              existing.month = candidate.month;
+              existing.dateFull = candidate.dateFull;
+            }
+            if (candidate.title.length > existing.title.length && !/(\.\.\.|…)$/.test(candidate.title)) {
+              existing.title = candidate.title;
+            }
+            if (existing.cat === 'Kemnaker' && candidate.cat && candidate.cat !== 'Kemnaker') {
+              existing.cat = candidate.cat;
+            }
+            return;
+          }
+
+          items.push(candidate);
+        }
+
+        function parseKemnakerHtml(html) {
+          const items = [];
+          if (!html) return items;
+
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+
+          function walkJson(node) {
+            if (!node || typeof node !== 'object') return;
+            if (Array.isArray(node)) { node.forEach(walkJson); return; }
+            const slug = node.slug || node.news_slug || '';
+            const title = node.title || node.judul || node.headline || '';
+            const rawUrl = node.url || node.link || (slug ? 'https://kemnaker.go.id/news/detail/' + slug : '');
+            if (typeof title === 'string' && title.length >= 15 && String(rawUrl).indexOf('/news/detail/') !== -1) {
+              const link = toAbsUrl(rawUrl);
+              if (link) {
+                const imgRaw = node.image || node.thumbnail || node.cover || node.attachment || (node.featured_image && node.featured_image.url) || '';
+                const dateObj = formatNewsDate(node.published_at || node.publish_date || node.created_at || node.datePublished || node.date || '');
+                const catRaw = (typeof node.category === 'string' ? node.category : (node.category && node.category.name)) || (node.unit && node.unit.name) || '';
+                upsertUniqueNews(items, {
+                  title: title.trim(),
+                  cat: (catRaw || detectCategorySafe(title, '')).trim(),
+                  dateFull: dateObj.full,
+                  day: dateObj.day,
+                  month: dateObj.month,
+                  img: toAbsUrl(imgRaw),
+                  link: link
+                });
+              }
+            }
+            Object.keys(node).forEach(function (k) { walkJson(node[k]); });
+          }
+
+          doc.querySelectorAll('script#__NEXT_DATA__, script[type="application/ld+json"]').forEach(function (s) {
+            try { walkJson(JSON.parse(s.textContent || '')); } catch (e) {}
+          });
+
+          const anchors = doc.querySelectorAll('a[href*="/news/detail/"]');
+          for (let i = 0; i < anchors.length; i++) {
+            const a = anchors[i];
+            const link = toAbsUrl(a.getAttribute('href'));
+            if (!link) continue;
+
+            const card = a.closest('article, li, [class*="card"], [class*="news"]') || a.parentElement || a;
+            const hEl = a.querySelector('h1,h2,h3,h4,h5') || card.querySelector('h1,h2,h3,h4,h5');
+            let title = ((hEl ? hEl.textContent : a.textContent) || '').replace(/\s+/g, ' ').trim();
+            if (title.length < 12) title = titleFromSlug(link);
+            if (title.length < 10) continue;
+
+            const imgEl = a.querySelector('img') || card.querySelector('img');
+            const imgRaw = imgEl ? (imgEl.getAttribute('data-src') || imgEl.getAttribute('src') || '') : '';
+            const cardText = (card.textContent || '').replace(/\s+/g, ' ');
+            const dateMatch = cardText.match(/(\d{1,2}\s+(?:Jan(?:uari)?|Feb(?:ruari)?|Mar(?:et)?|Apr(?:il)?|Mei|Jun(?:i)?|Jul(?:i)?|Agu(?:stus)?|Agt|Sep(?:tember)?|Okt(?:ober)?|Nov(?:ember)?|Des(?:ember)?)\s+\d{4}|\d{4}-\d{2}-\d{2})/i);
+            const dateObj = formatNewsDate(dateMatch ? dateMatch[1] : '');
+
+            upsertUniqueNews(items, {
+              title: title,
+              cat: detectCategorySafe(a.textContent, cardText),
+              dateFull: dateObj.full,
+              day: dateObj.day,
+              month: dateObj.month,
+              img: toAbsUrl(imgRaw),
+              link: link
+            });
+          }
+
+          return items.slice(0, LIMIT);
+        }
+
+        function parseKemnakerMarkdown(mdText) {
+          const items = [];
+          if (!mdText) return items;
+
+          const re = /\[((?:!\[[^\]]*\]\([^)]*\)|[^!\]]|!(?!\[))*?)\]\((https?:\/\/(?:www\.)?kemnaker\.go\.id\/news\/detail\/[^)\s"]+)[^)]*\)/gi;
+          let m;
+          while ((m = re.exec(mdText)) !== null) {
+            const link = m[2].trim();
+            const inside = m[1] || '';
+            const backSnippet = mdText.slice(Math.max(0, m.index - 320), m.index);
+            const aroundSnippet = mdText.slice(Math.max(0, m.index - 140), Math.min(mdText.length, m.index + m[0].length + 180));
+
+            let rawLabel = inside.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[*_#`]+/g, '').replace(/\s+/g, ' ').trim();
+            const dateMatch = (inside + ' ' + aroundSnippet).match(/(\d{1,2}\s+(?:Jan(?:uari)?|Feb(?:ruari)?|Mar(?:et)?|Apr(?:il)?|Mei|Jun(?:i)?|Jul(?:i)?|Agu(?:stus)?|Agt|Sep(?:tember)?|Okt(?:ober)?|Nov(?:ember)?|Des(?:ember)?)\s+\d{4}|\d{4}-\d{2}-\d{2})/i);
+            const dateObj = formatNewsDate(dateMatch ? dateMatch[1] : '');
+
+            if (dateMatch) rawLabel = rawLabel.replace(dateMatch[0], '').trim();
+            if (rawLabel.length < 12 || /^baca\b|^selengkapnya\b/i.test(rawLabel)) {
+              rawLabel = titleFromSlug(link);
+            }
+
+            const imgUrl = findNearestImage(inside, backSnippet);
+
+            upsertUniqueNews(items, {
+              title: rawLabel,
+              cat: detectCategorySafe(inside, aroundSnippet),
+              dateFull: dateObj.full,
+              day: dateObj.day,
+              month: dateObj.month,
+              img: toAbsUrl(imgUrl),
+              link: link
+            });
+          }
+          return items.slice(0, LIMIT);
+        }
+
         function renderNewsCards(items) {
           newsGridEl.innerHTML = items.slice(0, LIMIT).map(function (item) {
             const imgUrl = normalizeImageUrl(item.img || item.image || '');
