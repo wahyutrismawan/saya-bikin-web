@@ -7571,36 +7571,7 @@
         }
       }
 
-      /* Auto-Update Opsional YouTube jika API Vercel aktif */
-      async function syncOptionalVercelApis() {
-        try {
-          const ytRes = await fetch('/api/youtube');
-          if (ytRes.ok) {
-            const ytData = await ytRes.json();
-            const vids = Array.isArray(ytData) ? ytData.slice(0, 2) : (Array.isArray(ytData.items) ? ytData.items.slice(0, 2) : []);
-            if (vids.length && youtubeGridEl) {
-              youtubeGridEl.innerHTML = vids.map(function (v) {
-                const vidId = extractYoutubeId(v.id || v.url || '');
-                if (!vidId) return '';
-                return (
-                  '<button type="button" class="yt-card" data-yt-id="' + escapeHtml(vidId) + '" data-yt-title="' + escapeHtml(v.title || 'Video Kemnaker RI') + '">' +
-                    '<div class="yt-card__thumb">' +
-                      '<span class="yt-chip">YouTube</span>' +
-                      '<img src="https://i.ytimg.com/vi/' + escapeHtml(vidId) + '/hqdefault.jpg" alt="' + escapeHtml(v.title || '') + '" loading="lazy" decoding="async" />' +
-                      '<span class="yt-play-circle" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>' +
-                    '</div>' +
-                    '<div class="yt-card__body">' +
-                      '<h4 class="yt-card__title">' + escapeHtml(v.title || '') + '</h4>' +
-                      '<div class="yt-card__meta"><span>Kementerian Ketenagakerjaan RI</span><strong style="color: var(--teal-primary);">Tonton Video ▸</strong></div>' +
-                    '</div>' +
-                  '</button>'
-                );
-              }).join('');
-            }
-          }
-        } catch (err) {}
-      }
-
+     
       syncAllSpreadsheetData();
       /* Auto-Update 4 Berita Terbaru langsung dari https://kemnaker.go.id/news/all */
       async function syncLiveKemnakerNews() {
