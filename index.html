@@ -7601,13 +7601,14 @@
       }
 
       syncAllSpreadsheetData();
-      /* Auto-Update 4 Berita Terbaru Kemnaker + Loading Bar (Multi-Jalur) */
+      /* Auto-Update 4 Berita Terbaru langsung dari https://kemnaker.go.id/news/all */
       async function syncLiveKemnakerNews() {
         const newsGridEl = document.getElementById('newsGrid');
         const loadingWrap = document.getElementById('newsLoadingWrap');
         if (!newsGridEl) return;
 
         const LIMIT = 4;
+        const TARGET_URL = 'https://kemnaker.go.id/news/all';
         const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
         const KNOWN_CATS = [
           'Binalavotas', 'Binwasnaker & K3', 'Binwasnaker', 'Binapenta & PKK',
@@ -7690,7 +7691,7 @@
 
         async function fetchTextTimeout(url, ms) {
           const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 5000) : null;
+          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 7000) : null;
           try {
             const res = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
             if (!res.ok) return '';
@@ -7700,6 +7701,14 @@
           } finally {
             if (timer) clearTimeout(timer);
           }
+        }
+
+        function titleFromSlug(link) {
+          const slugPart = (String(link).split('/news/detail/')[1] || '').split(/[?#]/)[0];
+          return decodeURIComponent(slugPart)
+            .replace(/[-_]+/g, ' ')
+            .replace(/\b\w/g, function (c) { return c.toUpperCase(); })
+            .trim();
         }
 
         function parseKemnakerHtml(html) {
@@ -7751,10 +7760,7 @@
               const card = a.closest('article, li, [class*="card"], [class*="news"], div') || a;
               const hEl = a.querySelector('h1,h2,h3,h4,h5') || card.querySelector('h1,h2,h3,h4,h5');
               let title = ((hEl ? hEl.textContent : a.textContent) || '').replace(/\s+/g, ' ').trim();
-              if (title.length < 12) {
-                const slugPart = (link.split('/news/detail/')[1] || '').split(/[?#]/)[0];
-                title = decodeURIComponent(slugPart).replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }).trim();
-              }
+              if (title.length < 12) title = titleFromSlug(link);
               if (title.length < 10) continue;
 
               const imgEl = a.querySelector('img') || card.querySelector('img');
@@ -7777,17 +7783,60 @@
           return items.slice(0, LIMIT);
         }
 
+        function parseKemnakerMarkdown(mdText) {
+          const items = [];
+          const seen = new Set();
+          if (!mdText) return items;
+
+          const re = /\[([^\]]*?)\]\((https?:\/\/(?:www\.)?kemnaker\.go\.id\/news\/detail\/[^)\s]+)\)/gi;
+          let m;
+          while ((m = re.exec(mdText)) !== null && items.length < LIMIT) {
+            const link = m[2].trim();
+            if (seen.has(link)) continue;
+            seen.add(link);
+
+            const ctxStart = Math.max(0, m.index - 380);
+            const ctxEnd = Math.min(mdText.length, m.index + m[0].length + 380);
+            const snippet = mdText.slice(ctxStart, ctxEnd);
+
+            let rawLabel = (m[1] || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[*_#`]+/g, '').replace(/\s+/g, ' ').trim();
+            const dateMatch = snippet.match(/(\d{1,2}\s+(?:Jan(?:uari)?|Feb(?:ruari)?|Mar(?:et)?|Apr(?:il)?|Mei|Jun(?:i)?|Jul(?:i)?|Agu(?:stus)?|Agt|Sep(?:tember)?|Okt(?:ober)?|Nov(?:ember)?|Des(?:ember)?)\s+\d{4}|\d{4}-\d{2}-\d{2})/i);
+            const dateObj = formatNewsDate(dateMatch ? dateMatch[1] : '');
+
+            if (dateMatch) rawLabel = rawLabel.replace(dateMatch[0], '').trim();
+            if (rawLabel.length < 12 || /^baca\b|^selengkapnya\b/i.test(rawLabel)) {
+              rawLabel = titleFromSlug(link);
+            }
+
+            const imgMatch =
+              snippet.match(/https?:\/\/portal\.kemnaker\.go\.id\/storage\/attachments\/[^\s)"']+/i) ||
+              snippet.match(/!\[[^\]]*\]\((https?:\/\/[^\s)]+\.(?:jpg|jpeg|png|webp)[^\s)]*)\)/i);
+            const imgUrl = imgMatch ? (imgMatch[1] || imgMatch[0]) : '';
+
+            items.push({
+              title: rawLabel,
+              cat: detectCategory(snippet),
+              dateFull: dateObj.full,
+              day: dateObj.day,
+              month: dateObj.month,
+              img: toAbsUrl(imgUrl),
+              link: link
+            });
+          }
+          return items.slice(0, LIMIT);
+        }
+
         function renderNewsCards(items) {
           newsGridEl.innerHTML = items.slice(0, LIMIT).map(function (item) {
             const imgUrl = normalizeImageUrl(item.img || item.image || '');
             const cat = item.cat || item.category || 'Kemnaker';
             const dateFull = item.dateFull || item.date || 'Terbaru';
             const parts = dateFull.trim().split(/\s+/);
-            const day = item.day || parts[0] || '';
-            const month = item.month || (parts[1] ? parts[1].slice(0, 3) : '');
+            const day = item.day || (/^\d{1,2}$/.test(parts[0]) ? parts[0] : '');
+            const month = item.month || (day && parts[1] ? parts[1].slice(0, 3) : '');
 
             return (
-              '<a class="news-card reveal is-visible" href="' + escapeHtml(item.link || 'https://kemnaker.go.id/news/all') + '" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">' +
+              '<a class="news-card reveal is-visible" href="' + escapeHtml(item.link || TARGET_URL) + '" data-ext-link data-ext-theme="news" data-ext-badge="PORTAL BERITA RESMI" data-ext-title="Berita Kemnaker RI" data-ext-sub="Membuka artikel lengkap di portal resmi Kemnaker…">' +
                 '<div class="news-card__media' + (imgUrl ? '' : ' is-img-fallback') + '">' +
                   '<div class="news-card__fallback" aria-hidden="true">' +
                     '<svg viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>' +
@@ -7823,39 +7872,30 @@
             } catch (e) {}
           }
 
-          // Jalur 2: Tab 'berita' di Google Spreadsheet (jika tab tersedia & terisi)
+          // Jalur 2: Render halaman live https://kemnaker.go.id/news/all (mendukung SPA & HTML biasa)
           if (!finalItems.length) {
-            const sheetRows = await fetchSheetRows('berita');
-            if (sheetRows.length) {
-              finalItems = sheetRows.map(function (r) {
-                const title = pickField(r, ['judul', 'title', '_col0']);
-                const cat = pickField(r, ['kategori', 'category', 'unit', '_col1']) || 'Kemnaker';
-                const d = formatNewsDate(pickField(r, ['tanggal', 'date', 'waktu', '_col2']));
-                const img = normalizeImageUrl(pickField(r, ['gambar_url', 'image_url', 'gambar', 'thumbnail', '_col3']));
-                const link = pickField(r, ['link', 'url', 'tautan', '_col4']) || 'https://kemnaker.go.id/news/all';
-                return title ? { title: title, cat: cat, dateFull: d.full, day: d.day, month: d.month, img: img, link: link } : null;
-              }).filter(Boolean).slice(0, LIMIT);
-            }
-          }
-
-          // Jalur 3: Proxy publik paralel ke kemnaker.go.id/news/all
-          if (!finalItems.length) {
-            const target = 'https://kemnaker.go.id/news/all';
-            const results = await Promise.all([
-              fetchTextTimeout('https://corsproxy.io/?url=' + encodeURIComponent(target), 5000),
-              fetchTextTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(target), 5000),
-              fetchTextTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(target), 5000)
+            const [renderedMd, proxy1, proxy2, proxy3] = await Promise.all([
+              fetchTextTimeout('https://r.jina.ai/' + TARGET_URL, 8000),
+              fetchTextTimeout('https://corsproxy.io/?url=' + encodeURIComponent(TARGET_URL), 7000),
+              fetchTextTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(TARGET_URL), 7000),
+              fetchTextTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(TARGET_URL), 7000)
             ]);
-            for (let i = 0; i < results.length; i++) {
-              const parsed = parseKemnakerHtml(results[i]);
-              if (parsed.length) { finalItems = parsed; break; }
+
+            finalItems = parseKemnakerMarkdown(renderedMd);
+
+            if (!finalItems.length) {
+              const htmlList = [proxy1, proxy2, proxy3];
+              for (let i = 0; i < htmlList.length; i++) {
+                const parsed = parseKemnakerHtml(htmlList[i]);
+                if (parsed.length) { finalItems = parsed; break; }
+              }
             }
           }
 
-          // Jalur 4: Feed Google News RSS khusus kemnaker.go.id
+          // Jalur 3: Cadangan Feed Google News RSS khusus site:kemnaker.go.id/news/detail
           if (!finalItems.length) {
             const rssUrl = 'https://news.google.com/rss/search?q=site:kemnaker.go.id/news/detail&hl=id&gl=ID&ceid=ID:id';
-            const rssJsonText = await fetchTextTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl), 5000);
+            const rssJsonText = await fetchTextTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl), 6000);
             if (rssJsonText) {
               try {
                 const rssJson = JSON.parse(rssJsonText);
@@ -7870,7 +7910,7 @@
                       day: d.day,
                       month: d.month,
                       img: toAbsUrl(it.thumbnail || ''),
-                      link: it.link || 'https://kemnaker.go.id/news/all'
+                      link: it.link || TARGET_URL
                     };
                   }).filter(function (x) { return Boolean(x.title); });
                 }
