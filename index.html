@@ -1050,7 +1050,7 @@
         105deg,
         rgba(244, 248, 252, 0.94) 0%,
         rgba(244, 248, 252, 0.87) 48%,
-        rgba(15, 37, 64, 0.0) 100%
+        rgba(15, 37, 64, 0.42) 100%
       );
       opacity: 0;
       transition: opacity 0.6s ease;
@@ -1063,7 +1063,7 @@
         105deg,
         rgba(11, 20, 34, 0.94) 0%,
         rgba(11, 20, 34, 0.85) 52%,
-        rgba(11, 20, 34, 0.0) 100%
+        rgba(11, 20, 34, 0.58) 100%
       );
     }
 
@@ -3394,6 +3394,86 @@
     html.a11y-dyslexia body { letter-spacing: 0.04em; word-spacing: 0.12em; line-height: 1.85; }
     html.a11y-links a { text-decoration: underline !important; text-underline-offset: 3px; }
 
+    /* Sorotan visual elemen yang sedang dibacakan oleh Pembaca Suara */
+    .a11y-tts-reading {
+      outline: 3px solid var(--yellow-accent) !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 6px rgba(255, 201, 51, 0.24) !important;
+      border-radius: 10px;
+      transition: outline-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Bilah mini status Pembaca Suara aktif (Desktop & Mobile) */
+    .tts-status-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px 7px 13px;
+      border-radius: 999px;
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 201, 51, 0.55);
+      box-shadow: 0 10px 26px rgba(15, 37, 64, 0.32);
+      font-size: 12px;
+      font-weight: 700;
+      max-width: min(300px, calc(100vw - 24px));
+    }
+
+    .tts-status-pill.is-active {
+      display: inline-flex;
+    }
+
+    .tts-status-pill__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      flex-shrink: 0;
+      animation: ttsPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes ttsPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .tts-status-pill__text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tts-status-pill__stop {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--yellow-accent);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .tts-status-pill__stop:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .a11y-tts-hint {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-color);
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--text-body);
+      display: none;
+    }
+
+    .a11y-tts-hint.is-show {
+      display: block;
+    }
+
     /* =========================================================================
        17. MODAL POPUPS: SIAPKERJA, SEMUA LAYANAN, LIGHTBOX, STATUS, SKM & VIDEO
        ========================================================================= */
@@ -5156,6 +5236,12 @@
 
   <!-- 13B. POJOK KANAN BAWAH: DISABILITAS (KUNING SENADA, BESAR & JELAS) + BANTUAN -->
   <div class="floating-dock" aria-label="Aksesibilitas Disabilitas dan Bantuan">
+    <div class="tts-status-pill" id="ttsStatusPill" role="status" aria-live="off">
+      <span class="tts-status-pill__dot" aria-hidden="true"></span>
+      <span class="tts-status-pill__text" id="ttsStatusLabel">Pembaca Suara Aktif</span>
+      <button type="button" class="tts-status-pill__stop" id="ttsQuickStopBtn" aria-label="Matikan Pembaca Suara">Matikan</button>
+    </div>
+
     <button type="button" class="fab-btn fab-btn--a11y" id="a11yToggleBtn" aria-label="Buka Menu Aksesibilitas Disabilitas" aria-expanded="false" title="Menu Aksesibilitas &amp; Ramah Disabilitas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="4.5" r="2"/>
@@ -5189,6 +5275,9 @@
       <button type="button" class="a11y-opt" data-a11y="dyslexia">Ramah Disleksia</button>
       <button type="button" class="a11y-opt" data-a11y="links">Sorot Tautan</button>
       <button type="button" class="a11y-opt" data-a11y="tts">Pembaca Suara</button>
+    </div>
+    <div class="a11y-tts-hint" id="a11yTtsHint">
+      <strong>Pembaca Suara aktif:</strong> Arahkan kursor, klik/sentuh teks, tekan Tab, atau gulir halaman di HP untuk mendengarkan isi secara otomatis.
     </div>
     <button type="button" class="btn btn--outline btn--sm" style="width:100%;margin-top:12px;" data-a11y="reset">Kembalikan Pengaturan Standar</button>
   </div>
@@ -6454,7 +6543,6 @@
 
       initHighlightCarousel();
 
-
       /* =======================================================================
          10. RINGKASAN STATISTIK 2026 (GRAFIK BATANG + DIAGRAM PIE 3 KATEGORI)
          ======================================================================= */
@@ -7356,7 +7444,368 @@
         }
       });
 
+      const A11Y_STORAGE_KEY = 'ppid_kemnaker_a11y_v1';
+      const ttsStatusPill = document.getElementById('ttsStatusPill');
+      const ttsStatusLabel = document.getElementById('ttsStatusLabel');
+      const ttsQuickStopBtn = document.getElementById('ttsQuickStopBtn');
+      const a11yTtsHint = document.getElementById('a11yTtsHint');
+
       const a11yState = { fontScale: 1, contrast: false, grayscale: false, dyslexia: false, links: false, tts: false };
+
+      try {
+        const savedA11y = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY) || 'null');
+        if (savedA11y && typeof savedA11y === 'object') {
+          if (typeof savedA11y.fontScale === 'number' && savedA11y.fontScale >= 1 && savedA11y.fontScale <= 1.2) {
+            a11yState.fontScale = savedA11y.fontScale;
+          }
+          ['contrast', 'grayscale', 'dyslexia', 'links', 'tts'].forEach(function (k) {
+            if (typeof savedA11y[k] === 'boolean') a11yState[k] = savedA11y[k];
+          });
+        }
+      } catch (err) {}
+
+      function saveA11yState() {
+        try {
+          localStorage.setItem(A11Y_STORAGE_KEY, JSON.stringify(a11yState));
+        } catch (err) {}
+      }
+
+      /* -----------------------------------------------------------------------
+         Mesin Pembaca Suara Interaktif (Sorot Kursor, Klik, Blok, Tab & Gulir HP)
+         ----------------------------------------------------------------------- */
+      let cachedIndoVoice = null;
+      let currentHighlightedEl = null;
+      let hoverSpeakTimer = null;
+      let scrollSpeakTimer = null;
+      let lastHoveredTarget = null;
+      let lastScrollTarget = null;
+      let lastSpokenText = '';
+      let lastSpokenAt = 0;
+
+      const READABLE_TARGET_SELECTOR = [
+        '.action-card',
+        '.service-card',
+        '.news-card',
+        '.media-card',
+        '.yt-card',
+        '.gpr-item',
+        '.hub-card',
+        '.other-service-card',
+        '.partner-pill',
+        '.stat-total-box',
+        '.status-bar',
+        '.sla-banner',
+        '.pie-legend-item',
+        '.bar-col',
+        '.highlight-slide.is-active',
+        '.quote-card',
+        '.footer-app-promo',
+        '.mobile-help-card',
+        '.help-popover__item',
+        '.q-card',
+        '.nav-trigger',
+        '.nav-dropdown a',
+        '.nav-dropdown button',
+        '.btn',
+        'h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'label', 'a', 'button', 'li'
+      ].join(', ');
+
+      const MOBILE_SCROLL_BLOCK_SELECTOR = [
+        '.hero__left',
+        '.highlight-slide.is-active',
+        '.action-card',
+        '.section-head',
+        '.service-card',
+        '.stat-panel',
+        '.media-card',
+        '.news-card',
+        '.panel-card',
+        '.quote-card',
+        '.partners-card',
+        '.ecosystem-block',
+        '.footer-app-promo',
+        '.footer-grid > div'
+      ].join(', ');
+
+      function isMobileOrTouchMode() {
+        return Boolean(
+          window.matchMedia &&
+          window.matchMedia('(max-width: 1024px), (hover: none), (pointer: coarse)').matches
+        );
+      }
+
+      function pickIndonesianVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return cachedIndoVoice;
+
+        const idVoices = voices.filter(function (v) {
+          return v && v.lang && /^id([-_]|$)/i.test(v.lang);
+        });
+        if (idVoices.length) {
+          cachedIndoVoice =
+            idVoices.find(function (v) { return /google|gadis|ardi|natural|neural/i.test(v.name || ''); }) ||
+            idVoices[0];
+          return cachedIndoVoice;
+        }
+        return null;
+      }
+
+      if ('speechSynthesis' in window) {
+        pickIndonesianVoice();
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', pickIndonesianVoice);
+        } else {
+          window.speechSynthesis.onvoiceschanged = pickIndonesianVoice;
+        }
+      }
+
+      function clearTtsHighlight() {
+        if (currentHighlightedEl) {
+          currentHighlightedEl.classList.remove('a11y-tts-reading');
+          currentHighlightedEl = null;
+        }
+      }
+
+      function setTtsHighlight(el) {
+        clearTtsHighlight();
+        if (el && el.nodeType === 1 && el !== document.body && el !== document.documentElement) {
+          currentHighlightedEl = el;
+          currentHighlightedEl.classList.add('a11y-tts-reading');
+        }
+      }
+
+      function cleanSpeechText(raw) {
+        return String(raw || '')
+          .replace(/[↗→←↓↑‹›▸▹✕✓◷🔍☎•|]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 380);
+      }
+
+      function getReadableText(el) {
+        if (!el || el.nodeType !== 1) return '';
+        if (el.getAttribute('aria-hidden') === 'true') return '';
+
+        const ariaLabel = el.getAttribute('aria-label');
+        if (ariaLabel && !el.matches('.hero__left, .stat-panel, .panel-card, .section-head, .footer-app-promo')) {
+          return cleanSpeechText(ariaLabel);
+        }
+
+        if (el.tagName === 'IMG') {
+          return cleanSpeechText(el.getAttribute('alt') || '');
+        }
+
+        if (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA') {
+          const placeholder = el.getAttribute('placeholder') || '';
+          const id = el.id;
+          const labelEl = id ? document.querySelector('label[for="' + id + '"]') : null;
+          const labelText = labelEl ? labelEl.textContent : '';
+          const valText = el.tagName === 'SELECT' && el.selectedIndex >= 0
+            ? (el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : '')
+            : (el.value || '');
+          return cleanSpeechText([labelText, placeholder, valText].filter(Boolean).join('. '));
+        }
+
+        const rawText = (el.innerText || el.textContent || '').trim();
+        return cleanSpeechText(rawText);
+      }
+
+      function findReadableTarget(node) {
+        if (!node || node.nodeType !== 1) return null;
+        if (node.closest('#ttsStatusPill, .ppid-splash, .gpr-widget-hidden')) return null;
+
+        const target = node.closest(READABLE_TARGET_SELECTOR);
+        if (!target) return null;
+        if (target.closest('[aria-hidden="true"]')) return null;
+        if (target.matches('.news-card--skeleton')) return null;
+        return target;
+      }
+
+      function stopSpeech(clearTimers) {
+        if (clearTimers) {
+          if (hoverSpeakTimer) { clearTimeout(hoverSpeakTimer); hoverSpeakTimer = null; }
+          if (scrollSpeakTimer) { clearTimeout(scrollSpeakTimer); scrollSpeakTimer = null; }
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (err) {}
+        }
+        clearTtsHighlight();
+        if (ttsStatusLabel) {
+          ttsStatusLabel.textContent = a11yState.tts ? 'Pembaca Suara Aktif' : 'Pembaca Suara';
+        }
+      }
+
+      function speakText(text, sourceEl, force) {
+        if (!a11yState.tts || !('speechSynthesis' in window)) return;
+        const cleaned = cleanSpeechText(text);
+        if (!cleaned || cleaned.length < 2) return;
+
+        const now = Date.now();
+        if (!force && cleaned === lastSpokenText && now - lastSpokenAt < 1800) return;
+
+        lastSpokenText = cleaned;
+        lastSpokenAt = now;
+
+        try {
+          window.speechSynthesis.cancel();
+          const msg = new SpeechSynthesisUtterance(cleaned);
+          const voice = pickIndonesianVoice();
+          msg.lang = (voice && voice.lang) ? voice.lang : 'id-ID';
+          if (voice) msg.voice = voice;
+          msg.rate = 1.02;
+          msg.pitch = 1;
+
+          msg.onstart = function () {
+            if (sourceEl) setTtsHighlight(sourceEl);
+            if (ttsStatusLabel) {
+              ttsStatusLabel.textContent = 'Membaca: ' + (cleaned.length > 26 ? cleaned.slice(0, 26) + '…' : cleaned);
+            }
+          };
+
+          msg.onend = function () {
+            clearTtsHighlight();
+            if (ttsStatusLabel && a11yState.tts) {
+              ttsStatusLabel.textContent = 'Pembaca Suara Aktif';
+            }
+          };
+
+          msg.onerror = function () {
+            clearTtsHighlight();
+            if (ttsStatusLabel && a11yState.tts) {
+              ttsStatusLabel.textContent = 'Pembaca Suara Aktif';
+            }
+          };
+
+          window.speechSynthesis.speak(msg);
+        } catch (err) {}
+      }
+
+      function isElementVisibleInViewport(el) {
+        if (!el) return false;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return false;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        return rect.bottom > 80 && rect.top < vh - 80;
+      }
+
+      function speakMostVisibleMobileBlock(force) {
+        if (!a11yState.tts || !isMobileOrTouchMode()) return;
+
+        const openModalEl = document.querySelector('.modal-backdrop.is-open .modal-dialog');
+        const openDrawerEl = document.querySelector('#mobileDrawer.is-open .mobile-drawer__panel');
+        const scopeRoot = openModalEl || openDrawerEl || document.getElementById('mainContent') || document.body;
+
+        const candidates = openModalEl
+          ? Array.from(scopeRoot.querySelectorAll('.modal-header, .q-card, .sk-welcome-box, .sk-guide-card, .other-service-card, p, h3'))
+          : (openDrawerEl
+            ? Array.from(scopeRoot.querySelectorAll('.mobile-acc-direct, .mobile-acc-trigger, .mobile-help-card'))
+            : Array.from(document.querySelectorAll(MOBILE_SCROLL_BLOCK_SELECTOR)));
+
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const focalY = vh * 0.38;
+        let bestEl = null;
+        let bestDist = Infinity;
+
+        for (let i = 0; i < candidates.length; i++) {
+          const el = candidates[i];
+          if (!isElementVisibleInViewport(el)) continue;
+          const rect = el.getBoundingClientRect();
+          const centerY = rect.top + Math.min(rect.height, vh * 0.5) / 2;
+          const dist = Math.abs(centerY - focalY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestEl = el;
+          }
+        }
+
+        if (!bestEl) return;
+        if (!force && bestEl === lastScrollTarget) return;
+
+        const txt = getReadableText(bestEl);
+        if (!txt) return;
+
+        lastScrollTarget = bestEl;
+        speakText(txt, bestEl, Boolean(force));
+      }
+
+      // 1. Sorot Kursor (Desktop Hover)
+      document.addEventListener('pointerover', function (e) {
+        if (!a11yState.tts || e.pointerType !== 'mouse') return;
+        const target = findReadableTarget(e.target);
+        if (!target || target === lastHoveredTarget) return;
+
+        lastHoveredTarget = target;
+        if (hoverSpeakTimer) clearTimeout(hoverSpeakTimer);
+        hoverSpeakTimer = setTimeout(function () {
+          if (!a11yState.tts) return;
+          const txt = getReadableText(target);
+          if (txt) speakText(txt, target, false);
+        }, 260);
+      }, { passive: true });
+
+      document.addEventListener('pointerout', function (e) {
+        if (!a11yState.tts || e.pointerType !== 'mouse') return;
+        if (lastHoveredTarget && !lastHoveredTarget.contains(e.relatedTarget)) {
+          lastHoveredTarget = null;
+          if (hoverSpeakTimer) { clearTimeout(hoverSpeakTimer); hoverSpeakTimer = null; }
+        }
+      }, { passive: true });
+
+      // 2. Klik / Sentuh Elemen (Desktop & Mobile)
+      document.addEventListener('click', function (e) {
+        if (!a11yState.tts) return;
+        if (e.target.closest('[data-a11y="tts"], [data-a11y="reset"], #ttsQuickStopBtn')) return;
+
+        const selected = window.getSelection ? String(window.getSelection()).trim() : '';
+        if (selected.length >= 2) {
+          speakText(selected, null, true);
+          return;
+        }
+
+        const target = findReadableTarget(e.target);
+        if (!target) return;
+
+        if (hoverSpeakTimer) { clearTimeout(hoverSpeakTimer); hoverSpeakTimer = null; }
+        const txt = getReadableText(target);
+        if (txt) speakText(txt, target, true);
+      }, true);
+
+      // 3. Blok Teks (Mouse Selection)
+      document.addEventListener('mouseup', function () {
+        if (!a11yState.tts) return;
+        const selected = window.getSelection ? String(window.getSelection()).trim() : '';
+        if (selected.length >= 3) {
+          speakText(selected, null, true);
+        }
+      });
+
+      // 4. Navigasi Keyboard (Tab / Focus)
+      document.addEventListener('focusin', function (e) {
+        if (!a11yState.tts) return;
+        const target = findReadableTarget(e.target);
+        if (!target) return;
+        const txt = getReadableText(target);
+        if (txt) speakText(txt, target, false);
+      });
+
+      // 5. Gulir Otomatis saat Mode Mobile / Layar Sentuh
+      window.addEventListener('scroll', function () {
+        if (!a11yState.tts || !isMobileOrTouchMode()) return;
+        if (scrollSpeakTimer) clearTimeout(scrollSpeakTimer);
+        scrollSpeakTimer = setTimeout(function () {
+          speakMostVisibleMobileBlock(false);
+        }, 480);
+      }, { passive: true });
+
+      // Hentikan pembaca suara cepat saat Escape ditekan
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && a11yState.tts) {
+          stopSpeech(true);
+        }
+      });
 
       function applyA11y() {
         const html = document.documentElement;
@@ -7366,10 +7815,26 @@
         html.classList.toggle('a11y-dyslexia', a11yState.dyslexia);
         html.classList.toggle('a11y-links', a11yState.links);
 
+        if (ttsStatusPill) ttsStatusPill.classList.toggle('is-active', a11yState.tts);
+        if (a11yTtsHint) a11yTtsHint.classList.toggle('is-show', a11yState.tts);
+
         document.querySelectorAll('[data-a11y]').forEach(function (btn) {
           const k = btn.getAttribute('data-a11y');
           if (k === 'fontUp') btn.classList.toggle('is-active', a11yState.fontScale > 1);
           else if (k !== 'reset') btn.classList.toggle('is-active', Boolean(a11yState[k]));
+        });
+
+        saveA11yState();
+      }
+
+      if (ttsQuickStopBtn) {
+        ttsQuickStopBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          a11yState.tts = false;
+          lastHoveredTarget = null;
+          lastScrollTarget = null;
+          stopSpeech(true);
+          applyA11y();
         });
       }
 
@@ -7380,13 +7845,17 @@
             a11yState.fontScale = a11yState.fontScale >= 1.2 ? 1 : Number((a11yState.fontScale + 0.1).toFixed(1));
           } else if (action === 'tts') {
             a11yState.tts = !a11yState.tts;
-            if ('speechSynthesis' in window) {
-              window.speechSynthesis.cancel();
-              if (a11yState.tts) {
-                const msg = new SpeechSynthesisUtterance('Portal Resmi PPID Kementerian Ketenagakerjaan Republik Indonesia. Informasi publik ketenagakerjaan yang transparan dan mudah diakses.');
-                msg.lang = 'id-ID';
-                window.speechSynthesis.speak(msg);
-              }
+            lastHoveredTarget = null;
+            lastScrollTarget = null;
+            if (a11yState.tts) {
+              applyA11y();
+              const introMsg = isMobileOrTouchMode()
+                ? 'Mode pembaca suara aktif. Sentuh teks atau gulir halaman untuk mendengarkan informasi secara otomatis.'
+                : 'Mode pembaca suara aktif. Arahkan kursor, klik teks, atau tekan tombol Tab untuk mendengarkan informasi.';
+              speakText(introMsg, null, true);
+              return;
+            } else {
+              stopSpeech(true);
             }
           } else if (action === 'reset') {
             a11yState.fontScale = 1;
@@ -7395,13 +7864,18 @@
             a11yState.dyslexia = false;
             a11yState.links = false;
             a11yState.tts = false;
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            lastHoveredTarget = null;
+            lastScrollTarget = null;
+            stopSpeech(true);
           } else if (action in a11yState) {
             a11yState[action] = !a11yState[action];
           }
           applyA11y();
         });
       });
+
+      // Terapkan preferensi disabilitas yang tersimpan saat halaman dibuka
+      applyA11y();
 
       /* =======================================================================
          16. SINKRONISASI 8 TAB GOOGLE SPREADSHEET + INSTAGRAM EMBED
@@ -7440,8 +7914,6 @@
           fetchSheetRows(S.statistik)
         ]);
 
-        // 1. TAB 'banner'
-
         // 1. TAB 'banner' (Default multi-banner jika sorotan tidak punya gambar)
         if (bannerRows.length) {
           const candidateUrls = bannerRows
@@ -7468,7 +7940,6 @@
             }
           }
         }
-
 
         // 2. TAB 'video'
         if (videoRows.length) {
@@ -7568,7 +8039,6 @@
           }
         }
 
-
         // 6. TAB 'terdistribusi'
         if (terdistribusiRows.length) {
           const parsedQuotes = terdistribusiRows
@@ -7664,7 +8134,6 @@
         }
       }
 
-     
       syncAllSpreadsheetData();
       /* Auto-Update 4 Berita Terbaru langsung dari https://kemnaker.go.id/news/all */
       async function syncLiveKemnakerNews() {
