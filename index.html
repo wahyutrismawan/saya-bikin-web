@@ -7944,20 +7944,6 @@
         let finalItems = [];
 
         try {
-          // Jalur 1: API Vercel (/api/berita) jika file api/berita.js sudah dipasang
-          const apiRaw = await fetchTextTimeout('/api/berita?limit=' + LIMIT, 5000);
-          if (apiRaw) {
-            try {
-              const apiJson = JSON.parse(apiRaw);
-              const list = Array.isArray(apiJson) ? apiJson : (Array.isArray(apiJson.items) ? apiJson.items : []);
-              if (list.length) finalItems = list.slice(0, LIMIT);
-            } catch (e) {}
-          }
-
-          // Jalur 2: Render halaman live https://kemnaker.go.id/news/all (mendukung SPA & HTML biasa)
-        let finalItems = [];
-
-        try {
           const [renderedMd, proxyHtml] = await Promise.all([
             fetchTextTimeout('https://r.jina.ai/' + TARGET_URL, 8000),
             fetchTextTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(TARGET_URL), 7000)
@@ -7969,6 +7955,13 @@
             finalItems = parseKemnakerHtml(proxyHtml);
           }
         } catch (err) {}
+
+        renderNewsCards(finalItems.length ? finalItems : FALLBACK_NEWS);
+
+        if (loadingWrap) {
+          loadingWrap.classList.add('is-hidden');
+        }
+      }
 
       syncLiveKemnakerNews();
 
