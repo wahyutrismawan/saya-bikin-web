@@ -7958,9 +7958,7 @@
           if (!finalItems.length) {
             const [renderedMd, proxy1, proxy2, proxy3] = await Promise.all([
               fetchTextTimeout('https://r.jina.ai/' + TARGET_URL, 8000),
-              fetchTextTimeout('https://corsproxy.io/?url=' + encodeURIComponent(TARGET_URL), 7000),
               fetchTextTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(TARGET_URL), 7000),
-              fetchTextTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(TARGET_URL), 7000)
             ]);
 
             finalItems = parseKemnakerMarkdown(renderedMd);
@@ -7973,40 +7971,6 @@
               }
             }
           }
-
-          // Jalur 3: Cadangan Feed Google News RSS khusus site:kemnaker.go.id/news/detail
-          if (!finalItems.length) {
-            const rssUrl = 'https://news.google.com/rss/search?q=site:kemnaker.go.id/news/detail&hl=id&gl=ID&ceid=ID:id';
-            const rssJsonText = await fetchTextTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl), 6000);
-            if (rssJsonText) {
-              try {
-                const rssJson = JSON.parse(rssJsonText);
-                if (rssJson && Array.isArray(rssJson.items) && rssJson.items.length) {
-                  finalItems = rssJson.items.slice(0, LIMIT).map(function (it) {
-                    const cleanTitle = String(it.title || '').replace(/\s+-\s+Kemnaker.*$/i, '').trim();
-                    const d = formatNewsDate(it.pubDate || '');
-                    return {
-                      title: cleanTitle,
-                      cat: detectCategory(cleanTitle),
-                      dateFull: d.full,
-                      day: d.day,
-                      month: d.month,
-                      img: toAbsUrl(it.thumbnail || ''),
-                      link: it.link || TARGET_URL
-                    };
-                  }).filter(function (x) { return Boolean(x.title); });
-                }
-              } catch (e) {}
-            }
-          }
-        } catch (err) {}
-
-        renderNewsCards(finalItems.length ? finalItems : FALLBACK_NEWS);
-
-        if (loadingWrap) {
-          loadingWrap.classList.add('is-hidden');
-        }
-      }
 
       syncLiveKemnakerNews();
 
