@@ -8334,7 +8334,12 @@
           let decoded = slugPart;
           try { decoded = decodeURIComponent(slugPart); } catch (e) {}
           const lowerWords = { dan: 1, di: 1, ke: 1, dari: 1, untuk: 1, pada: 1, yang: 1, kepada: 1, dalam: 1, dengan: 1, oleh: 1, serta: 1 };
-          const upperWords = { k3: 'K3', bsu: 'BSU', bmn: 'BMN', sdm: 'SDM', ri: 'RI', tka: 'TKA', wlkp: 'WLKP', ppid: 'PPID', upt: 'UPT', asn: 'ASN', phk: 'PHK', umk: 'UMK', ump: 'UMP', thr: 'THR', umkm: 'UMKM', pt: 'PT' };
+          const upperWords = {
+            uu: 'UU', k3: 'K3', bsu: 'BSU', bmn: 'BMN', sdm: 'SDM', ri: 'RI', tka: 'TKA',
+            wlkp: 'WLKP', ppid: 'PPID', upt: 'UPT', asn: 'ASN', phk: 'PHK', umk: 'UMK',
+            ump: 'UMP', thr: 'THR', umkm: 'UMKM', pt: 'PT', pmi: 'PMI', jkp: 'JKP',
+            bpjs: 'BPJS', bumn: 'BUMN', blk: 'BLK', lpk: 'LPK', dki: 'DKI'
+          };
           return decoded
             .replace(/[-_]+/g, ' ')
             .trim()
@@ -8361,12 +8366,33 @@
           return hits.length === 1 ? hits[0] : 'Kemnaker';
         }
 
-        function findNearestImage(insideText, backText) {
-          const imgPattern = /https?:\/\/portal\.kemnaker\.go\.id\/storage\/attachments\/[^\s)"']+|https?:\/\/[^\s)"']+\.(?:jpg|jpeg|png|webp)(?:\?[^\s)"']*)?/gi;
-          const insideMatches = String(insideText || '').match(imgPattern);
-          if (insideMatches && insideMatches.length) return insideMatches[0];
-          const backMatches = String(backText || '').match(imgPattern);
-          if (backMatches && backMatches.length) return backMatches[backMatches.length - 1];
+        function extractImagesFromText(text) {
+          const found = [];
+          const raw = String(text || '');
+          const mdImgRe = /!\[[^\]]*\]\((https?:\/\/[^\s)"']+)[^)]*\)/gi;
+          let m;
+          while ((m = mdImgRe.exec(raw)) !== null) {
+            const u = m[1].trim();
+            if (!/logo|icon|avatar|favicon|badge|spinner/i.test(u)) found.push(u);
+          }
+          const urlRe = /https?:\/\/portal\.kemnaker\.go\.id\/storage\/attachments\/[^\s)"'<>]+|https?:\/\/[^\s)"'<>]+\.(?:jpg|jpeg|png|webp|jfif|avif)(?:\?[^\s)"'<>]*)?/gi;
+          const rawMatches = raw.match(urlRe) || [];
+          for (let i = 0; i < rawMatches.length; i++) {
+            const u = rawMatches[i].trim();
+            if (!/logo|icon|avatar|favicon|badge|spinner/i.test(u) && found.indexOf(u) === -1) {
+              found.push(u);
+            }
+          }
+          return found;
+        }
+
+        function pickUnusedImage(candidates, usedSet, preferLast) {
+          if (!candidates || !candidates.length) return '';
+          const ordered = preferLast ? candidates.slice().reverse() : candidates;
+          for (let i = 0; i < ordered.length; i++) {
+            const abs = toAbsUrl(ordered[i]);
+            if (abs && !usedSet.has(abs)) return abs;
+          }
           return '';
         }
 
@@ -8488,41 +8514,81 @@
           if (!mdText) return items;
 
           const re = /\[((?:!\[[^\]]*\]\([^)]*\)|[^!\]]|!(?!\[))*?)\]\((https?:\/\/(?:www\.)?kemnaker\.go\.id\/news\/detail\/[^)\s"]+)[^)]*\)/gi;
+          const matches = [];
           let m;
           while ((m = re.exec(mdText)) !== null) {
-            const link = m[2].trim();
-            const inside = m[1] || '';
-            const backSnippet = mdText.slice(Math.max(0, m.index - 320), m.index);
-            const aroundSnippet = mdText.slice(Math.max(0, m.index - 140), Math.min(mdText.length, m.index + m[0].length + 180));
+            matches.push({
+              inside: m[1] || '',
+              link: m[2].trim(),
+              start: m.index,
+              end: m.index + m[0].length
+            });
+          }
 
-            let rawLabel = inside.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[*_#`]+/g, '').replace(/\s+/g, ' ').trim();
-            const dateMatch = (inside + ' ' + aroundSnippet).match(/(\d{1,2}\s+(?:Jan(?:uari)?|Feb(?:ruari)?|Mar(?:et)?|Apr(?:il)?|Mei|Jun(?:i)?|Jul(?:i)?|Agu(?:stus)?|Agt|Sep(?:tember)?|Okt(?:ober)?|Nov(?:ember)?|Des(?:ember)?)\s+\d{4}|\d{4}-\d{2}-\d{2})/i);
+          const usedImgs = new Set();
+
+          for (let i = 0; i < matches.length; i++) {
+            const cur = matches[i];
+            const prevEnd = i > 0 ? matches[i - 1].end : Math.max(0, cur.start - 500);
+            const nextStart = i + 1 < matches.length ? matches[i + 1].start : Math.min(mdText.length, cur.end + 420);
+
+            // Batasi pencarian foto & kategori hanya di dalam ruang kartu sendiri
+            const ownBack = mdText.slice(Math.max(prevEnd, cur.start - 420), cur.start);
+            const ownForward = mdText.slice(cur.end, Math.min(nextStart, cur.end + 320));
+
+            let rawLabel = cur.inside.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[*_#`]+/g, '').replace(/\s+/g, ' ').trim();
+            const dateMatch = (cur.inside + ' ' + ownBack + ' ' + ownForward).match(/(\d{1,2}\s+(?:Jan(?:uari)?|Feb(?:ruari)?|Mar(?:et)?|Apr(?:il)?|Mei|Jun(?:i)?|Jul(?:i)?|Agu(?:stus)?|Agt|Sep(?:tember)?|Okt(?:ober)?|Nov(?:ember)?|Des(?:ember)?)\s+\d{4}|\d{4}-\d{2}-\d{2})/i);
             const dateObj = formatNewsDate(dateMatch ? dateMatch[1] : '');
 
             if (dateMatch) rawLabel = rawLabel.replace(dateMatch[0], '').trim();
             if (rawLabel.length < 12 || /^baca\b|^selengkapnya\b/i.test(rawLabel)) {
-              rawLabel = titleFromSlug(link);
+              rawLabel = titleFromSlug(cur.link);
             }
 
-            const imgUrl = findNearestImage(inside, backSnippet);
+            let imgUrl = pickUnusedImage(extractImagesFromText(cur.inside), usedImgs, false);
+            if (!imgUrl) {
+              imgUrl = pickUnusedImage(extractImagesFromText(ownBack), usedImgs, true);
+            }
+            if (!imgUrl) {
+              imgUrl = pickUnusedImage(extractImagesFromText(ownForward), usedImgs, false);
+            }
+            if (imgUrl) usedImgs.add(imgUrl);
 
             upsertUniqueNews(items, {
               title: rawLabel,
-              cat: detectCategorySafe(inside, aroundSnippet),
+              cat: detectCategorySafe(cur.inside, ownBack + ' ' + ownForward),
               dateFull: dateObj.full,
               day: dateObj.day,
               month: dateObj.month,
-              img: toAbsUrl(imgUrl),
-              link: link
+              img: imgUrl,
+              link: cur.link
             });
           }
           return items.slice(0, LIMIT);
+        }
+
+        async function hydrateMissingNewsImages(items) {
+          const targets = items.filter(function (it) { return it && it.link && !it.img; });
+          if (!targets.length) return;
+
+          await Promise.all(targets.map(async function (item) {
+            try {
+              const detailMd = await fetchTextTimeout('https://r.jina.ai/' + item.link, 7000);
+              const imgs = extractImagesFromText(detailMd);
+              if (imgs.length) {
+                item.img = toAbsUrl(imgs[0]);
+              }
+            } catch (e) {}
+          }));
+
+          renderNewsCards(items);
         }
 
         function renderNewsCards(items) {
           newsGridEl.innerHTML = items.slice(0, LIMIT).map(function (item) {
             const imgUrl = normalizeImageUrl(item.img || item.image || '');
             const cat = item.cat || item.category || 'Kemnaker';
+            const fallbackLabel = cat.toLowerCase() === 'kemnaker' ? 'Kemnaker RI' : (cat + ' • Kemnaker RI');
             const dateFull = item.dateFull || item.date || 'Terbaru';
             const parts = dateFull.trim().split(/\s+/);
             const day = item.day || (/^\d{1,2}$/.test(parts[0]) ? parts[0] : '');
@@ -8533,7 +8599,7 @@
                 '<div class="news-card__media' + (imgUrl ? '' : ' is-img-fallback') + '">' +
                   '<div class="news-card__fallback" aria-hidden="true">' +
                     '<svg viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>' +
-                    '<span>' + escapeHtml(cat) + ' • Kemnaker RI</span>' +
+                    '<span>' + escapeHtml(fallbackLabel) + '</span>' +
                   '</div>' +
                   (imgUrl
                     ? '<img src="' + escapeHtml(imgUrl) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add(\'is-img-fallback\')" />'
@@ -8567,14 +8633,20 @@
           }
         } catch (err) {}
 
-        renderNewsCards(finalItems.length ? finalItems : FALLBACK_NEWS);
+        const displayItems = finalItems.length ? finalItems : FALLBACK_NEWS;
+        renderNewsCards(displayItems);
 
         if (loadingWrap) {
           loadingWrap.classList.add('is-hidden');
         }
+
+        if (finalItems.length) {
+          hydrateMissingNewsImages(displayItems);
+        }
       }
 
       syncLiveKemnakerNews();
+
 
   /* Ambil 3 artikel live dari widget resmi GPR Komdigi -> tampilkan ke kartu rapi */
       function initLiveGprBridge() {
