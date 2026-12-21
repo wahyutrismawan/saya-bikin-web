@@ -4812,7 +4812,7 @@
           <article class="media-card reveal delay-1">
             <div class="media-card__stage media-card__stage--clickable" data-open-preview="infografis" role="button" tabindex="0" aria-label="Klik untuk memperbesar Infografis">
               <span class="media-zoom-badge">🔍 Pratinjau</span>
-              <img id="infografisImg" src="https://ppid.kemnaker.go.id/v2/img/infografis1.jpeg" alt="Infografis Kemnaker RI" loading="lazy" decoding="async" />
+              <img id="infografisImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Infografis Kemnaker RI" loading="eager" decoding="async" referrerpolicy="no-referrer" />
               <span class="slide-counter" id="infografisCounter">1 / 3</span>
               <div class="slide-controls">
                 <button type="button" class="slide-btn" id="infografisPrev" aria-label="Infografis sebelumnya">‹</button>
@@ -4832,7 +4832,7 @@
           <article class="media-card reveal delay-2">
             <div class="media-card__stage media-card__stage--clickable" data-open-preview="galeri" role="button" tabindex="0" aria-label="Klik untuk memperbesar Galeri Kegiatan">
               <span class="media-zoom-badge">🔍 Pratinjau</span>
-              <img id="galeriImg" src="https://ppid.kemnaker.go.id/uploads/gallery/50/1763613701.jpg" alt="Galeri Kegiatan PPID Kemnaker RI" loading="lazy" decoding="async" />
+              <img id="galeriImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Galeri Kegiatan PPID Kemnaker RI" loading="eager" decoding="async" referrerpolicy="no-referrer" />
               <span class="slide-counter" id="galeriCounter">1 / 3</span>
               <div class="slide-controls">
                 <button type="button" class="slide-btn" id="galeriPrev" aria-label="Foto sebelumnya">‹</button>
@@ -5494,7 +5494,7 @@
       <div class="modal-body modal-body--flush">
         <div class="preview-stage">
           <button type="button" class="preview-nav-btn preview-nav-btn--prev" id="previewPrevBtn" aria-label="Gambar sebelumnya">‹</button>
-          <img id="previewModalImg" class="preview-stage__img" src="" alt="Pratinjau Konten PPID Kemnaker" />
+          <img id="previewModalImg" class="preview-stage__img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Pratinjau Konten PPID Kemnaker" referrerpolicy="no-referrer" />
           <button type="button" class="preview-nav-btn preview-nav-btn--next" id="previewNextBtn" aria-label="Gambar berikutnya">›</button>
         </div>
         <div class="preview-meta">
@@ -5840,20 +5840,113 @@
           .replace(/'/g, '&#39;');
       }
 
+      const IS_KEMNAKER_HOST = /(?:^|\.)kemnaker\.go\.id$/i.test(window.location.hostname || '');
+
       function normalizeImageUrl(rawUrl) {
         if (!rawUrl) return '';
-        const url = String(rawUrl).trim();
+        const url = String(rawUrl).trim().replace(/^['"]|['"]$/g, '');
         if (!url) return '';
 
         const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
         if (driveFileMatch) {
           return 'https://lh3.googleusercontent.com/d/' + driveFileMatch[1];
         }
-        const driveIdMatch = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
+        const driveIdMatch = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
         if (driveIdMatch) {
           return 'https://lh3.googleusercontent.com/d/' + driveIdMatch[1];
         }
         return url;
+      }
+
+      function buildImageCandidates(rawUrl, maxWidth) {
+        const cleanUrl = normalizeImageUrl(rawUrl);
+        if (!cleanUrl) return [];
+        if (cleanUrl.indexOf('data:') === 0 || /wsrv\.nl|i0\.wp\.com/i.test(cleanUrl)) {
+          return [cleanUrl];
+        }
+
+        const w = Math.max(320, Number(maxWidth) || 1000);
+        const driveLhMatch = cleanUrl.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+        if (driveLhMatch) {
+          return [
+            cleanUrl,
+            'https://drive.google.com/thumbnail?id=' + driveLhMatch[1] + '&sz=w' + w
+          ];
+        }
+
+        const isKemnakerImg = /(?:^|\/\/)[^\/]*kemnaker\.go\.id(?:\/|$)/i.test(cleanUrl);
+        const wsrvUrl = 'https://wsrv.nl/?url=' + encodeURIComponent(cleanUrl) + '&w=' + w + '&output=webp&q=84';
+        const wpPhotonUrl = 'https://i0.wp.com/' + cleanUrl.replace(/^https?:\/\//i, '') + '?w=' + w + '&ssl=1';
+
+        if (isKemnakerImg) {
+          // Di luar domain *.kemnaker.go.id (mis. vercel.app), utamakan CDN publik agar bebas blokir Local Network Access Chrome.
+          // Saat sudah dipindah ke ppid.kemnaker.go.id, utamakan muat langsung dengan fallback CDN otomatis.
+          return IS_KEMNAKER_HOST
+            ? [cleanUrl, wsrvUrl, wpPhotonUrl]
+            : [wsrvUrl, wpPhotonUrl, cleanUrl];
+        }
+
+        return [cleanUrl, wsrvUrl];
+      }
+
+      function canLoadImage(url, ms) {
+        return new Promise(function (resolve) {
+          if (!url) { resolve(false); return; }
+          const img = new Image();
+          let done = false;
+          const timer = setTimeout(function () {
+            if (!done) { done = true; resolve(false); }
+          }, ms || 6500);
+          img.referrerPolicy = 'no-referrer';
+          img.onload = function () {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              resolve(img.naturalWidth > 40 && img.naturalHeight > 40);
+            }
+          };
+          img.onerror = function () {
+            if (!done) { done = true; clearTimeout(timer); resolve(false); }
+          };
+          img.src = url;
+        });
+      }
+
+      async function resolveBestImageUrl(rawUrl, maxWidth, timeoutMs) {
+        const candidates = buildImageCandidates(rawUrl, maxWidth || 1200);
+        for (let i = 0; i < candidates.length; i++) {
+          const waitMs = i === candidates.length - 1 ? Math.min(timeoutMs || 7000, 5500) : (timeoutMs || 7500);
+          if (await canLoadImage(candidates[i], waitMs)) {
+            return candidates[i];
+          }
+        }
+        return '';
+      }
+
+      function setImageWithFallback(imgEl, rawUrl, altText, maxWidth) {
+        if (!imgEl) return;
+        const candidates = buildImageCandidates(rawUrl, maxWidth || 1000);
+        const token = String((Number(imgEl.dataset.imgToken || 0) + 1));
+        imgEl.dataset.imgToken = token;
+        imgEl.referrerPolicy = 'no-referrer';
+        if (altText !== undefined) imgEl.alt = altText;
+
+        if (!candidates.length) {
+          imgEl.onerror = null;
+          return;
+        }
+
+        let idx = 0;
+        imgEl.onerror = function () {
+          if (imgEl.dataset.imgToken !== token) return;
+          idx++;
+          if (idx < candidates.length) {
+            imgEl.src = candidates[idx];
+          } else {
+            imgEl.onerror = null;
+          }
+        };
+        imgEl.src = candidates[0];
       }
 
       function extractYoutubeId(input) {
@@ -6574,16 +6667,13 @@
         const uniqueUrls = Array.from(new Set(urls.filter(Boolean)));
         uniqueUrls.forEach(function (url) {
           if (sorotanBannerMap[url]) return;
-          const preload = new Image();
-          preload.referrerPolicy = 'no-referrer';
-          preload.onload = function () {
-            if (sorotanBannerMap[url]) return;
-            const imgEl = createHeroBgImg(url, 'sorotan');
+          resolveBestImageUrl(url, 1600, 7500).then(function (loadedUrl) {
+            if (!loadedUrl || sorotanBannerMap[url]) return;
+            const imgEl = createHeroBgImg(loadedUrl, 'sorotan');
             bgEl.appendChild(imgEl);
             sorotanBannerMap[url] = imgEl;
             requestAnimationFrame(syncHeroBannerWithHighlight);
-          };
-          preload.src = url;
+          });
         });
       }
 
@@ -6925,8 +7015,7 @@
         const countEl = document.getElementById(type === 'infografis' ? 'infografisCounter' : 'galeriCounter');
 
         if (imgEl) {
-          imgEl.src = item.img;
-          imgEl.alt = item.title;
+          setImageWithFallback(imgEl, item.img, item.title, 960);
         }
         if (titleEl) titleEl.textContent = item.title;
         if (countEl) countEl.textContent = (idx + 1) + ' / ' + state.items.length;
@@ -6989,11 +7078,10 @@
         if (titleEl) titleEl.textContent = state.label;
         if (counterEl) counterEl.textContent = (state.idx + 1) + ' / ' + state.items.length;
         if (imgEl) {
-          imgEl.src = item.img;
-          imgEl.alt = item.title;
+          setImageWithFallback(imgEl, item.img, item.title, 1600);
         }
         if (capEl) capEl.textContent = item.title;
-        if (origLink) origLink.href = item.img;
+        if (origLink) origLink.href = normalizeImageUrl(item.img);
 
         const showNav = state.items.length > 1;
         if (prevBtn) prevBtn.style.display = showNav ? 'inline-flex' : 'none';
@@ -8003,13 +8091,7 @@
           if (candidateUrls.length) {
             const loadedUrls = (await Promise.all(
               candidateUrls.map(function (url) {
-                return new Promise(function (resolve) {
-                  const img = new Image();
-                  img.referrerPolicy = 'no-referrer';
-                  img.onload = function () { resolve(url); };
-                  img.onerror = function () { resolve(null); };
-                  img.src = url;
-                });
+                return resolveBestImageUrl(url, 1600, 7500);
               })
             )).filter(Boolean);
 
@@ -8222,7 +8304,7 @@
         if (!newsGridEl) return;
 
         const LIMIT = 4;
-        const TARGET_URL = 'https://kemnaker.go.id/news/all';
+        const TARGET_URL = PORTAL_URLS.newsAll || 'https://kemnaker.go.id/news/all';
         const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
         const KNOWN_CATS = [
           'PHI - JSK', 'PHI-JSK', 'PHI & JSK', 'PHI & Jamsos',
@@ -8282,59 +8364,10 @@
           }
         }
 
-        function canLoadImage(url, ms) {
-          return new Promise(function (resolve) {
-            if (!url) { resolve(false); return; }
-            const img = new Image();
-            let done = false;
-            const timer = setTimeout(function () {
-              if (!done) { done = true; resolve(false); }
-            }, ms || 6000);
-            img.referrerPolicy = 'no-referrer';
-            img.onload = function () {
-              if (!done) {
-                done = true;
-                clearTimeout(timer);
-                resolve(img.naturalWidth > 40 && img.naturalHeight > 40);
-              }
-            };
-            img.onerror = function () {
-              if (!done) { done = true; clearTimeout(timer); resolve(false); }
-            };
-            img.src = url;
-          });
-        }
-
         async function resolveLoadableImage(rawUrl) {
           const cleanUrl = normalizeImageUrl(rawUrl);
           if (!cleanUrl || isNoiseImageUrl(cleanUrl)) return '';
-
-          const isKemnakerHost = /(?:^|\.)kemnaker\.go\.id$/i.test(window.location.hostname || '');
-          const isKemnakerImg = /kemnaker\.go\.id/i.test(cleanUrl);
-          const wsrvUrl = 'https://wsrv.nl/?url=' + encodeURIComponent(cleanUrl) + '&w=720&output=webp&q=82';
-          const wpPhotonUrl = 'https://i0.wp.com/' + cleanUrl.replace(/^https?:\/\//i, '') + '?w=720&ssl=1';
-
-          // Jika dibuka dari domain publik luar (mis. vercel.app) saat di jaringan kantor (split-DNS),
-          // muat lewat CDN gambar publik terlebih dahulu agar tidak diblokir Chrome (Local Network Access).
-          const attempts = (!isKemnakerHost && isKemnakerImg)
-            ? [
-                { url: wsrvUrl, ms: 7500 },
-                { url: wpPhotonUrl, ms: 7500 },
-                { url: cleanUrl, ms: 5000 }
-              ]
-            : [
-                { url: cleanUrl, ms: 6000 },
-                { url: wsrvUrl, ms: 7500 },
-                { url: wpPhotonUrl, ms: 7500 }
-              ];
-
-          for (let i = 0; i < attempts.length; i++) {
-            if (await canLoadImage(attempts[i].url, attempts[i].ms)) {
-              return attempts[i].url;
-            }
-          }
-
-          return '';
+          return await resolveBestImageUrl(cleanUrl, 720, 7500);
         }
 
         function normalizeNewsSlug(link) {
