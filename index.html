@@ -8309,15 +8309,29 @@
           const cleanUrl = normalizeImageUrl(rawUrl);
           if (!cleanUrl || isNoiseImageUrl(cleanUrl)) return '';
 
-          // 1. Coba muat foto asli langsung (6 detik)
-          if (await canLoadImage(cleanUrl, 6000)) {
-            return cleanUrl;
-          }
+          const isKemnakerHost = /(?:^|\.)kemnaker\.go\.id$/i.test(window.location.hostname || '');
+          const isKemnakerImg = /kemnaker\.go\.id/i.test(cleanUrl);
+          const wsrvUrl = 'https://wsrv.nl/?url=' + encodeURIComponent(cleanUrl) + '&w=720&output=webp&q=82';
+          const wpPhotonUrl = 'https://i0.wp.com/' + cleanUrl.replace(/^https?:\/\//i, '') + '?w=720&ssl=1';
 
-          // 2. Fallback WebP ringan agar tetap cepat terbuka di sinyal seluler 4G
-          const compressedUrl = 'https://wsrv.nl/?url=' + encodeURIComponent(cleanUrl) + '&w=720&output=webp&q=82';
-          if (await canLoadImage(compressedUrl, 7500)) {
-            return compressedUrl;
+          // Jika dibuka dari domain publik luar (mis. vercel.app) saat di jaringan kantor (split-DNS),
+          // muat lewat CDN gambar publik terlebih dahulu agar tidak diblokir Chrome (Local Network Access).
+          const attempts = (!isKemnakerHost && isKemnakerImg)
+            ? [
+                { url: wsrvUrl, ms: 7500 },
+                { url: wpPhotonUrl, ms: 7500 },
+                { url: cleanUrl, ms: 5000 }
+              ]
+            : [
+                { url: cleanUrl, ms: 6000 },
+                { url: wsrvUrl, ms: 7500 },
+                { url: wpPhotonUrl, ms: 7500 }
+              ];
+
+          for (let i = 0; i < attempts.length; i++) {
+            if (await canLoadImage(attempts[i].url, attempts[i].ms)) {
+              return attempts[i].url;
+            }
           }
 
           return '';
