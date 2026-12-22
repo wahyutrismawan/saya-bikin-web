@@ -407,7 +407,7 @@
     .topbar {
       background: var(--navy-deep);
       color: #E2ECF7;
-      font-size: 13px;
+      font-size: 0.8125rem;
       padding: 8px 0;
     }
 
@@ -431,7 +431,7 @@
       gap: 5px;
       background: var(--yellow-accent);
       color: var(--navy-deep);
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 999px;
@@ -455,7 +455,7 @@
       gap: 12px;
       flex-shrink: 0;
       color: #B8CCE2;
-      font-size: 12.5px;
+      font-size: 0.7812rem;
     }
 
     .topbar__meta-item {
@@ -515,7 +515,7 @@
     }
 
     .brand-ppid__title {
-      font-size: 20px;
+      font-size: 1.25rem;
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.02em;
@@ -523,7 +523,7 @@
     }
 
     .brand-ppid__sub {
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 600;
       line-height: 1.25;
       color: var(--brand-sub);
@@ -544,7 +544,7 @@
       gap: 6px;
       padding: 10px 13px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-heading);
       transition: background 0.2s ease, color 0.2s ease;
@@ -602,7 +602,7 @@
       text-align: left;
       padding: 10px 12px;
       border-radius: 9px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 500;
       color: var(--text-heading);
       transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
@@ -705,7 +705,7 @@
     }
 
     .mobile-drawer__section-label {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -736,7 +736,7 @@
       gap: 12px;
       padding: 10px 10px;
       border-radius: 13px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: var(--text-heading);
@@ -810,7 +810,7 @@
       text-align: left;
       padding: 8px 10px;
       border-radius: 9px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 500;
       color: var(--text-body);
       transition: background 0.15s ease, color 0.15s ease;
@@ -855,8 +855,8 @@
       color: #7DD3FC;
     }
 
-    .mobile-help-card__sub   { display: block; font-size: 11.5px; color: var(--text-muted); }
-    .mobile-help-card__title { display: block; font-size: 13.5px; font-weight: 700; color: var(--text-heading); }
+    .mobile-help-card__sub   { display: block; font-size: 0.7188rem; color: var(--text-muted); }
+    .mobile-help-card__title { display: block; font-size: 0.8438rem; font-weight: 700; color: var(--text-heading); }
 
     /* =========================================================================
        6. BUTTONS, CHIPS & TYPOGRAPHY (RATA TENGAH DESKTOP & MOBILE)
@@ -868,7 +868,7 @@
       gap: 8px;
       padding: 12px 20px;
       border-radius: 12px;
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       font-weight: 700;
       line-height: 1.2;
       transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -913,7 +913,7 @@
 
     .btn--sm {
       padding: 9px 14px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       border-radius: 10px;
     }
 
@@ -923,7 +923,7 @@
       gap: 6px;
       padding: 6px 13px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -942,7 +942,7 @@
     }
 
     .h1-hero {
-      font-size: clamp(30px, 4.2vw, 48px);
+      font-size: clamp(calc(30px * var(--font-scale)), calc(4.2vw * var(--font-scale)), calc(48px * var(--font-scale)));
       font-weight: 800;
       line-height: 1.14;
       letter-spacing: -0.025em;
@@ -950,7 +950,7 @@
     }
 
     .h2-section {
-      font-size: clamp(24px, 3vw, 34px);
+      font-size: clamp(calc(24px * var(--font-scale)), calc(3vw * var(--font-scale)), calc(34px * var(--font-scale)));
       font-weight: 800;
       line-height: 1.22;
       letter-spacing: -0.02em;
@@ -958,14 +958,14 @@
     }
 
     .h3-card {
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 700;
       line-height: 1.35;
       color: var(--text-heading);
     }
 
-    .body-lead { font-size: 16px; color: var(--text-body); line-height: 1.68; }
-    .caption   { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .body-lead { font-size: 1rem; color: var(--text-body); line-height: 1.68; }
+    .caption   { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.5; }
 
     .section {
       padding: 76px 0;
@@ -993,7 +993,7 @@
       border-radius: 999px;
       background: var(--surface-tint);
       color: var(--teal-primary);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -1017,7 +1017,7 @@
       max-width: 740px;
       margin: 0 auto;
       text-align: center;
-      font-size: 15.5px;
+      font-size: 0.9688rem;
       color: var(--text-body);
       line-height: 1.65;
       text-wrap: balance;
@@ -1144,7 +1144,7 @@
       border: none;
       outline: none;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       color: var(--text-heading);
       background: transparent;
     }
@@ -1175,7 +1175,7 @@
       gap: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 600;
       color: var(--text-heading);
       transition: background 0.15s ease;
@@ -1184,7 +1184,7 @@
     .hero-search__item:hover { background: var(--surface-tint); color: var(--teal-primary); }
 
     .hero-search__tag {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -1242,7 +1242,7 @@
     }
 
     .highlight-card__title {
-      font-size: 24px;
+      font-size: 1.5rem;
       font-weight: 800;
       margin-top: 16px;
       line-height: 1.25;
@@ -1254,7 +1254,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 600;
       color: #DCE8F6;
       background: rgba(255, 255, 255, 0.12);
@@ -1267,7 +1267,7 @@
       margin-top: 18px;
       padding-left: 14px;
       border-left: 3px solid var(--yellow-accent);
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       line-height: 1.6;
       color: #E2ECF7;
     }
@@ -1282,7 +1282,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 700;
       color: var(--yellow-accent);
     }
@@ -1374,7 +1374,7 @@
 
     .action-card__body p {
       margin-top: 4px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--text-body);
     }
 
@@ -1528,7 +1528,7 @@
     }
 
     .service-card__badge {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -1548,7 +1548,7 @@
 
     .service-card__title {
       margin-top: 14px;
-      font-size: 17px;
+      font-size: 1.0625rem;
       font-weight: 700;
       color: var(--text-heading);
       transition: color 0.2s ease;
@@ -1562,7 +1562,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 700;
       color: var(--accent-steel);
       opacity: 0.9;
@@ -1605,7 +1605,7 @@
     }
 
     .stat-panel__title {
-      font-size: 16px;
+      font-size: 1rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: var(--brand-title);
@@ -1616,14 +1616,14 @@
     }
 
     .stat-panel__sub {
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 3px;
     }
 
     .chart-hint {
-      font-size: 12px;
+      font-size: 0.75rem;
       color: var(--text-muted);
       text-align: center;
       margin-bottom: 10px;
@@ -1641,7 +1641,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 0.6875rem;
       color: var(--text-muted);
       padding-bottom: 22px;
       text-align: right;
@@ -1706,7 +1706,7 @@
     .bar-label {
       position: absolute;
       bottom: -20px;
-      font-size: 9.5px;
+      font-size: 0.5938rem;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -1716,7 +1716,7 @@
       top: -26px;
       background: var(--navy-deep);
       color: #FFFFFF;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       padding: 3px 7px;
       border-radius: 6px;
@@ -1772,13 +1772,13 @@
     }
 
     .stat-total-box__num {
-      font-size: 28px;
+      font-size: 1.75rem;
       font-weight: 800;
       line-height: 1.1;
     }
 
     .stat-total-box__label {
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       margin-top: 4px;
     }
@@ -1795,7 +1795,7 @@
       justify-content: space-between;
       padding: 13px 16px;
       border-radius: 13px;
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       font-weight: 800;
       color: #FFFFFF;
     }
@@ -1825,7 +1825,7 @@
       font-size: 13px;
     }
 
-    .status-bar__num { font-size: 20px; font-weight: 800; }
+    .status-bar__num { font-size: 1.25rem; font-weight: 800; }
 
     /* Waktu Pelayanan: Hanya 2 Item (Kalimat Rata-Rata + Banner Hari Kerja) */
     .service-time-card {
@@ -1839,7 +1839,7 @@
     }
 
     .service-time-card__desc {
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 600;
       color: var(--text-body);
       line-height: 1.5;
@@ -1852,7 +1852,7 @@
       border-radius: 14px;
       background: #103C79;
       color: #FFFFFF;
-      font-size: 23px;
+      font-size: 1.4375rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -1923,14 +1923,14 @@
     }
 
     .pie-center-info__num {
-      font-size: 22px;
+      font-size: 1.375rem;
       font-weight: 800;
       line-height: 1.1;
       color: var(--text-heading);
     }
 
     .pie-center-info__label {
-      font-size: 10px;
+      font-size: 0.625rem;
       font-weight: 700;
       color: var(--text-muted);
       margin-top: 2px;
@@ -1981,7 +1981,7 @@
     }
 
     .pie-legend-name {
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 700;
       color: var(--text-heading);
       line-height: 1.3;
@@ -1991,7 +1991,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 800;
       color: var(--text-heading);
       flex-shrink: 0;
@@ -2041,14 +2041,14 @@
     }
 
     .stats-loading__text {
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       font-weight: 600;
       color: var(--text-muted);
       text-align: center;
     }
     
     .pie-legend-pct {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--surface-card);
@@ -2140,7 +2140,7 @@
       border-radius: 999px;
       background: rgba(15, 37, 64, 0.78);
       color: #FFFFFF;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 700;
       backdrop-filter: blur(4px);
       transition: background 0.2s ease, transform 0.2s ease;
@@ -2158,7 +2158,7 @@
       z-index: 3;
       background: rgba(11, 37, 66, 0.78);
       color: #FFFFFF;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -2199,7 +2199,7 @@
 
     .media-card__caption {
       margin-top: 8px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--text-body);
       line-height: 1.55;
       flex: 1;
@@ -2214,7 +2214,7 @@
     }
 
     .media-card__link {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 700;
       color: var(--teal-primary);
     }
@@ -2283,7 +2283,7 @@
     .news-card__fallback svg { width: 44px; height: 44px; opacity: 0.9; }
 
     .news-card__fallback span {
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -2306,8 +2306,8 @@
       line-height: 1.1;
     }
 
-    .news-date-badge strong { display: block; font-size: 16px; font-weight: 800; }
-    .news-date-badge span   { font-size: 11px; font-weight: 700; color: #64748B; }
+    .news-date-badge strong { display: block; font-size: 1rem; font-weight: 800; }
+    .news-date-badge span   { font-size: 0.6875rem; font-weight: 700; color: #64748B; }
 
     .news-card__body {
       padding: 18px;
@@ -2323,13 +2323,13 @@
       border-radius: 999px;
       background: var(--surface-tint);
       color: var(--brand-title);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 700;
     }
 
     .news-card__title {
       margin-top: 10px;
-      font-size: 15px;
+      font-size: 0.9375rem;
       font-weight: 700;
       line-height: 1.42;
       color: var(--text-heading);
@@ -2343,7 +2343,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       color: var(--text-muted);
     }
 
@@ -2404,7 +2404,7 @@
     }
 
     .panel-card__title {
-      font-size: 19px;
+      font-size: 1.1875rem;
       font-weight: 800;
       color: var(--text-heading);
       display: inline-flex;
@@ -2413,7 +2413,7 @@
     }
 
     .panel-card__more {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 700;
       color: var(--teal-primary);
     }
@@ -2482,7 +2482,7 @@
       left: 10px;
       background: rgba(204, 24, 30, 0.92);
       color: #FFFFFF;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 800;
       padding: 3px 9px;
       border-radius: 6px;
@@ -2519,7 +2519,7 @@
     }
 
     .yt-card__title {
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       font-weight: 700;
       line-height: 1.4;
       color: var(--text-heading);
@@ -2530,7 +2530,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
@@ -2573,7 +2573,7 @@
 
     .gpr-item__label {
       display: inline-block;
-      font-size: 10.5px;
+      font-size: 0.6562rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -2584,13 +2584,13 @@
 
     .gpr-item__title {
       margin-top: 3px;
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 700;
       line-height: 1.4;
       color: var(--text-heading);
     }
 
-    .gpr-item__date { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+    .gpr-item__date { margin-top: 6px; font-size: 0.75rem; color: var(--text-muted); }
 
     /* Wadah tersembunyi untuk memuat data live dari widget resmi GPR Komdigi */
     .gpr-widget-hidden {
@@ -2632,7 +2632,7 @@
 
     .quote-text {
       margin-top: 18px;
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 600;
       line-height: 1.6;
       color: #F4F9FF;
@@ -2640,7 +2640,7 @@
 
     .quote-author {
       margin-top: 14px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 700;
       color: var(--yellow-accent);
     }
@@ -2669,7 +2669,7 @@
 
     .quote-nav button:hover { background: var(--teal-primary); }
 
-    .quote-counter { font-size: 13px; font-weight: 700; color: #B8CCE2; }
+    .quote-counter { font-size: 0.8125rem; font-weight: 700; color: #B8CCE2; }
 
     .partners-card {
       background: var(--bg-light);
@@ -2697,7 +2697,7 @@
       background: var(--surface-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 700;
       color: var(--text-heading);
       transition: border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
@@ -2726,7 +2726,7 @@
     }
 
     .ecosystem-bar__title {
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 800;
       color: var(--text-heading);
       display: inline-flex;
@@ -2776,7 +2776,7 @@
       border-radius: 999px;
       background: var(--surface-card);
       border: 1.5px solid var(--border-strong);
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 700;
       color: var(--brand-title);
       transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
@@ -2878,7 +2878,7 @@
     }
 
     .hub-card__name {
-      font-size: 26px;
+      font-size: 1.625rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text-heading);
@@ -2890,7 +2890,7 @@
     }
 
     .hub-card__by {
-      font-size: 10.5px;
+      font-size: 0.6562rem;
       font-weight: 600;
       color: var(--text-muted);
       margin-top: 3px;
@@ -2954,7 +2954,7 @@
 
     .other-service-card__title {
       margin-top: 13px;
-      font-size: 15px;
+      font-size: 0.9375rem;
       font-weight: 800;
       color: var(--text-heading);
       line-height: 1.3;
@@ -2962,7 +2962,7 @@
 
     .other-service-card__desc {
       margin-top: 5px;
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       color: var(--text-body);
       line-height: 1.48;
       flex: 1;
@@ -2970,7 +2970,7 @@
 
     .other-service-card__link {
       margin-top: 14px;
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       font-weight: 800;
       color: var(--brand-title);
       display: inline-flex;
@@ -3077,7 +3077,7 @@
     }
 
     .footer-app-promo__title {
-      font-size: 15.5px;
+      font-size: 0.9688rem;
       font-weight: 800;
       color: #FFFFFF;
       line-height: 1.3;
@@ -3085,7 +3085,7 @@
 
     .footer-app-promo__sub {
       margin-top: 3px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: #C2D5EA;
       line-height: 1.48;
     }
@@ -3130,14 +3130,14 @@
     }
 
     .store-badge-btn__small {
-      font-size: 10px;
+      font-size: 0.625rem;
       font-weight: 600;
       color: #CBD5E1;
       letter-spacing: 0.02em;
     }
 
     .store-badge-btn__big {
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       font-weight: 800;
       color: #FFFFFF;
       margin-top: 1px;
@@ -3157,7 +3157,7 @@
 
     .footer__desc {
       margin-top: 16px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       line-height: 1.65;
       color: #B4C8DE;
     }
@@ -3186,7 +3186,7 @@
     }
 
     .footer__heading {
-      font-size: 14.5px;
+      font-size: 0.9062rem;
       font-weight: 800;
       color: #FFFFFF;
       margin-bottom: 14px;
@@ -3196,7 +3196,7 @@
 
     .footer__links a,
     .footer__links button {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: #B4C8DE;
       text-align: left;
       transition: color 0.15s ease;
@@ -3211,7 +3211,7 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: #B4C8DE;
       line-height: 1.6;
       margin-bottom: 11px;
@@ -3233,7 +3233,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 12.5px;
+      font-size: 0.7812rem;
       color: #8EA8C4;
     }
 
@@ -3455,6 +3455,9 @@
       border-color: var(--teal-primary);
       color: var(--teal-primary);
     }
+
+    .a11y-drawer .caption { font-size: 12.5px; }
+    .a11y-drawer .btn--sm { font-size: 12.5px; }
 
     .a11y-grid {
       margin-top: 12px;
@@ -3745,8 +3748,8 @@
       gap: 14px;
     }
 
-    .modal-header h3 { font-size: 17px; font-weight: 800; }
-    .modal-header p  { font-size: 12.5px; color: #C7DAEE; margin-top: 2px; }
+    .modal-header h3 { font-size: 1.0625rem; font-weight: 800; }
+    .modal-header p  { font-size: 0.7812rem; color: #C7DAEE; margin-top: 2px; }
 
     .modal-close {
       width: 34px;
@@ -3801,7 +3804,7 @@
     }
 
     .sk-guide-card__title {
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -3818,7 +3821,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--text-body);
       line-height: 1.48;
     }
@@ -3835,7 +3838,7 @@
       border-radius: 50%;
       background: var(--navy-official);
       color: #FFFFFF;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -3864,7 +3867,7 @@
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: #059669;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 800;
     }
 
@@ -3887,7 +3890,7 @@
     }
 
     .sk-welcome-box__greeting {
-      font-size: 17px;
+      font-size: 1.0625rem;
       font-weight: 800;
       color: var(--text-heading);
     }
@@ -3897,7 +3900,7 @@
 
     .sk-welcome-box__desc {
       margin-top: 6px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--text-body);
       line-height: 1.55;
     }
@@ -3967,7 +3970,7 @@
     }
 
     .preview-meta__caption {
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-heading);
       flex: 1;
@@ -3980,7 +3983,7 @@
 
     .form-label {
       display: block;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 700;
       color: var(--text-heading);
       margin-bottom: 6px;
@@ -3992,7 +3995,7 @@
       border: 1.5px solid var(--border-strong);
       border-radius: 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--text-heading);
       background: var(--surface-soft);
       outline: none;
@@ -4004,7 +4007,7 @@
       display: none;
       padding: 12px 14px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       line-height: 1.5;
       margin-top: 12px;
     }
@@ -4025,7 +4028,7 @@
     .tab-btn {
       padding: 8px 14px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--surface-soft);
@@ -4045,7 +4048,7 @@
     }
 
     .q-card__title {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 700;
       color: var(--text-heading);
       margin-bottom: 10px;
@@ -4061,7 +4064,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       padding: 8px 10px;
       border-radius: 8px;
       background: var(--surface-card);
@@ -4149,9 +4152,9 @@
       .service-card { align-items: center; text-align: center; padding: 18px 14px; }
       .service-card__top { justify-content: center; }
       .service-card__badge { display: none; }
-      .service-card__title { font-size: 15px; }
-      .service-card__desc { font-size: 12.5px; }
-      .service-card__cta { justify-content: center; font-size: 12px; }
+      .service-card__title { font-size: 0.9375rem; }
+      .service-card__desc { font-size: 0.7812rem; }
+      .service-card__cta { justify-content: center; font-size: 0.75rem; }
 
       .news-grid { grid-template-columns: 1fr; }
       .news-card__body { align-items: center; text-align: center; }
@@ -4171,7 +4174,7 @@
       .partners-grid { grid-template-columns: 1fr; }
 
       .hub-card { flex: 0 0 232px; padding: 18px 16px; }
-      .hub-card__name { font-size: 23px; }
+      .hub-card__name { font-size: 1.4375rem; }
       .other-service-card { flex: 0 0 220px; }
       .all-services-grid { grid-template-columns: 1fr; }
       .scroll-arrows { display: none; }
@@ -4501,7 +4504,7 @@
           </span>
           <span class="brand-ppid__divider" style="height:28px;" aria-hidden="true"></span>
           <span class="brand-ppid__text">
-            <span class="brand-ppid__title" style="font-size:18px;">PPID</span>
+            <span class="brand-ppid__title" style="font-size:1.125rem;">PPID</span>
             <span class="brand-ppid__sub">Layanan Informasi Publik</span>
           </span>
         </div>
@@ -5126,6 +5129,12 @@
                 </div>
               </button>
             </div>
+            <div class="stats-loading" id="ytLoadingWrap" style="margin-top:14px;" role="status" aria-live="polite">
+              <div class="stats-loading__track" aria-hidden="true">
+                <div class="stats-loading__bar"></div>
+              </div>
+              <span class="stats-loading__text" id="ytLoadingText">Menyinkronkan video terbaru @KemnakerRI…</span>
+            </div>
           </div>
         </div>
 
@@ -5555,7 +5564,7 @@
             <svg width="38" height="38" viewBox="0 0 100 100"><use href="#official-kemnaker-mark"></use></svg>
           </div>
           <div>
-            <strong style="font-size:17px; display:block;">Masuk dengan Akun SIAPkerja</strong>
+            <strong style="font-size:1.0625rem; display:block;">Masuk dengan Akun SIAPkerja</strong>
             <p class="caption" style="margin-top:4px; color:var(--text-body);">Akses layanan permohonan dan keberatan informasi publik secara terpadu.</p>
           </div>
 
@@ -5808,7 +5817,7 @@
           <div class="tab-pane" data-skm-pane="ikm">
             <div style="background:var(--surface-tint); border:1px solid var(--border-color); border-radius:16px; padding:22px; text-align:center;">
               <span class="chip chip--teal">MUTU PELAYANAN: A (SANGAT BAIK)</span>
-              <div style="font-size:44px; font-weight:800; color: var(--brand-title); margin-top:10px;">91,40</div>
+              <div style="font-size:2.75rem; font-weight:800; color: var(--brand-title); margin-top:10px;">91,40</div>
               <p class="caption" style="color: var(--text-body); margin-top:4px;">Indeks Kepuasan Masyarakat (IKM) PPID Kementerian Ketenagakerjaan RI</p>
             </div>
             <div style="margin-top:16px; text-align:center;">
@@ -6297,7 +6306,7 @@
 
         if (!filtered.length) {
           allServicesGrid.innerHTML =
-            '<div style="grid-column: 1 / -1; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:14px;">' +
+            '<div style="grid-column: 1 / -1; text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.875rem;">' +
               'Layanan “<strong>' + escapeHtml(filterText) + '</strong>” tidak ditemukan.' +
             '</div>';
           return;
@@ -9193,6 +9202,305 @@
       }
 
       syncLiveKemnakerNews();
+
+      /* Auto-Update 2 Video Terbaru langsung dari kanal YouTube @KemnakerRI */
+      async function syncLiveKemnakerYoutube() {
+        const ytGridEl = document.getElementById('youtubeGrid');
+        const loadingWrap = document.getElementById('ytLoadingWrap');
+        const loadingTextEl = document.getElementById('ytLoadingText');
+        if (!ytGridEl) return;
+
+        const LIMIT = 2;
+        const YT_CACHE_KEY = 'ppid_kemnaker_yt_live_v1';
+        const YT_CID_KEY = 'ppid_kemnaker_yt_cid_v1';
+        const YT_CACHE_TTL_MS = 30 * 60 * 1000;
+        const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        function setYtLoading(msg) {
+          if (loadingTextEl && msg) loadingTextEl.textContent = msg;
+        }
+
+        function hideYtLoading() {
+          if (loadingWrap) loadingWrap.classList.add('is-hidden');
+        }
+
+        function delay(ms) {
+          return new Promise(function (resolve) { setTimeout(resolve, ms); });
+        }
+
+        async function fetchTextTimeout(url, ms) {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 13000) : null;
+          try {
+            const res = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
+            if (!res.ok) return '';
+            return await res.text();
+          } catch (e) {
+            return '';
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+        }
+
+        function formatYtDate(rawDate) {
+          if (!rawDate) return 'Kementerian Ketenagakerjaan RI';
+          const d = new Date(rawDate);
+          if (!isNaN(d.getTime())) {
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = BULAN_ID[d.getMonth()] || '';
+            return day + ' ' + month + ' ' + d.getFullYear();
+          }
+          const clean = String(rawDate).trim();
+          return clean || 'Kementerian Ketenagakerjaan RI';
+        }
+
+        function cleanYtTitle(rawTitle) {
+          if (!rawTitle) return '';
+          let t = String(rawTitle)
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+            .replace(/[*_#`]+/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+          // Hapus suffix metadata aksesibilitas YouTube jika terbawa
+          t = t.replace(/\s+(?:by|oleh)\s+Kementerian\s+Ketenagakerjaan\s+RI[\s\S]*$/i, '').trim();
+          t = t.replace(/\s+\d+(?:[.,]\d+)?\s*(?:K|M|rb|jt)?\s*(?:views|ditonton|x ditonton)[\s\S]*$/i, '').trim();
+
+          // Tolak teks non-judul (hanya durasi, tombol UI, atau nama kanal)
+          if (!t || t.length < 6) return '';
+          if (/^\d{1,2}:\d{2}(?::\d{2})?$/.test(t)) return '';
+          if (/^(?:now playing|sedang diputar|watch later|tonton nanti|add to queue|shorts|live|video|play|kementerian ketenagakerjaan ri|@kemnakerri)$/i.test(t)) {
+            return '';
+          }
+          return t;
+        }
+
+        function extractRelativeTime(snippet) {
+          const m = String(snippet || '').match(
+            /(\d+\s+(?:minute|minutes|hour|hours|day|days|week|weeks|month|months|year|years|menit|jam|hari|minggu|bulan|tahun)\s*(?:ago|yang lalu))/i
+          );
+          if (!m) return '';
+          return m[1]
+            .replace(/\bminutes?\s+ago\b/i, 'menit yang lalu')
+            .replace(/\bhours?\s+ago\b/i, 'jam yang lalu')
+            .replace(/\bdays?\s+ago\b/i, 'hari yang lalu')
+            .replace(/\bweeks?\s+ago\b/i, 'minggu yang lalu')
+            .replace(/\bmonths?\s+ago\b/i, 'bulan yang lalu')
+            .replace(/\byears?\s+ago\b/i, 'tahun yang lalu');
+        }
+
+        function renderYoutubeCards(items) {
+          if (!items || !items.length) return;
+          ytGridEl.innerHTML = items.slice(0, LIMIT).map(function (it) {
+            const ytId = it.ytId;
+            const title = it.title || 'Video Terbaru Kementerian Ketenagakerjaan RI';
+            const meta = it.meta || 'Kementerian Ketenagakerjaan RI';
+            const thumb = 'https://i.ytimg.com/vi/' + encodeURIComponent(ytId) + '/hqdefault.jpg';
+
+            return (
+              '<button type="button" class="yt-card" data-yt-id="' + escapeHtml(ytId) + '" data-yt-title="' + escapeHtml(title) + '">' +
+                '<div class="yt-card__thumb">' +
+                  '<span class="yt-chip">YouTube</span>' +
+                  '<img src="' + escapeHtml(thumb) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async" />' +
+                  '<span class="yt-play-circle" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>' +
+                '</div>' +
+                '<div class="yt-card__body">' +
+                  '<h4 class="yt-card__title">' + escapeHtml(title) + '</h4>' +
+                  '<div class="yt-card__meta"><span>' + escapeHtml(meta) + '</span><strong style="color: var(--teal-primary);">Tonton Video ▸</strong></div>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        // Tampilkan cepat dari cache terbaru (jika ada dan belum kedaluwarsa) sambil tetap sinkronisasi di latar belakang
+        try {
+          const cached = JSON.parse(localStorage.getItem(YT_CACHE_KEY) || 'null');
+          if (cached && Array.isArray(cached.items) && cached.items.length >= LIMIT && (Date.now() - cached.ts < YT_CACHE_TTL_MS)) {
+            renderYoutubeCards(cached.items);
+          }
+        } catch (err) {}
+
+        function upsertYtCandidate(list, cand) {
+          if (!cand || !cand.ytId || !/^[a-zA-Z0-9_-]{11}$/.test(cand.ytId)) return;
+          let existing = null;
+          for (let i = 0; i < list.length; i++) {
+            if (list[i].ytId === cand.ytId) { existing = list[i]; break; }
+          }
+          if (existing) {
+            if ((!existing.title || existing.title.length < 10) && cand.title && cand.title.length >= 6) {
+              existing.title = cand.title;
+            }
+            if ((!existing.meta || existing.meta === 'Kementerian Ketenagakerjaan RI') && cand.meta) {
+              existing.meta = cand.meta;
+            }
+            return;
+          }
+          list.push({
+            ytId: cand.ytId,
+            title: cand.title || '',
+            meta: cand.meta || ''
+          });
+        }
+
+        function parseYoutubeMarkdown(mdText) {
+          const list = [];
+          if (!mdText) return { items: list, channelId: '' };
+
+          const cidMatch = mdText.match(/youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})|"(?:channelId|externalId)"\s*:\s*"(UC[a-zA-Z0-9_-]{22})"/);
+          const channelId = cidMatch ? (cidMatch[1] || cidMatch[2] || '') : '';
+
+          const mdLinkRe = /\[((?:!\[[^\]]*\]\([^)]*\)|[^!\]]|!(?!\[))*?)\]\((https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^)\s"]+|live\/[a-zA-Z0-9_-]{11}[^)\s"]*)|youtu\.be\/[a-zA-Z0-9_-]{11}[^)\s"]*))[^)]*\)/gi;
+          let m;
+          while ((m = mdLinkRe.exec(mdText)) !== null) {
+            const ytId = extractYoutubeId(m[2]);
+            if (!ytId) continue;
+            const title = cleanYtTitle(m[1]);
+            const after = mdText.slice(m.index + m[0].length, Math.min(mdText.length, m.index + m[0].length + 180));
+            const relTime = extractRelativeTime(m[1] + ' ' + after);
+            upsertYtCandidate(list, { ytId: ytId, title: title, meta: relTime });
+          }
+
+          if (list.length < LIMIT) {
+            const rawUrlRe = /https?:\/\/(?:www\.|m\.)?youtube\.com\/(?:watch\?[^\s)"'<>]*\bv=|live\/)([a-zA-Z0-9_-]{11})/gi;
+            while ((m = rawUrlRe.exec(mdText)) !== null) {
+              upsertYtCandidate(list, { ytId: m[1], title: '', meta: '' });
+            }
+          }
+
+          return { items: list.slice(0, 6), channelId: channelId };
+        }
+
+        async function fetchFromYoutubeRss(channelId) {
+          if (!channelId || !/^UC[a-zA-Z0-9_-]{22}$/.test(channelId)) return [];
+          const rssUrl = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + encodeURIComponent(channelId);
+          const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+          const raw = await fetchTextTimeout(apiUrl, 10000);
+          if (!raw) return [];
+          try {
+            const json = JSON.parse(raw);
+            if (!json || json.status !== 'ok' || !Array.isArray(json.items)) return [];
+            const out = [];
+            for (let i = 0; i < json.items.length; i++) {
+              const row = json.items[i];
+              const ytId = extractYoutubeId(row.link || row.guid || '');
+              if (!ytId) continue;
+              // Lewati Shorts agar kartu 16:9 rapi
+              if (/\/shorts\//i.test(String(row.link || ''))) continue;
+              upsertYtCandidate(out, {
+                ytId: ytId,
+                title: cleanYtTitle(row.title) || String(row.title || '').trim(),
+                meta: formatYtDate(row.pubDate)
+              });
+              if (out.length >= 4) break;
+            }
+            return out;
+          } catch (e) {
+            return [];
+          }
+        }
+
+        async function fetchNoembedTitle(ytId) {
+          const url = 'https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ytId);
+          const raw = await fetchTextTimeout(url, 8000);
+          if (!raw) return '';
+          try {
+            const json = JSON.parse(raw);
+            return json && json.title ? String(json.title).trim() : '';
+          } catch (e) {
+            return '';
+          }
+        }
+
+        async function finalizeCandidates(candidates) {
+          const ready = [];
+          const pool = (candidates || []).slice(0, 5);
+          for (let i = 0; i < pool.length && ready.length < LIMIT; i++) {
+            const item = Object.assign({}, pool[i]);
+            if (!item.ytId) continue;
+
+            if (!item.title || item.title.length < 8) {
+              const fetchedTitle = await fetchNoembedTitle(item.ytId);
+              if (fetchedTitle) item.title = fetchedTitle;
+            }
+            if (!item.title) continue;
+
+            const thumbOk = await canLoadImage('https://i.ytimg.com/vi/' + item.ytId + '/hqdefault.jpg', 6500);
+            if (!thumbOk) continue;
+
+            if (!item.meta) item.meta = 'Kementerian Ketenagakerjaan RI';
+            ready.push(item);
+          }
+          return ready;
+        }
+
+        try {
+          let savedCid = '';
+          try { savedCid = localStorage.getItem(YT_CID_KEY) || ''; } catch (e) {}
+
+          // 1. Jika Channel ID @KemnakerRI sudah tersimpan, coba feed RSS resmi dulu (paling cepat & akurat)
+          if (savedCid) {
+            const rssItems = await fetchFromYoutubeRss(savedCid);
+            const verifiedRss = await finalizeCandidates(rssItems);
+            if (verifiedRss.length >= LIMIT) {
+              renderYoutubeCards(verifiedRss);
+              try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: verifiedRss })); } catch (e) {}
+              hideYtLoading();
+              return;
+            }
+          }
+
+          // 2. Ambil langsung dari halaman /videos kanal resmi @KemnakerRI (diurutkan terbaru)
+          const sources = [
+            'https://www.youtube.com/@KemnakerRI/videos',
+            'https://www.youtube.com/@KemnakerRI/streams'
+          ];
+
+          const merged = [];
+          let discoveredCid = savedCid;
+
+          for (let s = 0; s < sources.length; s++) {
+            if (s > 0) await delay(350);
+            setYtLoading(s === 0 ? 'Menyinkronkan video terbaru @KemnakerRI…' : 'Melengkapi daftar video terbaru @KemnakerRI…');
+            const md = await fetchTextTimeout('https://r.jina.ai/' + sources[s], 14000);
+            const parsed = parseYoutubeMarkdown(md);
+            if (parsed.channelId && !discoveredCid) {
+              discoveredCid = parsed.channelId;
+              try { localStorage.setItem(YT_CID_KEY, discoveredCid); } catch (e) {}
+            }
+            parsed.items.forEach(function (it) { upsertYtCandidate(merged, it); });
+            if (merged.length >= LIMIT) break;
+          }
+
+          // 3. Jika Channel ID baru ditemukan, perkaya urutan & tanggal terbit dari RSS resmi YouTube
+          if (discoveredCid && discoveredCid !== savedCid) {
+            const rssFresh = await fetchFromYoutubeRss(discoveredCid);
+            if (rssFresh.length >= LIMIT) {
+              const verifiedFreshRss = await finalizeCandidates(rssFresh);
+              if (verifiedFreshRss.length >= LIMIT) {
+                renderYoutubeCards(verifiedFreshRss);
+                try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: verifiedFreshRss })); } catch (e) {}
+                hideYtLoading();
+                return;
+              }
+            }
+          }
+
+          if (merged.length) {
+            const verifiedLive = await finalizeCandidates(merged);
+            if (verifiedLive.length >= LIMIT) {
+              renderYoutubeCards(verifiedLive);
+              try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: verifiedLive })); } catch (e) {}
+            }
+          }
+        } catch (err) {
+          // Biarkan 2 video bawaan resmi Kemnaker tetap tampil bila sinkronisasi terkendala jaringan
+        } finally {
+          hideYtLoading();
+        }
+      }
+
+      syncLiveKemnakerYoutube();
 
   /* Ambil 3 artikel live dari widget resmi GPR Komdigi -> tampilkan ke kartu rapi */
       function initLiveGprBridge() {
