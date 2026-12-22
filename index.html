@@ -6161,7 +6161,7 @@
       const SPREADSHEET_CONFIG = {
         id: '151kAj6QHpMG-IzAkyOEdLzMe6DcsgrZn9-i5k9px3u0',
         // Tempel URL Web App Google Apps Script (berakhiran /exec) agar kiriman survei SKM langsung tersimpan ke tab "skm"
-        skmWebhookUrl: 'https://script.google.com/macros/s/AKfycbyYjkU2k1doF5voAXDymeWpt-cwlDtIrmMAsKKoqDGn5ywj8G0Qy8s9wB1I8cMYdoyHew/exec',
+        skmWebhookUrl: '',
         sheets: {
           statistik: 'statistik',
           infografis: 'infografis',
@@ -7987,10 +7987,13 @@
 
         const numScore = Number(String(summary.indeks_ikm != null ? summary.indeks_ikm : '').replace(',', '.'));
         const hasValidScore = !isNaN(numScore);
-        const mutuText = String(summary.mutu_pelayanan || '').trim() || (hasValidScore ? computeMutuFromScore(numScore) : 'A (SANGAT BAIK)');
+        const rawMutu = String(summary.mutu_pelayanan || '').trim();
+        const safeMutu = (!rawMutu || /#ERROR!|#REF!|#VALUE!|#NAME\?/i.test(rawMutu))
+          ? (hasValidScore ? computeMutuFromScore(numScore) : 'BELUM ADA DATA')
+          : rawMutu;
 
         if (mutuEl) {
-          mutuEl.textContent = /^mutu\s+pelayanan/i.test(mutuText) ? mutuText : ('MUTU PELAYANAN: ' + mutuText);
+          mutuEl.textContent = /^mutu\s+pelayanan/i.test(safeMutu) ? safeMutu : ('MUTU PELAYANAN: ' + safeMutu);
         }
         if (scoreEl && hasValidScore) {
           scoreEl.textContent = formatIkmScoreId(numScore);
@@ -7999,11 +8002,12 @@
           const respNum = Number(String(summary.total_responden).replace(/[^\d.-]/g, ''));
           respEl.textContent = !isNaN(respNum) ? respNum.toLocaleString('id-ID') : String(summary.total_responden);
         }
-        if (periodeEl && summary.periode) {
+        if (periodeEl && summary.periode && !/#ERROR!/i.test(String(summary.periode))) {
           periodeEl.textContent = String(summary.periode);
         }
-        if (updatedEl && summary.terakhir_diperbarui) {
-          updatedEl.textContent = String(summary.terakhir_diperbarui);
+        if (updatedEl && summary.terakhir_diperbarui !== undefined) {
+          const updStr = String(summary.terakhir_diperbarui || '-').trim();
+          updatedEl.textContent = /#ERROR!/i.test(updStr) ? '-' : (updStr || '-');
         }
       }
 
@@ -8011,7 +8015,25 @@
         const sheetName = (SPREADSHEET_CONFIG.sheets && SPREADSHEET_CONFIG.sheets.skm) || 'skm';
         const webhookUrl = String(SPREADSHEET_CONFIG.skmWebhookUrl || '').trim();
 
-        // 1. Coba baca langsung blok Ringkasan (Baris 1 - 8, Kolom A - C) di tab "skm" via gviz
+        // 1. PRIORITAS UTAMA: Baca langsung dari Web App Apps Script (real-time tanpa delay cache Google Sheets)
+        if (webhookUrl && /^https?:\/\//i.test(webhookUrl)) {
+          try {
+            const sep = webhookUrl.indexOf('?') === -1 ? '?' : '&';
+            const res = await fetch(webhookUrl + sep + 'action=summary&_=' + Date.now(), {
+              method: 'GET',
+              redirect: 'follow',
+              credentials: 'omit',
+              cache: 'no-store'
+            });
+            if (res.ok) {
+              const text = await res.text();
+              const json = JSON.parse(text);
+              if (json && json.ok && json.summary) return json.summary;
+            }
+          } catch (err) {}
+        }
+
+        // 2. Fallback: baca blok Ringkasan (Baris 1 - 8, Kolom A - C) di tab "skm" via gviz
         if (SPREADSHEET_CONFIG.id) {
           const gvizUrl =
             'https://docs.google.com/spreadsheets/d/' +
@@ -8064,17 +8086,6 @@
           } catch (err) {}
         }
 
-        // 2. Fallback: baca dari endpoint doGet Apps Script Web App jika gviz belum tersedia
-        if (webhookUrl && /^https?:\/\//i.test(webhookUrl)) {
-          try {
-            const res = await fetch(webhookUrl + (webhookUrl.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now());
-            if (res.ok) {
-              const json = await res.json();
-              if (json && json.ok && json.summary) return json.summary;
-            }
-          } catch (err) {}
-        }
-
         return null;
       }
 
@@ -8089,21 +8100,21 @@
         return summary;
       }
 
-      function switchSkmTab(tabName) {
+      function switchSkmTab(tabName, skipSync) {
         document.querySelectorAll('[data-skm-tab]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-skm-tab') === tabName);
         });
         document.querySelectorAll('[data-skm-pane]').forEach(function (pane) {
           pane.classList.toggle('is-active', pane.getAttribute('data-skm-pane') === tabName);
         });
-        if (tabName === 'ikm') {
+        if (tabName === 'ikm' && !skipSync) {
           syncSkmSummary();
         }
       }
 
       document.querySelectorAll('[data-skm-tab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          switchSkmTab(btn.getAttribute('data-skm-tab'));
+          switchSkmTab(btn.getAttribute('data-skm-tab'), false);
         });
       });
 
@@ -8130,8 +8141,78 @@
             alert('Mohon lengkapi seluruh data identitas (Nama, Jenis Kelamin, Email valid, Pendidikan, dan Pekerjaan) terlebih dahulu.');
             return;
           }
-          switchSkmTab('kuesioner');
+          switchSkmTab('kuesioner', true);
         });
+      }
+
+      async function submitSkmPayloadToAppsScript(webhookUrl, payload) {
+        let lastErr = null;
+
+        // Metode 1: POST JSON (credentials: 'omit' agar bebas konflik multi-akun Google di browser)
+        try {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            credentials: 'omit',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const rawText = await res.text();
+          let json = null;
+          try { json = JSON.parse(rawText); } catch (e) {}
+
+          if (json && json.ok === true) {
+            return json;
+          }
+          if (json && json.ok === false) {
+            throw new Error(json.error || 'Apps Script menolak data survei.');
+          }
+          lastErr = new Error('Respons POST bukan JSON valid (HTTP ' + res.status + ').');
+        } catch (err) {
+          lastErr = err;
+        }
+
+        // Metode 2: Fallback GET (?action=submit&...) — 100% stabil melewati redirect 302 Google Apps Script
+        try {
+          const params = new URLSearchParams({
+            action: 'submit',
+            nama: payload.nama,
+            jenis_kelamin: payload.jenis_kelamin,
+            email: payload.email,
+            pendidikan: payload.pendidikan,
+            pekerjaan: payload.pekerjaan,
+            q1: payload.q1,
+            q2: payload.q2,
+            q3: payload.q3,
+            q4: payload.q4,
+            q5: payload.q5,
+            saran: String(payload.saran || '').slice(0, 800),
+            _: String(Date.now())
+          });
+          const sep = webhookUrl.indexOf('?') === -1 ? '?' : '&';
+          const resGet = await fetch(webhookUrl + sep + params.toString(), {
+            method: 'GET',
+            redirect: 'follow',
+            credentials: 'omit',
+            cache: 'no-store'
+          });
+          const rawGetText = await resGet.text();
+          let jsonGet = null;
+          try { jsonGet = JSON.parse(rawGetText); } catch (e) {}
+
+          if (jsonGet && jsonGet.ok === true && jsonGet.saved === true) {
+            return jsonGet;
+          }
+          if (jsonGet && jsonGet.ok === false) {
+            throw new Error(jsonGet.error || 'Apps Script gagal menyimpan survei.');
+          }
+          if (jsonGet && jsonGet.ok === true && !jsonGet.saved) {
+            throw new Error('Deployment Apps Script masih memakai versi lama. Silakan klik Kelola Deployment -> Edit -> pilih Versi Baru -> Terapkan.');
+          }
+          throw lastErr || new Error('Server Apps Script tidak mengembalikan konfirmasi penyimpanan.');
+        } catch (err2) {
+          throw err2 || lastErr || new Error('Gagal terhubung ke Google Apps Script.');
+        }
       }
 
       if (skmForm) {
@@ -8170,7 +8251,7 @@
           if (!nama || !gender || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !pendidikan || !pekerjaan) {
             skmAlert.classList.add('alert-box--error');
             skmAlert.textContent = 'Mohon lengkapi seluruh data identitas Anda pada Tab 1 terlebih dahulu.';
-            switchSkmTab('identitas');
+            switchSkmTab('identitas', true);
             return;
           }
 
@@ -8183,7 +8264,7 @@
           const webhookUrl = String(SPREADSHEET_CONFIG.skmWebhookUrl || '').trim();
           if (!webhookUrl || !/^https?:\/\//i.test(webhookUrl)) {
             skmAlert.classList.add('alert-box--error');
-            skmAlert.innerHTML = 'URL Web App Google Apps Script belum dipasang di <strong>SPREADSHEET_CONFIG.skmWebhookUrl</strong>. Silakan deploy script SKM terlebih dahulu agar data tersimpan ke tab <strong>skm</strong>.';
+            skmAlert.innerHTML = 'URL Web App Google Apps Script belum dipasang di <strong>SPREADSHEET_CONFIG.skmWebhookUrl</strong>. Silakan tempel URL berakhiran <strong>/exec</strong> terlebih dahulu.';
             return;
           }
 
@@ -8210,55 +8291,27 @@
           skmAlert.textContent = 'Sedang menyimpan penilaian survei Anda ke Spreadsheet SKM…';
 
           try {
-            let savedSummary = null;
-            let delivered = false;
+            const result = await submitSkmPayloadToAppsScript(webhookUrl, payload);
+            const savedSummary = result && result.summary ? result.summary : null;
 
-            try {
-              const res = await fetch(webhookUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-              });
-              if (res.ok) {
-                const json = await res.json();
-                if (json && json.ok) {
-                  delivered = true;
-                  if (json.summary) savedSummary = json.summary;
-                } else if (json && json.error) {
-                  throw new Error(json.error);
-                }
-              }
-            } catch (corsOrNetErr) {
-              // Fallback aman bila kebijakan CORS browser memblokir pembacaan respons redirect Apps Script
-              await fetch(webhookUrl, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-              });
-              delivered = true;
+            if (savedSummary) {
+              applySkmSummaryToDOM(savedSummary);
             }
+            skmForm.reset();
+            if (skmProgressCount) skmProgressCount.textContent = '0';
 
-            if (delivered) {
-              if (savedSummary) {
-                applySkmSummaryToDOM(savedSummary);
+            skmAlert.className = 'alert-box is-show alert-box--success';
+            skmAlert.textContent = 'Terima kasih! Penilaian Survei Kepuasan Masyarakat Anda berhasil tersimpan di Spreadsheet SKM PPID Kemnaker.';
+
+            setTimeout(function () {
+              switchSkmTab('ikm', Boolean(savedSummary));
+              if (!savedSummary) {
+                syncSkmSummary();
               }
-              skmForm.reset();
-              if (skmProgressCount) skmProgressCount.textContent = '0';
-
-              skmAlert.className = 'alert-box is-show alert-box--success';
-              skmAlert.textContent = 'Terima kasih! Penilaian Survei Kepuasan Masyarakat Anda berhasil tersimpan di Spreadsheet SKM PPID Kemnaker.';
-
-              setTimeout(function () {
-                switchSkmTab('ikm');
-                if (!savedSummary) {
-                  setTimeout(syncSkmSummary, 1400);
-                }
-              }, 900);
-            }
+            }, 850);
           } catch (err) {
             skmAlert.className = 'alert-box is-show alert-box--error';
-            skmAlert.textContent = 'Gagal mengirim survei ke Spreadsheet. Mohon periksa koneksi internet Anda lalu coba kembali.';
+            skmAlert.textContent = 'Gagal menyimpan ke Spreadsheet: ' + (err && err.message ? err.message : 'Periksa URL /exec & pengaturan akses Apps Script.');
           } finally {
             if (skmSubmitBtn) {
               skmSubmitBtn.disabled = false;
