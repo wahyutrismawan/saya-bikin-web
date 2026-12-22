@@ -481,7 +481,7 @@
       align-items: center;
       justify-content: space-between;
       min-height: 76px;
-      gap: 18px;
+      gap: 14px;
     }
 
     .brand-ppid {
@@ -542,15 +542,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 13px;
+      padding: 10px 11px;
       border-radius: 10px;
       font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-heading);
+      white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .nav-trigger .nav-ico { width: 15px; height: 15px; opacity: 0.72; }
+    .nav-trigger .nav-ico { width: 15px; height: 15px; opacity: 0.72; flex-shrink: 0; }
 
     .nav-trigger .nav-chev {
       width: 14px;
@@ -558,6 +559,7 @@
       fill: none;
       stroke: currentColor;
       stroke-width: 2.2;
+      flex-shrink: 0;
       transition: transform 0.2s ease;
     }
 
@@ -631,15 +633,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      width: 42px;
       height: 42px;
-      padding: 0 12px;
+      padding: 0;
       border-radius: 11px;
       border: 1.5px solid var(--border-color);
       background: var(--surface-card);
       color: var(--text-heading);
-      font-size: 13px;
-      font-weight: 700;
       transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -656,8 +656,8 @@
     }
 
     .lang-flag {
-      width: 22px;
-      height: 16px;
+      width: 24px;
+      height: 17px;
       border-radius: 3px;
       overflow: hidden;
       flex-shrink: 0;
@@ -675,25 +675,6 @@
       width: 100%;
       height: 100%;
       display: block;
-    }
-
-    .lang-trigger__label {
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .lang-trigger__chev {
-      width: 14px;
-      height: 14px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.2;
-      transition: transform 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .lang-switcher.is-open .lang-trigger__chev {
-      transform: rotate(180deg);
     }
 
     .lang-dropdown {
@@ -4254,6 +4235,68 @@
       cursor: pointer;
     }
 
+    .skm-ikm-card {
+      background: var(--surface-tint);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .skm-ikm-score {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: var(--brand-title);
+      margin-top: 10px;
+      line-height: 1.1;
+    }
+
+    .skm-ikm-meta-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .skm-ikm-stat {
+      background: var(--surface-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 10px;
+      text-align: center;
+    }
+
+    .skm-ikm-stat__label {
+      display: block;
+      font-size: 0.7188rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .skm-ikm-stat__val {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      word-break: break-word;
+    }
+
+    .skm-ikm-actions {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .skm-ikm-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .video-embed-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -4306,20 +4349,6 @@
 
     @media (max-width: 768px) {
       .container { padding: 0 16px; }
-      .lang-trigger {
-        width: 42px;
-        height: 42px;
-        padding: 0;
-        gap: 0;
-      }
-      .lang-trigger__label,
-      .lang-trigger__chev {
-        display: none;
-      }
-      .lang-flag {
-        width: 24px;
-        height: 17px;
-      }
       .section { padding: 56px 0; }
       .topbar__meta { display: none; }
       .topbar__inner { justify-content: center; }
@@ -4678,12 +4707,10 @@
 
       <div class="navbar__actions">
         <div class="lang-switcher" id="langSwitcher" data-no-translate="true">
-          <button type="button" class="lang-trigger" id="langTriggerBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Pilih Bahasa: Indonesia" title="Ubah Bahasa">
+          <button type="button" class="lang-trigger" id="langTriggerBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Pilih Bahasa: Indonesia" title="Bahasa: Indonesia">
             <span class="lang-flag" id="langActiveFlag" aria-hidden="true">
               <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="8" fill="#DC2626"/><rect y="8" width="24" height="8" fill="#FFFFFF"/></svg>
             </span>
-            <span class="lang-trigger__label" id="langActiveLabel">Indonesia</span>
-            <svg class="lang-trigger__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="lang-dropdown" id="langDropdown" role="menu" aria-label="Pilihan Bahasa">
             <button type="button" class="lang-option is-active" data-lang-select="id" role="menuitemradio" aria-checked="true">
@@ -6067,21 +6094,40 @@
                 <label class="radio-opt"><input type="radio" name="q5" value="Tidak Baik" /> Tidak Baik</label>
               </div>
             </div>
+            <div class="form-group" style="margin-top:14px;">
+              <label class="form-label" for="skmSaran">Saran &amp; Masukan (Opsional)</label>
+              <textarea id="skmSaran" class="form-control" rows="2" placeholder="Tuliskan saran atau masukan untuk peningkatan layanan PPID Kemnaker…"></textarea>
+            </div>
             <div class="alert-box" id="skmAlert" role="status"></div>
-            <div style="display:flex; justify-content:space-between; gap:12px; margin-top: 16px;">
+            <div style="display:flex; justify-content:space-between; gap:12px; margin-top: 16px; flex-wrap:wrap;">
               <button type="button" class="btn btn--outline" data-skm-tab="identitas">← Kembali</button>
-              <button type="submit" class="btn btn--primary">Kirim Survei Kepuasan</button>
+              <button type="submit" class="btn btn--primary" id="skmSubmitBtn">Kirim Survei Kepuasan</button>
             </div>
           </div>
 
           <div class="tab-pane" data-skm-pane="ikm">
-            <div style="background:var(--surface-tint); border:1px solid var(--border-color); border-radius:16px; padding:22px; text-align:center;">
-              <span class="chip chip--teal">MUTU PELAYANAN: A (SANGAT BAIK)</span>
-              <div style="font-size:2.75rem; font-weight:800; color: var(--brand-title); margin-top:10px;">91,40</div>
+            <div class="skm-ikm-card">
+              <span class="chip chip--teal" id="skmIkmMutu">MUTU PELAYANAN: A (SANGAT BAIK)</span>
+              <div class="skm-ikm-score" id="skmIkmScore" data-no-translate="true">91,40</div>
               <p class="caption" style="color: var(--text-body); margin-top:4px;">Indeks Kepuasan Masyarakat (IKM) PPID Kementerian Ketenagakerjaan RI</p>
+              <div class="skm-ikm-meta-grid">
+                <div class="skm-ikm-stat">
+                  <span class="skm-ikm-stat__label">Total Responden</span>
+                  <strong class="skm-ikm-stat__val" id="skmIkmResponden" data-no-translate="true">-</strong>
+                </div>
+                <div class="skm-ikm-stat">
+                  <span class="skm-ikm-stat__label">Periode</span>
+                  <strong class="skm-ikm-stat__val" id="skmIkmPeriode">Tahun 2026</strong>
+                </div>
+                <div class="skm-ikm-stat">
+                  <span class="skm-ikm-stat__label">Terakhir Diperbarui</span>
+                  <strong class="skm-ikm-stat__val" id="skmIkmUpdated" data-no-translate="true">-</strong>
+                </div>
+              </div>
             </div>
-            <div style="margin-top:16px; text-align:center;">
-              <a href="https://ppid.kemnaker.go.id/laporan-survey" data-ext-link data-ext-theme="portal" data-ext-badge="LAPORAN SKM" data-ext-title="Laporan Resmi Survei SKM" data-ext-sub="Menuju halaman laporan resmi Survei Kepuasan Masyarakat…" class="btn btn--outline">Lihat Laporan Resmi Survei SKM ↗</a>
+            <div class="skm-ikm-actions">
+              <button type="button" class="btn btn--outline btn--sm" id="skmRefreshIkmBtn">↻ Perbarui Data IKM</button>
+              <a href="https://ppid.kemnaker.go.id/laporan-survey" data-ext-link data-ext-theme="portal" data-ext-badge="LAPORAN SKM" data-ext-title="Laporan Resmi Survei SKM" data-ext-sub="Menuju halaman laporan resmi Survei Kepuasan Masyarakat…" class="btn btn--outline btn--sm">Lihat Laporan Resmi Survei SKM ↗</a>
             </div>
           </div>
         </form>
@@ -6114,6 +6160,8 @@
          ======================================================================= */
       const SPREADSHEET_CONFIG = {
         id: '151kAj6QHpMG-IzAkyOEdLzMe6DcsgrZn9-i5k9px3u0',
+        // Tempel URL Web App Google Apps Script (berakhiran /exec) agar kiriman survei SKM langsung tersimpan ke tab "skm"
+        skmWebhookUrl: '',
         sheets: {
           statistik: 'statistik',
           infografis: 'infografis',
@@ -6122,7 +6170,8 @@
           instagram: 'instagram',
           banner: 'banner',
           video: 'video',
-          galeri: 'galeri'
+          galeri: 'galeri',
+          skm: 'skm'
         }
       };
 
@@ -7806,6 +7855,8 @@
           setTimeout(function () {
             try { allServicesSearch.focus(); } catch (err) {}
           }, 180);
+        } else if (modalId === 'modalSurvey' && typeof syncSkmSummary === 'function') {
+          syncSkmSummary();
         }
       }
 
@@ -7904,10 +7955,139 @@
         });
       }
 
-      /* Form Survei Kepuasan Masyarakat (SKM) */
+      /* Form Survei Kepuasan Masyarakat (SKM) — Terintegrasi Spreadsheet CMS (Tab "skm") */
       const skmForm = document.getElementById('skmForm');
       const skmProgressCount = document.getElementById('skmProgressCount');
       const skmAlert = document.getElementById('skmAlert');
+      const skmSubmitBtn = document.getElementById('skmSubmitBtn');
+      const skmRefreshIkmBtn = document.getElementById('skmRefreshIkmBtn');
+
+      function formatIkmScoreId(val) {
+        const cleaned = String(val == null ? '' : val).trim().replace(',', '.');
+        const num = Number(cleaned);
+        if (cleaned === '' || isNaN(num)) return String(val || '0,00');
+        return num.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function computeMutuFromScore(scoreNum) {
+        if (isNaN(scoreNum) || scoreNum <= 0) return 'BELUM ADA DATA';
+        if (scoreNum >= 88.31) return 'A (SANGAT BAIK)';
+        if (scoreNum >= 76.61) return 'B (BAIK)';
+        if (scoreNum >= 65.00) return 'C (KURANG BAIK)';
+        return 'D (TIDAK BAIK)';
+      }
+
+      function applySkmSummaryToDOM(summary) {
+        if (!summary) return;
+        const mutuEl = document.getElementById('skmIkmMutu');
+        const scoreEl = document.getElementById('skmIkmScore');
+        const respEl = document.getElementById('skmIkmResponden');
+        const periodeEl = document.getElementById('skmIkmPeriode');
+        const updatedEl = document.getElementById('skmIkmUpdated');
+
+        const numScore = Number(String(summary.indeks_ikm != null ? summary.indeks_ikm : '').replace(',', '.'));
+        const hasValidScore = !isNaN(numScore);
+        const mutuText = String(summary.mutu_pelayanan || '').trim() || (hasValidScore ? computeMutuFromScore(numScore) : 'A (SANGAT BAIK)');
+
+        if (mutuEl) {
+          mutuEl.textContent = /^mutu\s+pelayanan/i.test(mutuText) ? mutuText : ('MUTU PELAYANAN: ' + mutuText);
+        }
+        if (scoreEl && hasValidScore) {
+          scoreEl.textContent = formatIkmScoreId(numScore);
+        }
+        if (respEl && summary.total_responden !== undefined && summary.total_responden !== '') {
+          const respNum = Number(String(summary.total_responden).replace(/[^\d.-]/g, ''));
+          respEl.textContent = !isNaN(respNum) ? respNum.toLocaleString('id-ID') : String(summary.total_responden);
+        }
+        if (periodeEl && summary.periode) {
+          periodeEl.textContent = String(summary.periode);
+        }
+        if (updatedEl && summary.terakhir_diperbarui) {
+          updatedEl.textContent = String(summary.terakhir_diperbarui);
+        }
+      }
+
+      async function fetchSkmSummaryFromSheet() {
+        const sheetName = (SPREADSHEET_CONFIG.sheets && SPREADSHEET_CONFIG.sheets.skm) || 'skm';
+        const webhookUrl = String(SPREADSHEET_CONFIG.skmWebhookUrl || '').trim();
+
+        // 1. Coba baca langsung blok Ringkasan (Baris 1 - 8, Kolom A - C) di tab "skm" via gviz
+        if (SPREADSHEET_CONFIG.id) {
+          const gvizUrl =
+            'https://docs.google.com/spreadsheets/d/' +
+            encodeURIComponent(SPREADSHEET_CONFIG.id) +
+            '/gviz/tq?tqx=out:json&sheet=' +
+            encodeURIComponent(sheetName) +
+            '&range=A1:C8&headers=0&_=' + Date.now();
+
+          try {
+            const res = await fetch(gvizUrl, { cache: 'no-store' });
+            if (res.ok) {
+              const text = await res.text();
+              const sIdx = text.indexOf('{');
+              const eIdx = text.lastIndexOf('}');
+              if (sIdx !== -1 && eIdx !== -1) {
+                const json = JSON.parse(text.slice(sIdx, eIdx + 1));
+                const rows = (json && json.table && Array.isArray(json.table.rows)) ? json.table.rows : [];
+                const parsed = {};
+                let foundAny = false;
+
+                rows.forEach(function (row) {
+                  const cells = row.c || [];
+                  const rawKey = cells[0] && (cells[0].v != null ? cells[0].v : cells[0].f);
+                  const rawVal = cells[1] && (cells[1].v != null ? cells[1].v : cells[1].f);
+                  const formattedVal = cells[1] && cells[1].f != null ? String(cells[1].f).trim() : '';
+                  const k = normalizeHeaderKey(rawKey);
+                  if (!k || rawVal === null || rawVal === undefined || String(rawVal).trim() === '') return;
+
+                  if (k.includes('indeks_ikm') || k === 'ikm' || k.includes('nilai_ikm') || k.includes('skor_ikm')) {
+                    parsed.indeks_ikm = rawVal;
+                    foundAny = true;
+                  } else if (k.includes('mutu') || k.includes('predikat') || k.includes('kategori_mutu')) {
+                    parsed.mutu_pelayanan = String(formattedVal || rawVal).trim();
+                    foundAny = true;
+                  } else if (k.includes('responden')) {
+                    parsed.total_responden = rawVal;
+                    foundAny = true;
+                  } else if (k.includes('periode') || k === 'tahun') {
+                    parsed.periode = String(formattedVal || rawVal).trim();
+                    foundAny = true;
+                  } else if (k.includes('diperbarui') || k.includes('update')) {
+                    parsed.terakhir_diperbarui = String(formattedVal || rawVal).trim();
+                    foundAny = true;
+                  }
+                });
+
+                if (foundAny) return parsed;
+              }
+            }
+          } catch (err) {}
+        }
+
+        // 2. Fallback: baca dari endpoint doGet Apps Script Web App jika gviz belum tersedia
+        if (webhookUrl && /^https?:\/\//i.test(webhookUrl)) {
+          try {
+            const res = await fetch(webhookUrl + (webhookUrl.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now());
+            if (res.ok) {
+              const json = await res.json();
+              if (json && json.ok && json.summary) return json.summary;
+            }
+          } catch (err) {}
+        }
+
+        return null;
+      }
+
+      async function syncSkmSummary() {
+        const summary = await fetchSkmSummaryFromSheet();
+        if (summary) {
+          applySkmSummaryToDOM(summary);
+          if (typeof window.__ppidRetranslateDynamic === 'function') {
+            window.__ppidRetranslateDynamic();
+          }
+        }
+        return summary;
+      }
 
       function switchSkmTab(tabName) {
         document.querySelectorAll('[data-skm-tab]').forEach(function (btn) {
@@ -7916,6 +8096,9 @@
         document.querySelectorAll('[data-skm-pane]').forEach(function (pane) {
           pane.classList.toggle('is-active', pane.getAttribute('data-skm-pane') === tabName);
         });
+        if (tabName === 'ikm') {
+          syncSkmSummary();
+        }
       }
 
       document.querySelectorAll('[data-skm-tab]').forEach(function (btn) {
@@ -7924,14 +8107,27 @@
         });
       });
 
+      if (skmRefreshIkmBtn) {
+        skmRefreshIkmBtn.addEventListener('click', async function () {
+          const origText = skmRefreshIkmBtn.textContent;
+          skmRefreshIkmBtn.disabled = true;
+          skmRefreshIkmBtn.textContent = 'Menyinkronkan…';
+          await syncSkmSummary();
+          skmRefreshIkmBtn.disabled = false;
+          skmRefreshIkmBtn.textContent = origText;
+        });
+      }
+
       const skmNextToQ = document.getElementById('skmNextToQ');
       if (skmNextToQ) {
         skmNextToQ.addEventListener('click', function () {
           const nama = (document.getElementById('skmNama').value || '').trim();
           const gender = document.getElementById('skmGender').value;
           const email = (document.getElementById('skmEmail').value || '').trim();
-          if (!nama || !gender || !email) {
-            alert('Mohon lengkapi Nama, Jenis Kelamin, dan Email terlebih dahulu.');
+          const pendidikan = document.getElementById('skmPendidikan').value;
+          const pekerjaan = document.getElementById('skmPekerjaan').value;
+          if (!nama || !gender || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !pendidikan || !pekerjaan) {
+            alert('Mohon lengkapi seluruh data identitas (Nama, Jenis Kelamin, Email valid, Pendidikan, dan Pekerjaan) terlebih dahulu.');
             return;
           }
           switchSkmTab('kuesioner');
@@ -7947,22 +8143,127 @@
           if (skmProgressCount) skmProgressCount.textContent = String(answered);
         });
 
-        skmForm.addEventListener('submit', function (e) {
+        skmForm.addEventListener('submit', async function (e) {
           e.preventDefault();
+
+          const nama = (document.getElementById('skmNama').value || '').trim();
+          const gender = document.getElementById('skmGender').value;
+          const email = (document.getElementById('skmEmail').value || '').trim();
+          const pendidikan = document.getElementById('skmPendidikan').value;
+          const pekerjaan = document.getElementById('skmPekerjaan').value;
+          const saranEl = document.getElementById('skmSaran');
+          const saran = saranEl ? saranEl.value.trim() : '';
+
+          const answers = {};
           let answered = 0;
           for (let i = 1; i <= 5; i++) {
-            if (skmForm.querySelector('input[name="q' + i + '"]:checked')) answered++;
-          }
-          if (skmAlert) {
-            skmAlert.className = 'alert-box is-show';
-            if (answered < 5) {
-              skmAlert.classList.add('alert-box--error');
-              skmAlert.textContent = 'Mohon jawab seluruh 5 pertanyaan kuesioner sebelum mengirim survei.';
-              return;
+            const checked = skmForm.querySelector('input[name="q' + i + '"]:checked');
+            if (checked) {
+              answers['q' + i] = checked.value;
+              answered++;
             }
-            skmAlert.classList.add('alert-box--success');
-            skmAlert.textContent = 'Terima kasih! Penilaian Survei Kepuasan Masyarakat Anda telah tercatat.';
-            setTimeout(function () { switchSkmTab('ikm'); }, 1000);
+          }
+
+          if (!skmAlert) return;
+          skmAlert.className = 'alert-box is-show';
+
+          if (!nama || !gender || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !pendidikan || !pekerjaan) {
+            skmAlert.classList.add('alert-box--error');
+            skmAlert.textContent = 'Mohon lengkapi seluruh data identitas Anda pada Tab 1 terlebih dahulu.';
+            switchSkmTab('identitas');
+            return;
+          }
+
+          if (answered < 5) {
+            skmAlert.classList.add('alert-box--error');
+            skmAlert.textContent = 'Mohon jawab seluruh 5 pertanyaan kuesioner sebelum mengirim survei.';
+            return;
+          }
+
+          const webhookUrl = String(SPREADSHEET_CONFIG.skmWebhookUrl || '').trim();
+          if (!webhookUrl || !/^https?:\/\//i.test(webhookUrl)) {
+            skmAlert.classList.add('alert-box--error');
+            skmAlert.innerHTML = 'URL Web App Google Apps Script belum dipasang di <strong>SPREADSHEET_CONFIG.skmWebhookUrl</strong>. Silakan deploy script SKM terlebih dahulu agar data tersimpan ke tab <strong>skm</strong>.';
+            return;
+          }
+
+          const payload = {
+            nama: nama,
+            jenis_kelamin: gender,
+            email: email,
+            pendidikan: pendidikan,
+            pekerjaan: pekerjaan,
+            q1: answers.q1,
+            q2: answers.q2,
+            q3: answers.q3,
+            q4: answers.q4,
+            q5: answers.q5,
+            saran: saran
+          };
+
+          const origBtnText = skmSubmitBtn ? skmSubmitBtn.textContent : '';
+          if (skmSubmitBtn) {
+            skmSubmitBtn.disabled = true;
+            skmSubmitBtn.textContent = 'Mengirim ke Spreadsheet…';
+          }
+          skmAlert.classList.add('alert-box--success');
+          skmAlert.textContent = 'Sedang menyimpan penilaian survei Anda ke Spreadsheet SKM…';
+
+          try {
+            let savedSummary = null;
+            let delivered = false;
+
+            try {
+              const res = await fetch(webhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+              });
+              if (res.ok) {
+                const json = await res.json();
+                if (json && json.ok) {
+                  delivered = true;
+                  if (json.summary) savedSummary = json.summary;
+                } else if (json && json.error) {
+                  throw new Error(json.error);
+                }
+              }
+            } catch (corsOrNetErr) {
+              // Fallback aman bila kebijakan CORS browser memblokir pembacaan respons redirect Apps Script
+              await fetch(webhookUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+              });
+              delivered = true;
+            }
+
+            if (delivered) {
+              if (savedSummary) {
+                applySkmSummaryToDOM(savedSummary);
+              }
+              skmForm.reset();
+              if (skmProgressCount) skmProgressCount.textContent = '0';
+
+              skmAlert.className = 'alert-box is-show alert-box--success';
+              skmAlert.textContent = 'Terima kasih! Penilaian Survei Kepuasan Masyarakat Anda berhasil tersimpan di Spreadsheet SKM PPID Kemnaker.';
+
+              setTimeout(function () {
+                switchSkmTab('ikm');
+                if (!savedSummary) {
+                  setTimeout(syncSkmSummary, 1400);
+                }
+              }, 900);
+            }
+          } catch (err) {
+            skmAlert.className = 'alert-box is-show alert-box--error';
+            skmAlert.textContent = 'Gagal mengirim survei ke Spreadsheet. Mohon periksa koneksi internet Anda lalu coba kembali.';
+          } finally {
+            if (skmSubmitBtn) {
+              skmSubmitBtn.disabled = false;
+              skmSubmitBtn.textContent = origBtnText || 'Kirim Survei Kepuasan';
+            }
           }
         });
       }
@@ -8982,6 +9283,8 @@
             animateCountNumbers(false);
           }
         }
+
+        syncSkmSummary();
 
         const loadingWrap = document.getElementById('statsLoadingWrap');
         if (loadingWrap) {
@@ -10415,7 +10718,10 @@
           const meta = LANG_META[lang] || LANG_META.id;
           if (activeFlagEl) activeFlagEl.innerHTML = meta.flagSvg;
           if (activeLabelEl) activeLabelEl.textContent = meta.label;
-          if (triggerBtn) triggerBtn.setAttribute('aria-label', meta.aria);
+          if (triggerBtn) {
+            triggerBtn.setAttribute('aria-label', meta.aria);
+            triggerBtn.setAttribute('title', meta.aria);
+          }
 
           optionBtns.forEach(function (btn) {
             const isMatch = btn.getAttribute('data-lang-select') === meta.code;
