@@ -621,6 +621,187 @@
       gap: 10px;
     }
 
+    /* Language Switcher Dropdown (4 Bahasa: ID, EN, ZH, AR) */
+    .lang-switcher {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-color);
+      background: var(--surface-card);
+      color: var(--text-heading);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .lang-trigger:hover,
+    .lang-switcher.is-open .lang-trigger {
+      background: var(--surface-tint);
+      border-color: var(--teal-primary);
+      color: var(--teal-primary);
+    }
+
+    html[data-theme="dark"] .lang-trigger:hover,
+    html[data-theme="dark"] .lang-switcher.is-open .lang-trigger {
+      color: #DCE9F7;
+    }
+
+    .lang-flag {
+      width: 22px;
+      height: 16px;
+      border-radius: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 1px rgba(15, 37, 64, 0.14);
+    }
+
+    html[data-theme="dark"] .lang-flag {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .lang-flag svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lang-trigger__label {
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .lang-trigger__chev {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher.is-open .lang-trigger__chev {
+      transform: rotate(180deg);
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 205px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 7px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      z-index: 950;
+    }
+
+    .lang-switcher.is-open .lang-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .lang-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-heading);
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-option:hover {
+      background: var(--surface-tint);
+      color: var(--teal-primary);
+    }
+
+    html[data-theme="dark"] .lang-option:hover {
+      color: #DCE9F7;
+    }
+
+    .lang-option.is-active {
+      background: var(--surface-tint);
+      color: var(--brand-title);
+      font-weight: 800;
+    }
+
+    .lang-option__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-option__sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .lang-option__check {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal-primary);
+      opacity: 0;
+    }
+
+    html[data-theme="dark"] .lang-option__check {
+      color: var(--yellow-accent);
+    }
+
+    .lang-option.is-active .lang-option__check {
+      opacity: 1;
+    }
+
+    .lang-switcher.is-translating .lang-trigger {
+      opacity: 0.72;
+    }
+
+    /* Pengaturan teks ramah Arab saat mode Bahasa Arab aktif */
+    html.is-lang-ar .h1-hero,
+    html.is-lang-ar .h2-section,
+    html.is-lang-ar .h3-card,
+    html.is-lang-ar .body-lead,
+    html.is-lang-ar .highlight-card__title,
+    html.is-lang-ar .highlight-card__quote,
+    html.is-lang-ar .news-card__title,
+    html.is-lang-ar .yt-card__title,
+    html.is-lang-ar .gpr-item__title,
+    html.is-lang-ar .quote-text,
+    html.is-lang-ar .media-card__caption,
+    html.is-lang-ar .other-service-card__desc,
+    html.is-lang-ar .footer__desc,
+    html.is-lang-ar .footer-app-promo__title,
+    html.is-lang-ar .footer-app-promo__sub,
+    html.is-lang-ar .q-card__title {
+      unicode-bidi: plaintext;
+    }
+
     .mobile-toggle {
       display: none;
       width: 42px;
@@ -4125,6 +4306,20 @@
 
     @media (max-width: 768px) {
       .container { padding: 0 16px; }
+      .lang-trigger {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        gap: 0;
+      }
+      .lang-trigger__label,
+      .lang-trigger__chev {
+        display: none;
+      }
+      .lang-flag {
+        width: 24px;
+        height: 17px;
+      }
       .section { padding: 56px 0; }
       .topbar__meta { display: none; }
       .topbar__inner { justify-content: center; }
@@ -4482,6 +4677,71 @@
       </nav>
 
       <div class="navbar__actions">
+        <div class="lang-switcher" id="langSwitcher" data-no-translate="true">
+          <button type="button" class="lang-trigger" id="langTriggerBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Pilih Bahasa: Indonesia" title="Ubah Bahasa">
+            <span class="lang-flag" id="langActiveFlag" aria-hidden="true">
+              <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="8" fill="#DC2626"/><rect y="8" width="24" height="8" fill="#FFFFFF"/></svg>
+            </span>
+            <span class="lang-trigger__label" id="langActiveLabel">Indonesia</span>
+            <svg class="lang-trigger__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-dropdown" id="langDropdown" role="menu" aria-label="Pilihan Bahasa">
+            <button type="button" class="lang-option is-active" data-lang-select="id" role="menuitemradio" aria-checked="true">
+              <span class="lang-option__left">
+                <span class="lang-flag" aria-hidden="true">
+                  <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="8" fill="#DC2626"/><rect y="8" width="24" height="8" fill="#FFFFFF"/></svg>
+                </span>
+                <span><span>Indonesia</span><span class="lang-option__sub">Bahasa Utama</span></span>
+              </span>
+              <span class="lang-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="lang-option" data-lang-select="en" role="menuitemradio" aria-checked="false">
+              <span class="lang-option__left">
+                <span class="lang-flag" aria-hidden="true">
+                  <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="24" height="16" fill="#012169"/>
+                    <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2"/>
+                    <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6"/>
+                    <path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="5"/>
+                    <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.8"/>
+                  </svg>
+                </span>
+                <span><span>English</span><span class="lang-option__sub">Inggris</span></span>
+              </span>
+              <span class="lang-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="lang-option" data-lang-select="zh-CN" role="menuitemradio" aria-checked="false">
+              <span class="lang-option__left">
+                <span class="lang-flag" aria-hidden="true">
+                  <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="24" height="16" fill="#DE2910"/>
+                    <polygon points="5,2.2 5.7,4.3 7.9,4.3 6.1,5.6 6.8,7.7 5,6.4 3.2,7.7 3.9,5.6 2.1,4.3 4.3,4.3" fill="#FFDE00"/>
+                    <circle cx="9.6" cy="2.6" r="0.85" fill="#FFDE00"/>
+                    <circle cx="11" cy="4.4" r="0.85" fill="#FFDE00"/>
+                    <circle cx="11" cy="6.6" r="0.85" fill="#FFDE00"/>
+                    <circle cx="9.6" cy="8.3" r="0.85" fill="#FFDE00"/>
+                  </svg>
+                </span>
+                <span><span>中文</span><span class="lang-option__sub">Mandarin</span></span>
+              </span>
+              <span class="lang-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button type="button" class="lang-option" data-lang-select="ar" role="menuitemradio" aria-checked="false">
+              <span class="lang-option__left">
+                <span class="lang-flag" aria-hidden="true">
+                  <svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="24" height="16" fill="#006C35"/>
+                    <path d="M5 6.3h14M6.5 4.6h11M7.5 8h9" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" opacity="0.95"/>
+                    <path d="M6.5 11.2h10.5l1.4-0.8" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span><span>العربية</span><span class="lang-option__sub">Arab</span></span>
+              </span>
+              <span class="lang-option__check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+
         <button type="button" class="btn btn--primary" data-open-siapkerja="permohonan">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
           Permohonan Informasi
@@ -6462,7 +6722,15 @@
           themeToggleBtn.setAttribute('aria-checked', nextTheme === 'dark' ? 'true' : 'false');
         }
         if (themeLabelText) {
-          themeLabelText.textContent = nextTheme === 'dark' ? 'Gelap' : 'Terang';
+          const activeL = (document.documentElement.getAttribute('lang') || 'id');
+          const themeMap = {
+            id: { light: 'Terang', dark: 'Gelap' },
+            en: { light: 'Light', dark: 'Dark' },
+            'zh-CN': { light: '浅色', dark: '深色' },
+            ar: { light: 'فاتح', dark: 'داكن' }
+          };
+          const dict = themeMap[activeL] || themeMap.id;
+          themeLabelText.textContent = nextTheme === 'dark' ? dict.dark : dict.light;
         }
         if (persist) {
           try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch (err) {}
@@ -6647,12 +6915,20 @@
          ======================================================================= */
       const navItems = document.querySelectorAll('.nav-item');
 
+      function closeLangDropdown() {
+        const ls = document.getElementById('langSwitcher');
+        const lt = document.getElementById('langTriggerBtn');
+        if (ls) ls.classList.remove('is-open');
+        if (lt) lt.setAttribute('aria-expanded', 'false');
+      }
+
       function closeAllDropdowns() {
         navItems.forEach(function (item) {
           item.classList.remove('is-open');
           const trigger = item.querySelector('.nav-trigger');
           if (trigger) trigger.setAttribute('aria-expanded', 'false');
         });
+        closeLangDropdown();
       }
 
       navItems.forEach(function (item) {
@@ -8056,13 +8332,17 @@
         const voices = window.speechSynthesis.getVoices() || [];
         if (!voices.length) return cachedIndoVoice;
 
-        const idVoices = voices.filter(function (v) {
-          return v && v.lang && /^id([-_]|$)/i.test(v.lang);
+        const activeLang = document.documentElement.getAttribute('lang') || 'id';
+        const langPrefix = activeLang === 'zh-CN' ? 'zh' : activeLang.split('-')[0].toLowerCase();
+        const re = new RegExp('^' + langPrefix + '([-_]|$)', 'i');
+
+        const matchedVoices = voices.filter(function (v) {
+          return v && v.lang && re.test(v.lang);
         });
-        if (idVoices.length) {
+        if (matchedVoices.length) {
           cachedIndoVoice =
-            idVoices.find(function (v) { return /google|gadis|ardi|natural|neural/i.test(v.name || ''); }) ||
-            idVoices[0];
+            matchedVoices.find(function (v) { return /google|gadis|ardi|natural|neural/i.test(v.name || ''); }) ||
+            matchedVoices[0];
           return cachedIndoVoice;
         }
         return null;
@@ -8168,7 +8448,9 @@
           window.speechSynthesis.cancel();
           const msg = new SpeechSynthesisUtterance(cleaned);
           const voice = pickIndonesianVoice();
-          msg.lang = (voice && voice.lang) ? voice.lang : 'id-ID';
+          const activeLangCode = document.documentElement.getAttribute('lang') || 'id';
+          const fallbackBcp47 = activeLangCode === 'en' ? 'en-US' : (activeLangCode === 'zh-CN' ? 'zh-CN' : (activeLangCode === 'ar' ? 'ar-SA' : 'id-ID'));
+          msg.lang = (voice && voice.lang) ? voice.lang : fallbackBcp47;
           if (voice) msg.voice = voice;
           msg.rate = 1.02;
           msg.pitch = 1;
@@ -9203,7 +9485,8 @@
 
       syncLiveKemnakerNews();
 
-      /* Auto-Update 2 Video Terbaru langsung dari kanal YouTube @KemnakerRI */
+      /* Auto-Update 2 Video Terbaru langsung dari kanal YouTube @KemnakerRI
+         (Memprioritaskan judul asli Bahasa Indonesia via RSS XML & hl=id agar tidak terkena auto-translate YouTube US) */
       async function syncLiveKemnakerYoutube() {
         const ytGridEl = document.getElementById('youtubeGrid');
         const loadingWrap = document.getElementById('ytLoadingWrap');
@@ -9211,10 +9494,12 @@
         if (!ytGridEl) return;
 
         const LIMIT = 2;
-        const YT_CACHE_KEY = 'ppid_kemnaker_yt_live_v1';
-        const YT_CID_KEY = 'ppid_kemnaker_yt_cid_v1';
+        const YT_CACHE_KEY = 'ppid_kemnaker_yt_live_v2';
+        const YT_CID_KEY = 'ppid_kemnaker_yt_cid_v2';
         const YT_CACHE_TTL_MS = 30 * 60 * 1000;
         const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        try { localStorage.removeItem('ppid_kemnaker_yt_live_v1'); } catch (e) {}
 
         function setYtLoading(msg) {
           if (loadingTextEl && msg) loadingTextEl.textContent = msg;
@@ -9262,17 +9547,38 @@
             .replace(/\s+/g, ' ')
             .trim();
 
-          // Hapus suffix metadata aksesibilitas YouTube jika terbawa
           t = t.replace(/\s+(?:by|oleh)\s+Kementerian\s+Ketenagakerjaan\s+RI[\s\S]*$/i, '').trim();
           t = t.replace(/\s+\d+(?:[.,]\d+)?\s*(?:K|M|rb|jt)?\s*(?:views|ditonton|x ditonton)[\s\S]*$/i, '').trim();
 
-          // Tolak teks non-judul (hanya durasi, tombol UI, atau nama kanal)
           if (!t || t.length < 6) return '';
           if (/^\d{1,2}:\d{2}(?::\d{2})?$/.test(t)) return '';
           if (/^(?:now playing|sedang diputar|watch later|tonton nanti|add to queue|shorts|live|video|play|kementerian ketenagakerjaan ri|@kemnakerri)$/i.test(t)) {
             return '';
           }
           return t;
+        }
+
+        function looksLikeEnglishTitle(title) {
+          const t = String(title || '').toLowerCase();
+          if (!t) return false;
+          const enHits = (t.match(/\b(?:the|and|but|for|with|from|your|my|this|that|what|should|how|why|when|where|job|contract|current|accepted|interview|finished|yet|still|under|elsewhere|already|about|workers|labor|ministry|official|watch|new|call|do|is|are|was|were|isn't|don't|can't)\b/g) || []).length;
+          const idHits = (t.match(/\b(?:yang|dan|di|ke|dari|untuk|pada|dengan|atau|tidak|belum|sudah|baru|kerja|kontrak|pekerja|kemnaker|menaker|rekanaker|magang|pelatihan|vokasi|layanan|informasi|publik|resmi|kementerian|ketenagakerjaan|pindah|masalah|keputusan|sebelum|perpisahan|bagaimana|apa)\b/g) || []).length;
+          return enHits >= 2 && enHits > idHits;
+        }
+
+        async function translateBackToIndonesian(text) {
+          if (!text) return text;
+          try {
+            const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=id&dt=t&q=' + encodeURIComponent(text);
+            const raw = await fetchTextTimeout(url, 7000);
+            if (!raw) return text;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && Array.isArray(parsed[0])) {
+              const out = parsed[0].map(function (seg) { return seg && seg[0] ? seg[0] : ''; }).join('').trim();
+              if (out) return out;
+            }
+          } catch (e) {}
+          return text;
         }
 
         function extractRelativeTime(snippet) {
@@ -9311,13 +9617,18 @@
               '</button>'
             );
           }).join('');
+
+          if (typeof window.__ppidRetranslateDynamic === 'function') {
+            window.__ppidRetranslateDynamic();
+          }
         }
 
-        // Tampilkan cepat dari cache terbaru (jika ada dan belum kedaluwarsa) sambil tetap sinkronisasi di latar belakang
+        // Tampilkan cepat dari cache v2 jika tersedia & berbahasa Indonesia asli
         try {
           const cached = JSON.parse(localStorage.getItem(YT_CACHE_KEY) || 'null');
           if (cached && Array.isArray(cached.items) && cached.items.length >= LIMIT && (Date.now() - cached.ts < YT_CACHE_TTL_MS)) {
-            renderYoutubeCards(cached.items);
+            const hasEn = cached.items.some(function (it) { return looksLikeEnglishTitle(it.title); });
+            if (!hasEn) renderYoutubeCards(cached.items);
           }
         } catch (err) {}
 
@@ -9328,7 +9639,7 @@
             if (list[i].ytId === cand.ytId) { existing = list[i]; break; }
           }
           if (existing) {
-            if ((!existing.title || existing.title.length < 10) && cand.title && cand.title.length >= 6) {
+            if ((!existing.title || existing.title.length < 10 || (looksLikeEnglishTitle(existing.title) && !looksLikeEnglishTitle(cand.title))) && cand.title && cand.title.length >= 6) {
               existing.title = cand.title;
             }
             if ((!existing.meta || existing.meta === 'Kementerian Ketenagakerjaan RI') && cand.meta) {
@@ -9343,12 +9654,17 @@
           });
         }
 
+        function extractChannelIdFromText(text) {
+          if (!text) return '';
+          const m = String(text).match(/youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})|"(?:channelId|externalId|browseId)"\s*:\s*"(UC[a-zA-Z0-9_-]{22})"/);
+          return m ? (m[1] || m[2] || '') : '';
+        }
+
         function parseYoutubeMarkdown(mdText) {
           const list = [];
           if (!mdText) return { items: list, channelId: '' };
 
-          const cidMatch = mdText.match(/youtube\.com\/channel\/(UC[a-zA-Z0-9_-]{22})|"(?:channelId|externalId)"\s*:\s*"(UC[a-zA-Z0-9_-]{22})"/);
-          const channelId = cidMatch ? (cidMatch[1] || cidMatch[2] || '') : '';
+          const channelId = extractChannelIdFromText(mdText);
 
           const mdLinkRe = /\[((?:!\[[^\]]*\]\([^)]*\)|[^!\]]|!(?!\[))*?)\]\((https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^)\s"]+|live\/[a-zA-Z0-9_-]{11}[^)\s"]*)|youtu\.be\/[a-zA-Z0-9_-]{11}[^)\s"]*))[^)]*\)/gi;
           let m;
@@ -9371,36 +9687,37 @@
           return { items: list.slice(0, 6), channelId: channelId };
         }
 
+        // Feed RSS resmi YouTube SELALU mengembalikan judul asli pengunggah (Bahasa Indonesia), tidak terkena auto-translate YouTube US
         async function fetchFromYoutubeRss(channelId) {
           if (!channelId || !/^UC[a-zA-Z0-9_-]{22}$/.test(channelId)) return [];
           const rssUrl = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + encodeURIComponent(channelId);
           const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
           const raw = await fetchTextTimeout(apiUrl, 10000);
-          if (!raw) return [];
-          try {
-            const json = JSON.parse(raw);
-            if (!json || json.status !== 'ok' || !Array.isArray(json.items)) return [];
-            const out = [];
-            for (let i = 0; i < json.items.length; i++) {
-              const row = json.items[i];
-              const ytId = extractYoutubeId(row.link || row.guid || '');
-              if (!ytId) continue;
-              // Lewati Shorts agar kartu 16:9 rapi
-              if (/\/shorts\//i.test(String(row.link || ''))) continue;
-              upsertYtCandidate(out, {
-                ytId: ytId,
-                title: cleanYtTitle(row.title) || String(row.title || '').trim(),
-                meta: formatYtDate(row.pubDate)
-              });
-              if (out.length >= 4) break;
-            }
-            return out;
-          } catch (e) {
-            return [];
+          if (raw) {
+            try {
+              const json = JSON.parse(raw);
+              if (json && json.status === 'ok' && Array.isArray(json.items)) {
+                const out = [];
+                for (let i = 0; i < json.items.length; i++) {
+                  const row = json.items[i];
+                  const ytId = extractYoutubeId(row.link || row.guid || '');
+                  if (!ytId) continue;
+                  if (/\/shorts\//i.test(String(row.link || ''))) continue;
+                  upsertYtCandidate(out, {
+                    ytId: ytId,
+                    title: cleanYtTitle(row.title) || String(row.title || '').trim(),
+                    meta: formatYtDate(row.pubDate)
+                  });
+                  if (out.length >= 4) break;
+                }
+                if (out.length) return out;
+              }
+            } catch (e) {}
           }
+          return [];
         }
 
-        async function fetchNoembedTitle(ytId) {
+        async function fetchOriginalTitleFallback(ytId) {
           const url = 'https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + ytId);
           const raw = await fetchTextTimeout(url, 8000);
           if (!raw) return '';
@@ -9412,7 +9729,7 @@
           }
         }
 
-        async function finalizeCandidates(candidates) {
+        async function finalizeCandidates(candidates, isFromRss) {
           const ready = [];
           const pool = (candidates || []).slice(0, 5);
           for (let i = 0; i < pool.length && ready.length < LIMIT; i++) {
@@ -9420,10 +9737,20 @@
             if (!item.ytId) continue;
 
             if (!item.title || item.title.length < 8) {
-              const fetchedTitle = await fetchNoembedTitle(item.ytId);
+              const fetchedTitle = await fetchOriginalTitleFallback(item.ytId);
               if (fetchedTitle) item.title = fetchedTitle;
             }
             if (!item.title) continue;
+
+            // Jika sumber bukan RSS asli & YouTube US memaksa judul terjemahan Inggris, kembalikan ke Bahasa Indonesia
+            if (!isFromRss && looksLikeEnglishTitle(item.title)) {
+              const origCheck = await fetchOriginalTitleFallback(item.ytId);
+              if (origCheck && !looksLikeEnglishTitle(origCheck)) {
+                item.title = origCheck;
+              } else {
+                item.title = await translateBackToIndonesian(item.title);
+              }
+            }
 
             const thumbOk = await canLoadImage('https://i.ytimg.com/vi/' + item.ytId + '/hqdefault.jpg', 6500);
             if (!thumbOk) continue;
@@ -9438,10 +9765,10 @@
           let savedCid = '';
           try { savedCid = localStorage.getItem(YT_CID_KEY) || ''; } catch (e) {}
 
-          // 1. Jika Channel ID @KemnakerRI sudah tersimpan, coba feed RSS resmi dulu (paling cepat & akurat)
+          // 1. Jika Channel ID @KemnakerRI sudah tersimpan, ambil langsung dari RSS resmi YouTube (judul asli Bahasa Indonesia)
           if (savedCid) {
             const rssItems = await fetchFromYoutubeRss(savedCid);
-            const verifiedRss = await finalizeCandidates(rssItems);
+            const verifiedRss = await finalizeCandidates(rssItems, true);
             if (verifiedRss.length >= LIMIT) {
               renderYoutubeCards(verifiedRss);
               try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: verifiedRss })); } catch (e) {}
@@ -9450,10 +9777,10 @@
             }
           }
 
-          // 2. Ambil langsung dari halaman /videos kanal resmi @KemnakerRI (diurutkan terbaru)
+          // 2. Ambil langsung dari kanal @KemnakerRI dengan paksa bahasa Indonesia (?hl=id&gl=ID)
           const sources = [
-            'https://www.youtube.com/@KemnakerRI/videos',
-            'https://www.youtube.com/@KemnakerRI/streams'
+            'https://www.youtube.com/@KemnakerRI/videos?hl=id&gl=ID',
+            'https://www.youtube.com/@KemnakerRI/streams?hl=id&gl=ID'
           ];
 
           const merged = [];
@@ -9472,11 +9799,21 @@
             if (merged.length >= LIMIT) break;
           }
 
-          // 3. Jika Channel ID baru ditemukan, perkaya urutan & tanggal terbit dari RSS resmi YouTube
-          if (discoveredCid && discoveredCid !== savedCid) {
+          // Jika Channel ID belum ditemukan di /videos, cari sekali dari halaman /about agar RSS resmi (judul asli) bisa dipakai
+          if (!discoveredCid) {
+            const aboutMd = await fetchTextTimeout('https://r.jina.ai/https://www.youtube.com/@KemnakerRI/about?hl=id&gl=ID', 10000);
+            const aboutCid = extractChannelIdFromText(aboutMd);
+            if (aboutCid) {
+              discoveredCid = aboutCid;
+              try { localStorage.setItem(YT_CID_KEY, discoveredCid); } catch (e) {}
+            }
+          }
+
+          // 3. Prioritaskan judul asli Bahasa Indonesia & tanggal terbit dari RSS resmi YouTube
+          if (discoveredCid) {
             const rssFresh = await fetchFromYoutubeRss(discoveredCid);
             if (rssFresh.length >= LIMIT) {
-              const verifiedFreshRss = await finalizeCandidates(rssFresh);
+              const verifiedFreshRss = await finalizeCandidates(rssFresh, true);
               if (verifiedFreshRss.length >= LIMIT) {
                 renderYoutubeCards(verifiedFreshRss);
                 try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: verifiedFreshRss })); } catch (e) {}
@@ -9487,7 +9824,7 @@
           }
 
           if (merged.length) {
-            const verifiedLive = await finalizeCandidates(merged);
+            const verifiedLive = await finalizeCandidates(merged, false);
             if (verifiedLive.length >= LIMIT) {
               renderYoutubeCards(verifiedLive);
               try { localStorage.setItem(YT_CACHE_KEY, JSON.stringify({ ts: Date.now(), items: verifiedLive })); } catch (e) {}
@@ -9592,6 +9929,807 @@
       }
 
       initLiveGprBridge();
+
+      /* =======================================================================
+         17. SISTEM PENGUBAH 4 BAHASA (INDONESIA DEFAULT, INGGRIS, MANDARIN, ARAB)
+             - Mobile: tampilkan bendera saja | Web/Desktop: bendera + nama bahasa
+             - Dropdown saat diklik + Kamus UI Instan + Auto-Translate Konten Dinamis
+         ======================================================================= */
+      (function initLanguageSwitcher() {
+        const LANG_STORAGE_KEY = 'ppid_kemnaker_lang_v1';
+        const TR_CACHE_KEY = 'ppid_kemnaker_tr_cache_v1';
+
+        const LANG_META = {
+          id: {
+            code: 'id',
+            label: 'Indonesia',
+            aria: 'Pilih Bahasa: Indonesia',
+            flagSvg: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="8" fill="#DC2626"/><rect y="8" width="24" height="8" fill="#FFFFFF"/></svg>'
+          },
+          en: {
+            code: 'en',
+            label: 'English',
+            aria: 'Select Language: English',
+            flagSvg: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" stroke-width="3.2"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6"/><path d="M12 0V16M0 8H24" stroke="#FFFFFF" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.8"/></svg>'
+          },
+          'zh-CN': {
+            code: 'zh-CN',
+            label: '中文',
+            aria: '选择语言：中文',
+            flagSvg: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#DE2910"/><polygon points="5,2.2 5.7,4.3 7.9,4.3 6.1,5.6 6.8,7.7 5,6.4 3.2,7.7 3.9,5.6 2.1,4.3 4.3,4.3" fill="#FFDE00"/><circle cx="9.6" cy="2.6" r="0.85" fill="#FFDE00"/><circle cx="11" cy="4.4" r="0.85" fill="#FFDE00"/><circle cx="11" cy="6.6" r="0.85" fill="#FFDE00"/><circle cx="9.6" cy="8.3" r="0.85" fill="#FFDE00"/></svg>'
+          },
+          ar: {
+            code: 'ar',
+            label: 'العربية',
+            aria: 'اختر اللغة: العربية',
+            flagSvg: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#006C35"/><path d="M5 6.3h14M6.5 4.6h11M7.5 8h9" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" opacity="0.95"/><path d="M6.5 11.2h10.5l1.4-0.8" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          }
+        };
+
+        // Kamus UI resmi untuk pergantian instan & terminologi pemerintahan yang akurat
+        const STATIC_DICT = {
+          en: {
+            'Kementerian Ketenagakerjaan RI': 'Ministry of Manpower RI',
+            'Kementerian Ketenagakerjaan Republik Indonesia': 'Ministry of Manpower of the Republic of Indonesia',
+            'Profil': 'Profile',
+            'Informasi Publik': 'Public Information',
+            'Standar Layanan': 'Service Standards',
+            'Laporan': 'Reports',
+            'Permohonan Informasi': 'Information Request',
+            'Tentang PPID': 'About PPID',
+            'Tugas dan Fungsi': 'Duties and Functions',
+            'Struktur Organisasi': 'Organizational Structure',
+            'Profil Pejabat': 'Official Profiles',
+            'Visi Misi': 'Vision & Mission',
+            'Kontak PPID': 'PPID Contact',
+            'Galeri Foto': 'Photo Gallery',
+            'PPID Pelaksana UPT': 'UPT Implementing PPID',
+            'Informasi Berkala': 'Periodic Information',
+            'Informasi Serta Merta': 'Immediate Information',
+            'Informasi Setiap Saat': 'Available Anytime Information',
+            'Daftar Informasi Publik Online': 'Online Public Information List',
+            'Regulasi': 'Regulations',
+            'Prosedur Permohonan Informasi': 'Information Request Procedure',
+            'Prosedur Pengajuan Keberatan': 'Objection Filing Procedure',
+            'Mekanisme Penanganan Sengketa': 'Dispute Resolution Mechanism',
+            'SOP PPID': 'PPID SOP',
+            'Kanal Layanan Informasi': 'Information Service Channel',
+            'Waktu & Biaya Layanan': 'Service Time & Fees',
+            'Maklumat Informasi Publik': 'Public Information Charter',
+            'Survei Kepuasan Masyarakat': 'Public Satisfaction Survey',
+            'Laporan Tahunan PPID': 'PPID Annual Report',
+            'Laporan Survei Kepuasan Masyarakat': 'Public Satisfaction Survey Report',
+            'Ringkasan Statistik 2026': '2026 Statistics Summary',
+            'Statistik Layanan Lengkap': 'Full Service Statistics',
+            'Menu Utama': 'Main Menu',
+            'BERANDA': 'HOME',
+            'PROFIL': 'PROFILE',
+            'INFORMASI PUBLIK': 'PUBLIC INFORMATION',
+            'STANDAR LAYANAN': 'SERVICE STANDARDS',
+            'BERITA & LAPORAN': 'NEWS & REPORTS',
+            'Butuh bantuan?': 'Need help?',
+            'Hubungi layanan PPID': 'Contact PPID Service',
+            'PPID KEMENTERIAN KETENAGAKERJAAN RI': 'PPID MINISTRY OF MANPOWER RI',
+            'Informasi publik ketenagakerjaan yang transparan dan mudah diakses': 'Transparent and easily accessible public manpower information',
+            'Cari dokumen, laporan, atau informasi publik…': 'Search documents, reports, or public information…',
+            'Cari': 'Search',
+            'Ajukan Permohonan →': 'Submit Request →',
+            'Cek Status': 'Check Status',
+            'SOROTAN': 'HIGHLIGHT',
+            'Selengkapnya →': 'Read More →',
+            'Form Permohonan Informasi Publik': 'Public Information Request Form',
+            'Form Keberatan Informasi Publik': 'Public Information Objection Form',
+            'LAYANAN UTAMA': 'CORE SERVICES',
+            'Layanan Informasi Publik': 'Public Information Services',
+            'Periksa Permohonan': 'Track Request',
+            'Periksa Keberatan': 'Track Objection',
+            'Statistik Layanan': 'Service Statistics',
+            'Open Data': 'Open Data',
+            'Kanal Pengaduan': 'Complaint Channel',
+            'Buka Daftar Informasi': 'Open Information List',
+            'Lacak Sekarang': 'Track Now',
+            'Cek Keberatan': 'Check Objection',
+            'Lihat Grafik': 'View Charts',
+            'Jelajahi Data': 'Explore Data',
+            'Hubungi Bantuan': 'Contact Helpdesk',
+            'TRANSPARANSI KINERJA 2026': '2026 PERFORMANCE TRANSPARENCY',
+            'Ringkasan Permohonan Informasi Publik': 'Public Information Request Summary',
+            'STATISTIK PERMOHONAN': 'REQUEST STATISTICS',
+            'INFORMASI KE PPID KEMNAKER RI': 'INFORMATION TO PPID KEMNAKER RI',
+            'Arahkan kursor ke grafik batang untuk rincian': 'Hover over the bar chart for details',
+            'Total Permohonan': 'Total Requests',
+            'Total Keberatan': 'Total Objections',
+            'STATUS & WAKTU PELAYANAN': 'STATUS & SERVICE TIME',
+            'PENYELESAIAN & STANDAR LAYANAN': 'RESOLUTION & SERVICE STANDARDS',
+            'DIKABULKAN SELURUHNYA': 'FULLY GRANTED',
+            'SEDANG DIPROSES': 'IN PROGRESS',
+            'DITOLAK': 'REJECTED',
+            'Rata-rata waktu pemenuhan permintaan informasi publik oleh PPID Kemnaker RI': 'Average fulfillment time for public information requests by PPID Kemnaker RI',
+            'Hari Kerja': 'Working Days',
+            'KATEGORI PEMOHON': 'APPLICANT CATEGORIES',
+            'DISTRIBUSI PEMOHON INFORMASI': 'INFORMATION APPLICANT DISTRIBUTION',
+            'Total Pemohon': 'Total Applicants',
+            'Mahasiswa / Pelajar': 'Students',
+            'Masyarakat Umum': 'General Public',
+            'Organisasi & Komunitas': 'Organizations & Communities',
+            'Lihat Detail Statistik →': 'View Detailed Statistics →',
+            'EDUKASI & DOKUMENTASI': 'EDUCATION & DOCUMENTATION',
+            'Konten Informasi': 'Information Content',
+            'Video Informasi': 'Information Videos',
+            'Infografis': 'Infographics',
+            'Galeri Kegiatan': 'Activity Gallery',
+            'Lihat semua →': 'View All →',
+            'Perbesar ↗': 'Enlarge ↗',
+            'SIARAN PERS & KABAR TERBARU': 'PRESS RELEASES & LATEST NEWS',
+            'Berita Kemnaker': 'Kemnaker News',
+            'Baca ↗': 'Read ↗',
+            'Selengkapnya di Berita Kemnaker →': 'More at Kemnaker News →',
+            'KANAL DIGITAL RESMI': 'OFFICIAL DIGITAL CHANNELS',
+            'Media Sosial & GPR Komdigi': 'Social Media & GPR Komdigi',
+            'Instagram PPID Kemnaker': 'PPID Kemnaker Instagram',
+            'Video YouTube Kemnaker RI': 'Kemnaker RI YouTube Videos',
+            'Selengkapnya di YouTube →': 'More on YouTube →',
+            'Tonton Video ▸': 'Watch Video ▸',
+            'INFORMASI PUBLIK TERDISTRIBUSI': 'DISTRIBUTED PUBLIC INFORMATION',
+            'Tautan Lembaga & Portal Terkait': 'Related Institutions & Portals',
+            'EKOSISTEM SIAPKERJA': 'SIAPKERJA ECOSYSTEM',
+            'Program Unggulan & Layanan Kemnaker': 'Flagship Programs & Kemnaker Services',
+            'Program Unggulan': 'Flagship Programs',
+            'Layanan Lain': 'Other Services',
+            'Lihat Semua Layanan': 'View All Services',
+            'Kunjungi Layanan': 'Visit Service',
+            'oleh Kemnaker': 'by Kemnaker',
+            'Akses Layanan Lebih Praktis dengan Aplikasi SIAPkerja': 'Easier Access to Services with the SIAPkerja App',
+            'Dapatkan di': 'Get it on',
+            'Unduh di': 'Download on',
+            'Layanan': 'Services',
+            'Kontak': 'Contact',
+            'Terang': 'Light',
+            'Gelap': 'Dark',
+            'Survei Kepuasan': 'Satisfaction Survey',
+            'Disabilitas': 'Accessibility',
+            'Bantuan': 'Help',
+            'Menu Aksesibilitas': 'Accessibility Menu',
+            'Sesuaikan tampilan halaman untuk kenyamanan membaca dan ramah disabilitas.': 'Customize the page display for comfortable reading and accessibility.',
+            'Perbesar Teks (A+)': 'Text Size (A+)',
+            'Atur Ukuran Teks': 'Adjust Text Size',
+            'Kontras Tinggi': 'High Contrast',
+            'Mode Abu-abu': 'Grayscale Mode',
+            'Ramah Disleksia': 'Dyslexia Friendly',
+            'Sorot Tautan': 'Highlight Links',
+            'Pembaca Suara': 'Screen Reader',
+            'Kembalikan Pengaturan Standar': 'Reset to Default Settings',
+            'Bantuan Layanan PPID': 'PPID Service Help',
+            'Semua Layanan Kemnaker RI': 'All Kemnaker RI Services',
+            'Senin–Jumat, 08.00–16.00 WIB': 'Mon–Fri, 08:00–16:00 WIB',
+            'Transparan • Akuntabel • Ramah Aksesibilitas': 'Transparent • Accountable • Accessibility Friendly'
+          },
+          'zh-CN': {
+            'Kementerian Ketenagakerjaan RI': '印尼人力部',
+            'Kementerian Ketenagakerjaan Republik Indonesia': '印度尼西亚共和国人力部',
+            'Profil': '简介',
+            'Informasi Publik': '公共信息',
+            'Standar Layanan': '服务标准',
+            'Laporan': '报告',
+            'Permohonan Informasi': '信息申请',
+            'Tentang PPID': '关于 PPID',
+            'Tugas dan Fungsi': '职责与职能',
+            'Struktur Organisasi': '组织架构',
+            'Profil Pejabat': '官员简介',
+            'Visi Misi': '愿景与使命',
+            'Kontak PPID': '联系 PPID',
+            'Galeri Foto': '图片画廊',
+            'PPID Pelaksana UPT': 'UPT 执行 PPID',
+            'Informasi Berkala': '定期信息',
+            'Informasi Serta Merta': '即时信息',
+            'Informasi Setiap Saat': '随时可查信息',
+            'Daftar Informasi Publik Online': '在线公共信息目录',
+            'Regulasi': '法规条例',
+            'Prosedur Permohonan Informasi': '信息申请流程',
+            'Prosedur Pengajuan Keberatan': '异议申诉流程',
+            'Mekanisme Penanganan Sengketa': '争议处理机制',
+            'SOP PPID': 'PPID 标准操作流程',
+            'Kanal Layanan Informasi': '信息服务渠道',
+            'Waktu & Biaya Layanan': '服务时间与费用',
+            'Maklumat Informasi Publik': '公共信息服务声明',
+            'Survei Kepuasan Masyarakat': '公众满意度调查',
+            'Laporan Tahunan PPID': 'PPID 年度报告',
+            'Laporan Survei Kepuasan Masyarakat': '公众满意度调查报告',
+            'Ringkasan Statistik 2026': '2026年统计摘要',
+            'Statistik Layanan Lengkap': '完整服务统计',
+            'Menu Utama': '主菜单',
+            'BERANDA': '首页',
+            'PROFIL': '简介',
+            'INFORMASI PUBLIK': '公共信息',
+            'STANDAR LAYANAN': '服务标准',
+            'BERITA & LAPORAN': '新闻与报告',
+            'Butuh bantuan?': '需要帮助？',
+            'Hubungi layanan PPID': '联系 PPID 服务',
+            'PPID KEMENTERIAN KETENAGAKERJAAN RI': '印尼人力部公共信息服务 (PPID)',
+            'Informasi publik ketenagakerjaan yang transparan dan mudah diakses': '透明且便捷获取的劳工公共信息',
+            'Cari dokumen, laporan, atau informasi publik…': '搜索文件、报告或公共信息…',
+            'Cari': '搜索',
+            'Ajukan Permohonan →': '提交申请 →',
+            'Cek Status': '查询状态',
+            'SOROTAN': '重点推荐',
+            'Selengkapnya →': '了解更多 →',
+            'Form Permohonan Informasi Publik': '公共信息申请表',
+            'Form Keberatan Informasi Publik': '公共信息异议表',
+            'LAYANAN UTAMA': '核心服务',
+            'Layanan Informasi Publik': '公共信息服务',
+            'Periksa Permohonan': '查询申请进度',
+            'Periksa Keberatan': '查询异议进度',
+            'Statistik Layanan': '服务统计',
+            'Open Data': '开放数据',
+            'Kanal Pengaduan': '投诉渠道',
+            'Buka Daftar Informasi': '查看信息目录',
+            'Lacak Sekarang': '立即查询',
+            'Cek Keberatan': '查询异议',
+            'Lihat Grafik': '查看图表',
+            'Jelajahi Data': '浏览数据',
+            'Hubungi Bantuan': '联系帮助中心',
+            'TRANSPARANSI KINERJA 2026': '2026年绩效透明',
+            'Ringkasan Permohonan Informasi Publik': '公共信息申请汇总',
+            'STATISTIK PERMOHONAN': '申请统计',
+            'INFORMASI KE PPID KEMNAKER RI': '印尼人力部 PPID 信息统计',
+            'Arahkan kursor ke grafik batang untuk rincian': '将鼠标悬停在柱状图上查看详情',
+            'Total Permohonan': '总申请数',
+            'Total Keberatan': '总异议数',
+            'STATUS & WAKTU PELAYANAN': '办理状态与服务时长',
+            'PENYELESAIAN & STANDAR LAYANAN': '办结情况与服务标准',
+            'DIKABULKAN SELURUHNYA': '全部批准',
+            'SEDANG DIPROSES': '办理中',
+            'DITOLAK': '已驳回',
+            'Rata-rata waktu pemenuhan permintaan informasi publik oleh PPID Kemnaker RI': '印尼人力部 PPID 公共信息申请平均办结时间',
+            'Hari Kerja': '工作日',
+            'KATEGORI PEMOHON': '申请人分类',
+            'DISTRIBUSI PEMOHON INFORMASI': '信息申请人分布',
+            'Total Pemohon': '申请人总数',
+            'Mahasiswa / Pelajar': '学生',
+            'Masyarakat Umum': '普通公众',
+            'Organisasi & Komunitas': '组织与社区',
+            'Lihat Detail Statistik →': '查看详细统计 →',
+            'EDUKASI & DOKUMENTASI': '宣教与资料',
+            'Konten Informasi': '信息内容',
+            'Video Informasi': '信息视频',
+            'Infografis': '信息图',
+            'Galeri Kegiatan': '活动图集',
+            'Lihat semua →': '查看全部 →',
+            'Perbesar ↗': '放大查看 ↗',
+            'SIARAN PERS & KABAR TERBARU': '新闻公报与最新动态',
+            'Berita Kemnaker': '人力部新闻',
+            'Baca ↗': '阅读 ↗',
+            'Selengkapnya di Berita Kemnaker →': '查看更多人力部新闻 →',
+            'KANAL DIGITAL RESMI': '官方数字渠道',
+            'Media Sosial & GPR Komdigi': '社交媒体与政府公关资讯',
+            'Instagram PPID Kemnaker': '人力部 PPID 官方 Instagram',
+            'Video YouTube Kemnaker RI': '印尼人力部 YouTube 视频',
+            'Selengkapnya di YouTube →': '前往 YouTube 查看更多 →',
+            'Tonton Video ▸': '观看视频 ▸',
+            'INFORMASI PUBLIK TERDISTRIBUSI': '已分发公共信息',
+            'Tautan Lembaga & Portal Terkait': '相关机构与门户链接',
+            'EKOSISTEM SIAPKERJA': 'SIAPkerja 生态系统',
+            'Program Unggulan & Layanan Kemnaker': '人力部重点项目与服务',
+            'Program Unggulan': '重点项目',
+            'Layanan Lain': '其他服务',
+            'Lihat Semua Layanan': '查看全部服务',
+            'Kunjungi Layanan': '访问服务',
+            'oleh Kemnaker': '印尼人力部出品',
+            'Akses Layanan Lebih Praktis dengan Aplikasi SIAPkerja': '使用 SIAPkerja 应用更便捷地访问服务',
+            'Dapatkan di': '获取于',
+            'Unduh di': '下载于',
+            'Layanan': '服务',
+            'Kontak': '联系方式',
+            'Terang': '浅色',
+            'Gelap': '深色',
+            'Survei Kepuasan': '满意度调查',
+            'Disabilitas': '无障碍',
+            'Bantuan': '帮助',
+            'Menu Aksesibilitas': '无障碍菜单',
+            'Sesuaikan tampilan halaman untuk kenyamanan membaca dan ramah disabilitas.': '调整页面显示以获得更舒适的无障碍阅读体验。',
+            'Perbesar Teks (A+)': '字体大小 (A+)',
+            'Atur Ukuran Teks': '调整字体大小',
+            'Kontras Tinggi': '高对比度',
+            'Mode Abu-abu': '灰度模式',
+            'Ramah Disleksia': '阅读障碍友好',
+            'Sorot Tautan': '高亮链接',
+            'Pembaca Suara': '语音朗读',
+            'Kembalikan Pengaturan Standar': '恢复默认设置',
+            'Bantuan Layanan PPID': 'PPID 服务帮助',
+            'Semua Layanan Kemnaker RI': '印尼人力部全部服务',
+            'Senin–Jumat, 08.00–16.00 WIB': '周一至周五 08:00–16:00 WIB',
+            'Transparan • Akuntabel • Ramah Aksesibilitas': '透明 • 负责 • 无障碍友好'
+          },
+          ar: {
+            'Kementerian Ketenagakerjaan RI': 'وزارة القوى العاملة الإندونيسية',
+            'Kementerian Ketenagakerjaan Republik Indonesia': 'وزارة القوى العاملة بجمهورية إندونيسيا',
+            'Profil': 'الملف التعريفي',
+            'Informasi Publik': 'المعلومات العامة',
+            'Standar Layanan': 'معايير الخدمة',
+            'Laporan': 'التقارير',
+            'Permohonan Informasi': 'طلب المعلومات',
+            'Tentang PPID': 'حول PPID',
+            'Tugas dan Fungsi': 'المهام والوظائف',
+            'Struktur Organisasi': 'الهيكل التنظيمي',
+            'Profil Pejabat': 'ملفات المسؤولين',
+            'Visi Misi': 'الرؤية والرسالة',
+            'Kontak PPID': 'اتصل بـ PPID',
+            'Galeri Foto': 'معرض الصور',
+            'PPID Pelaksana UPT': 'وحدات PPID التنفيذية',
+            'Informasi Berkala': 'المعلومات الدورية',
+            'Informasi Serta Merta': 'المعلومات الفورية',
+            'Informasi Setiap Saat': 'المعلومات المتاحة دائماً',
+            'Daftar Informasi Publik Online': 'قائمة المعلومات العامة الإلكترونية',
+            'Regulasi': 'اللوائح والأنظمة',
+            'Prosedur Permohonan Informasi': 'إجراءات طلب المعلومات',
+            'Prosedur Pengajuan Keberatan': 'إجراءات تقديم الاعتراض',
+            'Mekanisme Penanganan Sengketa': 'آلية تسوية النزاعات',
+            'SOP PPID': 'إجراءات التشغيل القياسية',
+            'Kanal Layanan Informasi': 'قناة خدمة المعلومات',
+            'Waktu & Biaya Layanan': 'وقت ورسوم الخدمة',
+            'Maklumat Informasi Publik': 'ميثاق المعلومات العامة',
+            'Survei Kepuasan Masyarakat': 'استبيان رضا المجتمع',
+            'Laporan Tahunan PPID': 'التقرير السنوي لـ PPID',
+            'Laporan Survei Kepuasan Masyarakat': 'تقرير استبيان رضا المجتمع',
+            'Ringkasan Statistik 2026': 'ملخص إحصاءات 2026',
+            'Statistik Layanan Lengkap': 'إحصاءات الخدمة الكاملة',
+            'Menu Utama': 'القائمة الرئيسية',
+            'BERANDA': 'الرئيسية',
+            'PROFIL': 'الملف التعريفي',
+            'INFORMASI PUBLIK': 'المعلومات العامة',
+            'STANDAR LAYANAN': 'معايير الخدمة',
+            'BERITA & LAPORAN': 'الأخبار والتقارير',
+            'Butuh bantuan?': 'هل تحتاج مساعدة؟',
+            'Hubungi layanan PPID': 'تواصل مع خدمة PPID',
+            'PPID KEMENTERIAN KETENAGAKERJAAN RI': 'PPID وزارة القوى العاملة الإندونيسية',
+            'Informasi publik ketenagakerjaan yang transparan dan mudah diakses': 'معلومات عامة عن القوى العاملة شفافة وسهلة الوصول',
+            'Cari dokumen, laporan, atau informasi publik…': 'ابحث عن الوثائق أو التقارير أو المعلومات العامة…',
+            'Cari': 'بحث',
+            'Ajukan Permohonan →': 'تقديم طلب ←',
+            'Cek Status': 'التحقق من الحالة',
+            'SOROTAN': 'الأبرز',
+            'Selengkapnya →': 'المزيد ←',
+            'Form Permohonan Informasi Publik': 'نموذج طلب المعلومات العامة',
+            'Form Keberatan Informasi Publik': 'نموذج الاعتراض على المعلومات العامة',
+            'LAYANAN UTAMA': 'الخدمات الرئيسية',
+            'Layanan Informasi Publik': 'خدمات المعلومات العامة',
+            'Periksa Permohonan': 'متابعة الطلب',
+            'Periksa Keberatan': 'متابعة الاعتراض',
+            'Statistik Layanan': 'إحصاءات الخدمة',
+            'Open Data': 'البيانات المفتوحة',
+            'Kanal Pengaduan': 'قناة الشكاوى',
+            'Buka Daftar Informasi': 'فتح قائمة المعلومات',
+            'Lacak Sekarang': 'تتبع الآن',
+            'Cek Keberatan': 'تحقق من الاعتراض',
+            'Lihat Grafik': 'عرض الرسوم البيانية',
+            'Jelajahi Data': 'استكشف البيانات',
+            'Hubungi Bantuan': 'تواصل مع الدعم',
+            'TRANSPARANSI KINERJA 2026': 'شفافية الأداء 2026',
+            'Ringkasan Permohonan Informasi Publik': 'ملخص طلبات المعلومات العامة',
+            'STATISTIK PERMOHONAN': 'إحصاءات الطلبات',
+            'INFORMASI KE PPID KEMNAKER RI': 'المعلومات المقدمة إلى PPID الوزارة',
+            'Arahkan kursor ke grafik batang untuk rincian': 'مرر المؤشر فوق الرسم البياني للتفاصيل',
+            'Total Permohonan': 'إجمالي الطلبات',
+            'Total Keberatan': 'إجمالي الاعتراضات',
+            'STATUS & WAKTU PELAYANAN': 'الحالة ومدة الخدمة',
+            'PENYELESAIAN & STANDAR LAYANAN': 'الإنجاز ومعايير الخدمة',
+            'DIKABULKAN SELURUHNYA': 'تمت الموافقة بالكامل',
+            'SEDANG DIPROSES': 'قيد المعالجة',
+            'DITOLAK': 'مرفوض',
+            'Rata-rata waktu pemenuhan permintaan informasi publik oleh PPID Kemnaker RI': 'متوسط مدة تلبية طلبات المعلومات العامة في PPID الوزارة',
+            'Hari Kerja': 'أيام عمل',
+            'KATEGORI PEMOHON': 'فئات مقدمي الطلبات',
+            'DISTRIBUSI PEMOHON INFORMASI': 'توزيع مقدمي طلبات المعلومات',
+            'Total Pemohon': 'إجمالي المتقدمين',
+            'Mahasiswa / Pelajar': 'الطلاب',
+            'Masyarakat Umum': 'عامة الجمهور',
+            'Organisasi & Komunitas': 'المنظمات والمجتمعات',
+            'Lihat Detail Statistik →': 'عرض تفاصيل الإحصاءات ←',
+            'EDUKASI & DOKUMENTASI': 'التوعية والتوثيق',
+            'Konten Informasi': 'المحتوى المعلوماتي',
+            'Video Informasi': 'فيديوهات إرشادية',
+            'Infografis': 'إنفوجرافيك',
+            'Galeri Kegiatan': 'معرض الأنشطة',
+            'Lihat semua →': 'عرض الكل ←',
+            'Perbesar ↗': 'تكبير ↗',
+            'SIARAN PERS & KABAR TERBARU': 'البيانات الصحفية وآخر الأخبار',
+            'Berita Kemnaker': 'أخبار الوزارة',
+            'Baca ↗': 'اقرأ ↗',
+            'Selengkapnya di Berita Kemnaker →': 'المزيد في أخبار الوزارة ←',
+            'KANAL DIGITAL RESMI': 'القنوات الرقمية الرسمية',
+            'Media Sosial & GPR Komdigi': 'التواصل الاجتماعي وأخبار الحكومة',
+            'Instagram PPID Kemnaker': 'إنستغرام PPID الوزارة',
+            'Video YouTube Kemnaker RI': 'فيديوهات يوتيوب الوزارة',
+            'Selengkapnya di YouTube →': 'المزيد على يوتيوب ←',
+            'Tonton Video ▸': 'شاهد الفيديو ▸',
+            'INFORMASI PUBLIK TERDISTRIBUSI': 'المعلومات العامة الموزعة',
+            'Tautan Lembaga & Portal Terkait': 'روابط الجهات والبوابات ذات الصلة',
+            'EKOSISTEM SIAPKERJA': 'منظومة SIAPkerja',
+            'Program Unggulan & Layanan Kemnaker': 'البرامج الرائدة وخدمات الوزارة',
+            'Program Unggulan': 'البرامج الرائدة',
+            'Layanan Lain': 'خدمات أخرى',
+            'Lihat Semua Layanan': 'عرض جميع الخدمات',
+            'Kunjungi Layanan': 'زيارة الخدمة',
+            'oleh Kemnaker': 'من وزارة القوى العاملة',
+            'Akses Layanan Lebih Praktis dengan Aplikasi SIAPkerja': 'وصول أسهل للخدمات عبر تطبيق SIAPkerja',
+            'Dapatkan di': 'احصل عليه من',
+            'Unduh di': 'حمّل من',
+            'Layanan': 'الخدمات',
+            'Kontak': 'اتصل بنا',
+            'Terang': 'فاتح',
+            'Gelap': 'داكن',
+            'Survei Kepuasan': 'استبيان الرضا',
+            'Disabilitas': 'إمكانية الوصول',
+            'Bantuan': 'مساعدة',
+            'Menu Aksesibilitas': 'قائمة إمكانية الوصول',
+            'Sesuaikan tampilan halaman untuk kenyamanan membaca dan ramah disabilitas.': 'خصص عرض الصفحة لقراءة مريحة وسهولة الوصول.',
+            'Perbesar Teks (A+)': 'حجم النص (A+)',
+            'Atur Ukuran Teks': 'ضبط حجم النص',
+            'Kontras Tinggi': 'تباين عالٍ',
+            'Mode Abu-abu': 'الوضع الرمادي',
+            'Ramah Disleksia': 'ملائم لعسر القراءة',
+            'Sorot Tautan': 'تمييز الروابط',
+            'Pembaca Suara': 'القارئ الصوتي',
+            'Kembalikan Pengaturan Standar': 'استعادة الإعدادات الافتراضية',
+            'Bantuan Layanan PPID': 'مساعدة خدمات PPID',
+            'Semua Layanan Kemnaker RI': 'جميع خدمات الوزارة',
+            'Senin–Jumat, 08.00–16.00 WIB': 'الإثنين–الجمعة، 08:00–16:00 WIB',
+            'Transparan • Akuntabel • Ramah Aksesibilitas': 'شفاف • موثوق • صديق لإمكانية الوصول'
+          }
+        };
+
+        let trCache = {};
+        try {
+          trCache = JSON.parse(localStorage.getItem(TR_CACHE_KEY) || '{}') || {};
+        } catch (e) {
+          trCache = {};
+        }
+
+        function saveTrCache() {
+          try {
+            const keys = Object.keys(trCache);
+            if (keys.length > 900) {
+              keys.slice(0, keys.length - 700).forEach(function (k) { delete trCache[k]; });
+            }
+            localStorage.setItem(TR_CACHE_KEY, JSON.stringify(trCache));
+          } catch (e) {}
+        }
+
+        const switcherEl = document.getElementById('langSwitcher');
+        const triggerBtn = document.getElementById('langTriggerBtn');
+        const activeFlagEl = document.getElementById('langActiveFlag');
+        const activeLabelEl = document.getElementById('langActiveLabel');
+        const optionBtns = document.querySelectorAll('[data-lang-select]');
+
+        let currentLang = 'id';
+        let translateJobId = 0;
+        let isApplyingTranslation = false;
+        let dynamicObserverTimer = null;
+
+        try {
+          const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+          if (savedLang && LANG_META[savedLang]) currentLang = savedLang;
+        } catch (e) {}
+
+        function updateSwitcherUI(lang) {
+          const meta = LANG_META[lang] || LANG_META.id;
+          if (activeFlagEl) activeFlagEl.innerHTML = meta.flagSvg;
+          if (activeLabelEl) activeLabelEl.textContent = meta.label;
+          if (triggerBtn) triggerBtn.setAttribute('aria-label', meta.aria);
+
+          optionBtns.forEach(function (btn) {
+            const isMatch = btn.getAttribute('data-lang-select') === meta.code;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+          });
+
+          document.documentElement.setAttribute('lang', meta.code);
+          document.documentElement.classList.toggle('is-lang-ar', meta.code === 'ar');
+
+          // Perbarui label slider tema sesuai bahasa aktif
+          const curTheme = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(curTheme, false);
+        }
+
+        function shouldSkipText(str) {
+          const t = String(str || '').trim();
+          if (!t || t.length < 2) return true;
+          if (/^[\d\s.,:/%\-–—+•|↗→←↓↑‹›▸▹✕✓◷🔍☎()]+$/.test(t)) return true;
+          if (/^(?:PPID|SIAPkerja|WLKP|SKKNI|Proglat|Wagepedia|Jobfair|Linkabilitas|e-LHKPN|Karir|Skill|Serti|Biz|Magang|hub|YouTube|Instagram|@ppid\.kemnaker|GPR Komdigi|Google Play|App Store|INFO|A-|A\+|Normal|100%|90%|140%|DIP Online|Helpdesk|Open Data)$/i.test(t)) {
+            return true;
+          }
+          if (/^https?:\/\//i.test(t) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) return true;
+          return false;
+        }
+
+        function collectTranslatableTargets() {
+          const textTargets = [];
+          const attrTargets = [];
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+              const parent = node.parentElement;
+              if (!parent) return NodeFilter.FILTER_REJECT;
+              const tag = parent.tagName;
+              if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'SVG') {
+                return NodeFilter.FILTER_REJECT;
+              }
+              if (parent.closest('[data-no-translate="true"], .gpr-widget-hidden, .ppid-splash, svg')) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              if (!node.__i18nOrig) {
+                const raw = node.nodeValue || '';
+                if (shouldSkipText(raw)) return NodeFilter.FILTER_REJECT;
+                node.__i18nOrig = raw;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+
+          let n;
+          while ((n = walker.nextNode())) {
+            textTargets.push(n);
+          }
+
+          document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(function (el) {
+            if (el.closest('[data-no-translate="true"]')) return;
+            if (!el.dataset.i18nPhOrig) {
+              const ph = el.getAttribute('placeholder') || '';
+              if (!shouldSkipText(ph)) el.dataset.i18nPhOrig = ph;
+            }
+            if (el.dataset.i18nPhOrig) {
+              attrTargets.push({ el: el, attr: 'placeholder', orig: el.dataset.i18nPhOrig });
+            }
+          });
+
+          return { textTargets: textTargets, attrTargets: attrTargets };
+        }
+
+        function lookupInstantTranslation(origText, lang) {
+          const trimmed = String(origText || '').trim();
+          if (!trimmed) return '';
+          const dict = STATIC_DICT[lang];
+          if (dict && dict[trimmed]) return dict[trimmed];
+          const cacheKey = lang + '::' + trimmed;
+          if (trCache[cacheKey]) return trCache[cacheKey];
+          return '';
+        }
+
+        function preserveOuterWhitespace(orig, translated) {
+          const lead = (orig.match(/^\s*/) || [''])[0];
+          const trail = (orig.match(/\s*$/) || [''])[0];
+          return lead + translated + trail;
+        }
+
+        async function translateChunkViaGoogle(phrases, targetLang) {
+          const SEP = '\n[[[PPID_SEG]]]\n';
+          const joined = phrases.join(SEP);
+          const url =
+            'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' +
+            encodeURIComponent(targetLang) +
+            '&dt=t&q=' +
+            encodeURIComponent(joined);
+
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+          try {
+            const res = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
+            if (!res.ok) return null;
+            const json = await res.json();
+            if (!Array.isArray(json) || !Array.isArray(json[0])) return null;
+            const full = json[0].map(function (seg) { return seg && seg[0] ? seg[0] : ''; }).join('');
+            const parts = full.split(/\s*\[\[\[\s*PPID_SEG\s*\]\]\]\s*/i);
+            if (parts.length === phrases.length) {
+              return parts.map(function (p) { return p.trim(); });
+            }
+          } catch (e) {
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+          return null;
+        }
+
+        async function translateSingleViaGoogle(phrase, targetLang) {
+          const url =
+            'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' +
+            encodeURIComponent(targetLang) +
+            '&dt=t&q=' +
+            encodeURIComponent(phrase);
+          try {
+            const res = await fetch(url);
+            if (!res.ok) return '';
+            const json = await res.json();
+            if (Array.isArray(json) && Array.isArray(json[0])) {
+              return json[0].map(function (seg) { return seg && seg[0] ? seg[0] : ''; }).join('').trim();
+            }
+          } catch (e) {}
+          return '';
+        }
+
+        async function applyPageLanguage(lang, persist) {
+          const targetLang = LANG_META[lang] ? lang : 'id';
+          currentLang = targetLang;
+          const myJob = ++translateJobId;
+
+          if (persist) {
+            try { localStorage.setItem(LANG_STORAGE_KEY, targetLang); } catch (e) {}
+          }
+
+          updateSwitcherUI(targetLang);
+
+          const collected = collectTranslatableTargets();
+
+          // Jika kembali ke Bahasa Indonesia (default), pulihkan seluruh teks asli seketika
+          if (targetLang === 'id') {
+            isApplyingTranslation = true;
+            try {
+              collected.textTargets.forEach(function (node) {
+                if (node.__i18nOrig && node.nodeValue !== node.__i18nOrig) {
+                  node.nodeValue = node.__i18nOrig;
+                }
+              });
+              collected.attrTargets.forEach(function (item) {
+                if (item.el.getAttribute(item.attr) !== item.orig) {
+                  item.el.setAttribute(item.attr, item.orig);
+                }
+              });
+            } finally {
+              isApplyingTranslation = false;
+            }
+            if (switcherEl) switcherEl.classList.remove('is-translating');
+            return;
+          }
+
+          // Tahap 1: Terapkan terjemahan instan dari kamus & cache lokal (0 ms)
+          const pendingMap = new Map();
+          isApplyingTranslation = true;
+          try {
+            collected.textTargets.forEach(function (node) {
+              const orig = node.__i18nOrig || '';
+              const trimmed = orig.trim();
+              const hit = lookupInstantTranslation(trimmed, targetLang);
+              if (hit) {
+                node.nodeValue = preserveOuterWhitespace(orig, hit);
+              } else if (trimmed) {
+                if (!pendingMap.has(trimmed)) pendingMap.set(trimmed, []);
+                pendingMap.get(trimmed).push({ kind: 'text', node: node, orig: orig });
+              }
+            });
+
+            collected.attrTargets.forEach(function (item) {
+              const trimmed = item.orig.trim();
+              const hit = lookupInstantTranslation(trimmed, targetLang);
+              if (hit) {
+                item.el.setAttribute(item.attr, hit);
+              } else if (trimmed) {
+                if (!pendingMap.has(trimmed)) pendingMap.set(trimmed, []);
+                pendingMap.get(trimmed).push({ kind: 'attr', el: item.el, attr: item.attr, orig: item.orig });
+              }
+            });
+          } finally {
+            isApplyingTranslation = false;
+          }
+
+          const pendingKeys = Array.from(pendingMap.keys());
+          if (!pendingKeys.length) {
+            if (switcherEl) switcherEl.classList.remove('is-translating');
+            return;
+          }
+
+          // Tahap 2: Terjemahkan teks dinamis / tersisa secara berkelompok (chunk <= 1300 karakter)
+          if (switcherEl) switcherEl.classList.add('is-translating');
+
+          const chunks = [];
+          let curChunk = [];
+          let curLen = 0;
+          for (let i = 0; i < pendingKeys.length; i++) {
+            const phrase = pendingKeys[i];
+            if (curChunk.length >= 14 || (curLen + phrase.length > 1250 && curChunk.length > 0)) {
+              chunks.push(curChunk);
+              curChunk = [];
+              curLen = 0;
+            }
+            curChunk.push(phrase);
+            curLen += phrase.length + 20;
+          }
+          if (curChunk.length) chunks.push(curChunk);
+
+          let cacheUpdated = false;
+          for (let c = 0; c < chunks.length; c++) {
+            if (myJob !== translateJobId) return;
+            const batch = chunks[c];
+            let translatedList = await translateChunkViaGoogle(batch, targetLang);
+            if (myJob !== translateJobId) return;
+
+            if (!translatedList) {
+              translatedList = await Promise.all(batch.map(function (p) {
+                return translateSingleViaGoogle(p, targetLang);
+              }));
+              if (myJob !== translateJobId) return;
+            }
+
+            isApplyingTranslation = true;
+            try {
+              for (let j = 0; j < batch.length; j++) {
+                const origKey = batch[j];
+                const trText = translatedList[j];
+                if (!trText) continue;
+                trCache[targetLang + '::' + origKey] = trText;
+                cacheUpdated = true;
+
+                const targets = pendingMap.get(origKey) || [];
+                targets.forEach(function (t) {
+                  if (t.kind === 'text') {
+                    t.node.nodeValue = preserveOuterWhitespace(t.orig, trText);
+                  } else if (t.kind === 'attr') {
+                    t.el.setAttribute(t.attr, trText);
+                  }
+                });
+              }
+            } finally {
+              isApplyingTranslation = false;
+            }
+          }
+
+          if (cacheUpdated) saveTrCache();
+          if (myJob === translateJobId && switcherEl) {
+            switcherEl.classList.remove('is-translating');
+          }
+        }
+
+        // Hook untuk konten yang dimuat secara asinkron (Berita, YouTube, GPR, Spreadsheet)
+        window.__ppidRetranslateDynamic = function () {
+          if (currentLang === 'id' || isApplyingTranslation) return;
+          if (dynamicObserverTimer) clearTimeout(dynamicObserverTimer);
+          dynamicObserverTimer = setTimeout(function () {
+            if (currentLang !== 'id') applyPageLanguage(currentLang, false);
+          }, 260);
+        };
+
+        // Pantau perubahan konten dinamis di area berita, youtube, gpr, statistik, dan media
+        const dynamicRoots = ['newsGrid', 'youtubeGrid', 'gprList', 'highlightSlidesContainer', 'distQuoteText', 'otherServicesTrack', 'allServicesGrid'];
+        if (typeof MutationObserver !== 'undefined') {
+          const dynObs = new MutationObserver(function () {
+            if (currentLang !== 'id' && !isApplyingTranslation) {
+              window.__ppidRetranslateDynamic();
+            }
+          });
+          dynamicRoots.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) dynObs.observe(el, { childList: true, subtree: true });
+          });
+        }
+
+        // Interaksi klik tombol dropdown bahasa
+        if (triggerBtn && switcherEl) {
+          triggerBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const willOpen = !switcherEl.classList.contains('is-open');
+            closeAllDropdowns();
+            if (willOpen) {
+              switcherEl.classList.add('is-open');
+              triggerBtn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        }
+
+        optionBtns.forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const chosen = btn.getAttribute('data-lang-select') || 'id';
+            closeLangDropdown();
+            applyPageLanguage(chosen, true);
+          });
+        });
+
+        // Inisialisasi bahasa tersimpan (default Indonesia)
+        updateSwitcherUI(currentLang);
+        if (currentLang !== 'id') {
+          setTimeout(function () {
+            applyPageLanguage(currentLang, false);
+          }, 180);
+        }
+      })();
     })();
   </script>
 </body>
