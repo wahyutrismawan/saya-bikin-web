@@ -3265,11 +3265,21 @@
       color: var(--text-heading);
       font-size: 12.5px;
       font-weight: 700;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
       transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
     }
 
     .theme-slider-btn:hover {
       transform: translateY(-2px);
+      border-color: var(--teal-primary);
+    }
+
+    .theme-slider-btn.is-dragging {
+      cursor: grabbing;
+      transform: none;
       border-color: var(--teal-primary);
     }
 
@@ -3284,6 +3294,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 6px;
+      touch-action: none;
       transition: background 0.3s ease, border-color 0.3s ease;
     }
 
@@ -3292,7 +3303,7 @@
       border-color: #365D86;
     }
 
-    .theme-track__ico { width: 13px; height: 13px; z-index: 1; }
+    .theme-track__ico { width: 13px; height: 13px; z-index: 1; pointer-events: none; }
     .theme-track__ico--sun  { color: #D97706; }
     .theme-track__ico--moon { color: #93C5FD; }
 
@@ -3305,7 +3316,13 @@
       border-radius: 50%;
       background: #FFFFFF;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      will-change: transform;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .theme-slider-btn.is-dragging .theme-thumb {
+      transition: none;
     }
 
     html[data-theme="dark"] .theme-thumb {
@@ -3387,6 +3404,8 @@
       right: 18px;
       bottom: 140px;
       width: min(330px, calc(100vw - 32px));
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
       background: var(--surface-card);
       border: 1.5px solid var(--border-strong);
       border-radius: 20px;
@@ -3460,6 +3479,133 @@
       background: var(--navy-official);
       color: #FFFFFF;
       border-color: var(--navy-official);
+    }
+
+    .a11y-font-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 13px 10px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .a11y-font-panel.is-open {
+      display: block;
+    }
+
+    .a11y-font-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .a11y-font-panel__label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .a11y-font-panel__val {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-color);
+      color: var(--brand-title);
+    }
+
+    .a11y-font-panel__controls {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .a11y-font-step {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-color);
+      background: var(--surface-card);
+      color: var(--text-heading);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .a11y-font-step:hover {
+      background: var(--teal-primary);
+      border-color: var(--teal-primary);
+      color: #FFFFFF;
+    }
+
+    .a11y-font-range {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .a11y-font-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--teal-primary);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(16, 60, 121, 0.34);
+      cursor: grab;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .a11y-font-range::-webkit-slider-thumb:hover,
+    .a11y-font-range::-webkit-slider-thumb:active {
+      transform: scale(1.14);
+      cursor: grabbing;
+    }
+
+    .a11y-font-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--teal-primary);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(16, 60, 121, 0.34);
+      cursor: grab;
+    }
+
+    html[data-theme="dark"] .a11y-font-range::-webkit-slider-thumb {
+      background: var(--yellow-accent);
+      border-color: #0B2547;
+    }
+
+    html[data-theme="dark"] .a11y-font-range::-moz-range-thumb {
+      background: var(--yellow-accent);
+      border-color: #0B2547;
+    }
+
+    .a11y-font-panel__scale {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 38px;
     }
 
     html.a11y-grayscale { filter: grayscale(100%); }
@@ -4048,7 +4194,8 @@
       .fab-btn--survey { width: 48px; height: 48px; padding: 0; }
 
       .floating-dock { right: 12px; bottom: 14px; gap: 8px; }
-      .fab-btn--a11y { min-height: 54px; padding: 10px 14px; font-size: 13px; }
+      .fab-btn--a11y span { display: none; }
+      .fab-btn--a11y { width: 52px; height: 52px; min-height: 52px; padding: 0; }
       .fab-btn--a11y svg { width: 26px; height: 26px; }
       .fab-btn--help span { display: none; }
       .fab-btn--help { width: 48px; height: 48px; padding: 0; }
@@ -5347,12 +5494,28 @@
     </div>
     <p class="caption">Sesuaikan tampilan halaman untuk kenyamanan membaca dan ramah disabilitas.</p>
     <div class="a11y-grid">
-      <button type="button" class="a11y-opt" data-a11y="fontUp">Perbesar Teks (A+)</button>
+      <button type="button" class="a11y-opt" id="a11yFontToggleBtn" data-a11y="fontUp" aria-expanded="false" aria-controls="a11yFontPanel">Perbesar Teks (A+)</button>
       <button type="button" class="a11y-opt" data-a11y="contrast">Kontras Tinggi</button>
       <button type="button" class="a11y-opt" data-a11y="grayscale">Mode Abu-abu</button>
       <button type="button" class="a11y-opt" data-a11y="dyslexia">Ramah Disleksia</button>
       <button type="button" class="a11y-opt" data-a11y="links">Sorot Tautan</button>
       <button type="button" class="a11y-opt" data-a11y="tts">Pembaca Suara</button>
+    </div>
+    <div class="a11y-font-panel" id="a11yFontPanel" aria-hidden="true">
+      <div class="a11y-font-panel__head">
+        <label class="a11y-font-panel__label" for="a11yFontRange">Atur Ukuran Teks</label>
+        <span class="a11y-font-panel__val" id="a11yFontValue">100%</span>
+      </div>
+      <div class="a11y-font-panel__controls">
+        <button type="button" class="a11y-font-step" id="a11yFontDec" aria-label="Perkecil ukuran teks">A-</button>
+        <input type="range" class="a11y-font-range" id="a11yFontRange" min="90" max="140" step="5" value="100" aria-label="Geser untuk mengatur ukuran teks" aria-valuetext="100 persen" />
+        <button type="button" class="a11y-font-step" id="a11yFontInc" aria-label="Perbesar ukuran teks">A+</button>
+      </div>
+      <div class="a11y-font-panel__scale" aria-hidden="true">
+        <span>90%</span>
+        <span>Normal</span>
+        <span>140%</span>
+      </div>
     </div>
     <div class="a11y-tts-hint" id="a11yTtsHint">
       <strong>Pembaca Suara aktif:</strong> Arahkan kursor, klik/sentuh teks, tekan Tab, atau gulir halaman di HP untuk mendengarkan isi secara otomatis.
@@ -6280,6 +6443,7 @@
          ======================================================================= */
       const themeToggleBtn = document.getElementById('themeToggleBtn');
       const themeLabelText = document.getElementById('themeLabelText');
+      let onThemeChangedCallback = null;
 
       function applyTheme(theme, persist) {
         const nextTheme = theme === 'dark' ? 'dark' : 'light';
@@ -6294,14 +6458,141 @@
         if (persist) {
           try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch (err) {}
         }
+        if (typeof onThemeChangedCallback === 'function') {
+          onThemeChangedCallback(nextTheme);
+        }
       }
 
       applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
 
       if (themeToggleBtn) {
+        const themeThumbEl = themeToggleBtn.querySelector('.theme-thumb');
+        const MAX_SLIDE_X = 28;
+        let isDraggingTheme = false;
+        let hasDraggedTheme = false;
+        let suppressThemeClick = false;
+        let dragStartX = 0;
+        let dragBaseX = 0;
+        let dragCurrentX = 0;
+        let activePointerId = null;
+
+        function startThemeDrag(clientX, pointerId) {
+          const isDarkNow = document.documentElement.getAttribute('data-theme') === 'dark';
+          isDraggingTheme = true;
+          hasDraggedTheme = false;
+          dragStartX = clientX;
+          dragBaseX = isDarkNow ? MAX_SLIDE_X : 0;
+          dragCurrentX = dragBaseX;
+          activePointerId = pointerId !== undefined ? pointerId : null;
+        }
+
+        function moveThemeDrag(clientX) {
+          if (!isDraggingTheme) return;
+          const dx = clientX - dragStartX;
+          if (!hasDraggedTheme && Math.abs(dx) >= 5) {
+            hasDraggedTheme = true;
+            themeToggleBtn.classList.add('is-dragging');
+          }
+          if (hasDraggedTheme) {
+            dragCurrentX = Math.max(0, Math.min(MAX_SLIDE_X, dragBaseX + dx));
+            if (themeThumbEl) {
+              themeThumbEl.style.transform = 'translateX(' + dragCurrentX.toFixed(1) + 'px)';
+            }
+            if (themeLabelText) {
+              themeLabelText.textContent = dragCurrentX >= MAX_SLIDE_X / 2 ? 'Gelap' : 'Terang';
+            }
+          }
+        }
+
+        function finishThemeDrag(clientX, isCancelled) {
+          if (!isDraggingTheme) return;
+          const dx = typeof clientX === 'number' ? (clientX - dragStartX) : (dragCurrentX - dragBaseX);
+          const wasDragged = hasDraggedTheme;
+          isDraggingTheme = false;
+          hasDraggedTheme = false;
+          activePointerId = null;
+
+          themeToggleBtn.classList.remove('is-dragging');
+          if (themeThumbEl) themeThumbEl.style.transform = '';
+
+          if (wasDragged) {
+            suppressThemeClick = true;
+            setTimeout(function () { suppressThemeClick = false; }, 120);
+
+            if (isCancelled) {
+              applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
+              return;
+            }
+
+            const isDarkNow = document.documentElement.getAttribute('data-theme') === 'dark';
+            let targetTheme;
+            if (!isDarkNow && dx >= 10 && dragCurrentX >= 8) {
+              targetTheme = 'dark';
+            } else if (isDarkNow && dx <= -10 && dragCurrentX <= MAX_SLIDE_X - 8) {
+              targetTheme = 'light';
+            } else {
+              targetTheme = dragCurrentX >= MAX_SLIDE_X / 2 ? 'dark' : 'light';
+            }
+            applyTheme(targetTheme, true);
+          }
+        }
+
+        if (window.PointerEvent) {
+          themeToggleBtn.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            startThemeDrag(e.clientX, e.pointerId);
+            try { themeToggleBtn.setPointerCapture(e.pointerId); } catch (err) {}
+          });
+
+          themeToggleBtn.addEventListener('pointermove', function (e) {
+            if (!isDraggingTheme || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+            moveThemeDrag(e.clientX);
+          });
+
+          themeToggleBtn.addEventListener('pointerup', function (e) {
+            if (!isDraggingTheme || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+            try { themeToggleBtn.releasePointerCapture(e.pointerId); } catch (err) {}
+            finishThemeDrag(e.clientX, false);
+          });
+
+          themeToggleBtn.addEventListener('pointercancel', function (e) {
+            if (!isDraggingTheme || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+            try { themeToggleBtn.releasePointerCapture(e.pointerId); } catch (err) {}
+            finishThemeDrag(e.clientX, true);
+          });
+        } else {
+          themeToggleBtn.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches.length) startThemeDrag(e.touches[0].clientX);
+          }, { passive: true });
+          themeToggleBtn.addEventListener('touchmove', function (e) {
+            if (e.touches && e.touches.length) moveThemeDrag(e.touches[0].clientX);
+          }, { passive: true });
+          themeToggleBtn.addEventListener('touchend', function (e) {
+            const x = e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientX : dragCurrentX;
+            finishThemeDrag(x, false);
+          });
+          themeToggleBtn.addEventListener('touchcancel', function () {
+            finishThemeDrag(dragStartX, true);
+          });
+        }
+
         themeToggleBtn.addEventListener('click', function () {
+          if (suppressThemeClick) {
+            suppressThemeClick = false;
+            return;
+          }
           const current = document.documentElement.getAttribute('data-theme');
           applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
+
+        themeToggleBtn.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            applyTheme('dark', true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            applyTheme('light', true);
+          }
         });
       }
 
@@ -7659,13 +7950,20 @@
       const ttsStatusLabel = document.getElementById('ttsStatusLabel');
       const ttsQuickStopBtn = document.getElementById('ttsQuickStopBtn');
       const a11yTtsHint = document.getElementById('a11yTtsHint');
+      const a11yFontToggleBtn = document.getElementById('a11yFontToggleBtn');
+      const a11yFontPanel = document.getElementById('a11yFontPanel');
+      const a11yFontRange = document.getElementById('a11yFontRange');
+      const a11yFontValue = document.getElementById('a11yFontValue');
+      const a11yFontDec = document.getElementById('a11yFontDec');
+      const a11yFontInc = document.getElementById('a11yFontInc');
+      let isFontPanelOpen = false;
 
       const a11yState = { fontScale: 1, contrast: false, grayscale: false, dyslexia: false, links: false, tts: false };
 
       try {
         const savedA11y = JSON.parse(localStorage.getItem(A11Y_STORAGE_KEY) || 'null');
         if (savedA11y && typeof savedA11y === 'object') {
-          if (typeof savedA11y.fontScale === 'number' && savedA11y.fontScale >= 1 && savedA11y.fontScale <= 1.2) {
+          if (typeof savedA11y.fontScale === 'number' && savedA11y.fontScale >= 0.9 && savedA11y.fontScale <= 1.4) {
             a11yState.fontScale = savedA11y.fontScale;
           }
           ['contrast', 'grayscale', 'dyslexia', 'links', 'tts'].forEach(function (k) {
@@ -8017,6 +8315,34 @@
         }
       });
 
+      function syncFontSliderUI() {
+        const pct = Math.round(a11yState.fontScale * 100);
+        if (a11yFontValue) a11yFontValue.textContent = pct + '%';
+        if (a11yFontRange) {
+          a11yFontRange.value = String(pct);
+          a11yFontRange.setAttribute('aria-valuetext', pct + ' persen');
+          const minV = Number(a11yFontRange.min) || 90;
+          const maxV = Number(a11yFontRange.max) || 140;
+          const fillPct = Math.max(0, Math.min(100, ((pct - minV) / (maxV - minV)) * 100));
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const activeColor = isDark ? '#E6C66A' : '#103C79';
+          a11yFontRange.style.background =
+            'linear-gradient(to right, ' + activeColor + ' 0%, ' + activeColor + ' ' + fillPct + '%, var(--border-strong) ' + fillPct + '%, var(--border-strong) 100%)';
+        }
+        if (a11yFontPanel) {
+          a11yFontPanel.classList.toggle('is-open', isFontPanelOpen);
+          a11yFontPanel.setAttribute('aria-hidden', isFontPanelOpen ? 'false' : 'true');
+        }
+        if (a11yFontToggleBtn) {
+          a11yFontToggleBtn.setAttribute('aria-expanded', isFontPanelOpen ? 'true' : 'false');
+          a11yFontToggleBtn.textContent = pct !== 100 ? ('Ukuran Teks (' + pct + '%)') : 'Perbesar Teks (A+)';
+        }
+      }
+
+      onThemeChangedCallback = function () {
+        syncFontSliderUI();
+      };
+
       function applyA11y() {
         const html = document.documentElement;
         html.style.setProperty('--font-scale', String(a11yState.fontScale));
@@ -8028,9 +8354,11 @@
         if (ttsStatusPill) ttsStatusPill.classList.toggle('is-active', a11yState.tts);
         if (a11yTtsHint) a11yTtsHint.classList.toggle('is-show', a11yState.tts);
 
+        syncFontSliderUI();
+
         document.querySelectorAll('[data-a11y]').forEach(function (btn) {
           const k = btn.getAttribute('data-a11y');
-          if (k === 'fontUp') btn.classList.toggle('is-active', a11yState.fontScale > 1);
+          if (k === 'fontUp') btn.classList.toggle('is-active', a11yState.fontScale !== 1 || isFontPanelOpen);
           else if (k !== 'reset') btn.classList.toggle('is-active', Boolean(a11yState[k]));
         });
 
@@ -8048,11 +8376,42 @@
         });
       }
 
+      function setFontScalePercent(pct) {
+        const clamped = Math.max(90, Math.min(140, Math.round(Number(pct) || 100)));
+        a11yState.fontScale = Number((clamped / 100).toFixed(2));
+        applyA11y();
+      }
+
+      if (a11yFontRange) {
+        a11yFontRange.addEventListener('input', function () {
+          setFontScalePercent(a11yFontRange.value);
+        });
+      }
+
+      if (a11yFontDec) {
+        a11yFontDec.addEventListener('click', function () {
+          const curPct = Math.round(a11yState.fontScale * 100);
+          setFontScalePercent(curPct - 5);
+        });
+      }
+
+      if (a11yFontInc) {
+        a11yFontInc.addEventListener('click', function () {
+          const curPct = Math.round(a11yState.fontScale * 100);
+          setFontScalePercent(curPct + 5);
+        });
+      }
+
       document.querySelectorAll('[data-a11y]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           const action = btn.getAttribute('data-a11y');
           if (action === 'fontUp') {
-            a11yState.fontScale = a11yState.fontScale >= 1.2 ? 1 : Number((a11yState.fontScale + 0.1).toFixed(1));
+            isFontPanelOpen = !isFontPanelOpen;
+            applyA11y();
+            if (isFontPanelOpen && a11yFontRange) {
+              try { a11yFontRange.focus(); } catch (err) {}
+            }
+            return;
           } else if (action === 'tts') {
             a11yState.tts = !a11yState.tts;
             lastHoveredTarget = null;
@@ -8074,6 +8433,7 @@
             a11yState.dyslexia = false;
             a11yState.links = false;
             a11yState.tts = false;
+            isFontPanelOpen = false;
             lastHoveredTarget = null;
             lastScrollTarget = null;
             stopSpeech(true);
