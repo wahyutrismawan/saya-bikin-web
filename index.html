@@ -8470,7 +8470,7 @@
         }
       }
 
-      handleDirectSurveyLink();
+      window.setTimeout(handleDirectSurveyLink, 0);
       window.addEventListener('hashchange', handleDirectSurveyLink);
 
       /* =======================================================================
@@ -8689,10 +8689,14 @@
       const a11yCloseBtn = document.getElementById('a11yCloseBtn');
 
       function closeFloatingPanels() {
-        if (helpPopover) helpPopover.classList.remove('is-open');
-        if (helpToggleBtn) helpToggleBtn.setAttribute('aria-expanded', 'false');
-        if (a11yDrawer) a11yDrawer.classList.remove('is-open');
-        if (a11yToggleBtn) a11yToggleBtn.setAttribute('aria-expanded', 'false');
+        const hp = document.getElementById('helpPopover');
+        const htb = document.getElementById('helpToggleBtn');
+        const ad = document.getElementById('a11yDrawer');
+        const atb = document.getElementById('a11yToggleBtn');
+        if (hp) hp.classList.remove('is-open');
+        if (htb) htb.setAttribute('aria-expanded', 'false');
+        if (ad) ad.classList.remove('is-open');
+        if (atb) atb.setAttribute('aria-expanded', 'false');
       }
 
       if (helpToggleBtn && helpPopover) {
