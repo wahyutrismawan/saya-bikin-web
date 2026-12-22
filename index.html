@@ -5912,13 +5912,57 @@
         });
       }
 
+      function raceLoadableImages(urls, timeoutMs) {
+        return new Promise(function (resolve) {
+          const list = (urls || []).filter(Boolean);
+          if (!list.length) { resolve(''); return; }
+          let settled = false;
+          let remaining = list.length;
+
+          list.forEach(function (u) {
+            canLoadImage(u, timeoutMs || 13000).then(function (ok) {
+              if (settled) return;
+              if (ok) {
+                settled = true;
+                resolve(u);
+                return;
+              }
+              remaining--;
+              if (remaining <= 0) {
+                settled = true;
+                resolve('');
+              }
+            });
+          });
+        });
+      }
+
       async function resolveBestImageUrl(rawUrl, maxWidth, timeoutMs) {
         const candidates = buildImageCandidates(rawUrl, maxWidth || 1200);
-        for (let i = 0; i < candidates.length; i++) {
-          const waitMs = i === candidates.length - 1 ? Math.min(timeoutMs || 7000, 5500) : (timeoutMs || 7500);
-          if (await canLoadImage(candidates[i], waitMs)) {
-            return candidates[i];
+        if (!candidates.length) return '';
+
+        const cdnUrls = candidates.filter(function (u) { return /wsrv\.nl|i0\.wp\.com/i.test(u); });
+        const directUrls = candidates.filter(function (u) { return !/wsrv\.nl|i0\.wp\.com/i.test(u); });
+        const isKemnakerImg = /(?:^|\/\/)[^\/]*kemnaker\.go\.id(?:\/|$)/i.test(normalizeImageUrl(rawUrl));
+
+        // Di luar domain *.kemnaker.go.id (mis. vercel.app): balap CDN publik secara paralel agar cepat & bebas blokir Local Network Access
+        if (!IS_KEMNAKER_HOST && isKemnakerImg && cdnUrls.length) {
+          const cdnWinner = await raceLoadableImages(cdnUrls, timeoutMs || 14000);
+          if (cdnWinner) return cdnWinner;
+          if (directUrls.length) {
+            return await raceLoadableImages(directUrls, 5000);
           }
+          return '';
+        }
+
+        // Di domain resmi *.kemnaker.go.id atau gambar non-Kemnaker: coba langsung dulu, lalu balap CDN cadangan
+        for (let i = 0; i < directUrls.length; i++) {
+          if (await canLoadImage(directUrls[i], Math.min(timeoutMs || 8000, 7500))) {
+            return directUrls[i];
+          }
+        }
+        if (cdnUrls.length) {
+          return await raceLoadableImages(cdnUrls, timeoutMs || 13000);
         }
         return '';
       }
@@ -8296,7 +8340,7 @@
 
       syncAllSpreadsheetData();
       /* Auto-Update 4 Berita Terbaru langsung dari https://kemnaker.go.id/news/all
-         Logika: tetap tampilkan skeleton loading sampai berita live & seluruh fotonya termuat (bebas CORS, tanpa berita lama/gambar kosong) */
+         Logika: tetap tampilkan skeleton loading sampai 4 berita live & seluruh fotonya termuat (bebas CORS, tanpa berita lama/gambar kosong) */
       async function syncLiveKemnakerNews() {
         const newsGridEl = document.getElementById('newsGrid');
         const loadingWrap = document.getElementById('newsLoadingWrap');
@@ -8305,12 +8349,13 @@
 
         const LIMIT = 4;
         const TARGET_URL = PORTAL_URLS.newsAll || 'https://kemnaker.go.id/news/all';
+        const SECONDARY_FEED_URL = 'https://kemnaker.go.id/news/popular/all';
         const BULAN_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-        const KNOWN_CATS = [
+        const SPECIFIC_CATS = [
           'PHI - JSK', 'PHI-JSK', 'PHI & JSK', 'PHI & Jamsos',
           'Binalavotas', 'Binwasnaker & K3', 'Binwasnaker', 'Binapenta & PKK',
           'Binapenta', 'Barenbang', 'Sekretariat Jenderal',
-          'Inspektorat Jenderal', 'Kementerian', 'Siaran Pers'
+          'Inspektorat Jenderal', 'Siaran Pers'
         ];
 
         function setLoadingStatus(msg) {
@@ -8352,7 +8397,7 @@
 
         async function fetchTextTimeout(url, ms) {
           const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 12000) : null;
+          const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 14000) : null;
           try {
             const res = await fetch(url, ctrl ? { signal: ctrl.signal } : {});
             if (!res.ok) return '';
@@ -8367,7 +8412,7 @@
         async function resolveLoadableImage(rawUrl) {
           const cleanUrl = normalizeImageUrl(rawUrl);
           if (!cleanUrl || isNoiseImageUrl(cleanUrl)) return '';
-          return await resolveBestImageUrl(cleanUrl, 720, 7500);
+          return await resolveBestImageUrl(cleanUrl, 720, 14000);
         }
 
         function normalizeNewsSlug(link) {
@@ -8388,12 +8433,14 @@
           const slugPart = (String(link).split('/news/detail/')[1] || '').split(/[?#]/)[0].replace(/\/+$/, '');
           let decoded = slugPart;
           try { decoded = decodeURIComponent(slugPart); } catch (e) {}
-          const lowerWords = { dan: 1, di: 1, ke: 1, dari: 1, untuk: 1, pada: 1, yang: 1, kepada: 1, dalam: 1, dengan: 1, oleh: 1, serta: 1 };
-          const upperWords = {
+          const lowerWords = { dan: 1, di: 1, ke: 1, dari: 1, untuk: 1, pada: 1, yang: 1, kepada: 1, dalam: 1, dengan: 1, oleh: 1, serta: 1, soal: 1 };
+          const specialWords = {
             uu: 'UU', k3: 'K3', bsu: 'BSU', bmn: 'BMN', sdm: 'SDM', ri: 'RI', tka: 'TKA',
             wlkp: 'WLKP', ppid: 'PPID', upt: 'UPT', asn: 'ASN', phk: 'PHK', umk: 'UMK',
             ump: 'UMP', thr: 'THR', umkm: 'UMKM', pt: 'PT', pmi: 'PMI', jkp: 'JKP',
-            bpjs: 'BPJS', bumn: 'BUMN', blk: 'BLK', lpk: 'LPK', dki: 'DKI'
+            bpjs: 'BPJS', bumn: 'BUMN', blk: 'BLK', lpk: 'LPK', dki: 'DKI', p3hki: 'P3HKI',
+            maganghub: 'MagangHub', siapkerja: 'SIAPkerja', karirhub: 'Karirhub', skillhub: 'Skillhub',
+            kemnaker: 'Kemnaker', menaker: 'Menaker', sekjen: 'Sekjen', pemkot: 'Pemkot'
           };
           return decoded
             .replace(/[-_]+/g, ' ')
@@ -8401,24 +8448,42 @@
             .split(/\s+/)
             .map(function (w, idx) {
               const lw = w.toLowerCase();
-              if (upperWords[lw]) return upperWords[lw];
+              if (specialWords[lw]) return specialWords[lw];
+              if (/^rp\d/i.test(lw)) return 'Rp' + lw.slice(2);
               if (idx > 0 && lowerWords[lw]) return lw;
               return lw.charAt(0).toUpperCase() + lw.slice(1);
             })
             .join(' ');
         }
 
+        function findClosestCat(text, catList) {
+          const low = String(text || '').toLowerCase();
+          let bestCat = '';
+          let bestPos = -1;
+          for (let i = 0; i < catList.length; i++) {
+            const pos = low.lastIndexOf(catList[i].toLowerCase());
+            if (pos > bestPos) {
+              bestPos = pos;
+              bestCat = catList[i];
+            }
+          }
+          return bestCat;
+        }
+
         function detectCategorySafe(primaryText, fallbackText) {
-          const pLow = String(primaryText || '').toLowerCase();
-          for (let i = 0; i < KNOWN_CATS.length; i++) {
-            if (pLow.indexOf(KNOWN_CATS[i].toLowerCase()) !== -1) return KNOWN_CATS[i];
-          }
-          const fLow = String(fallbackText || '').toLowerCase();
-          const hits = [];
-          for (let i = 0; i < KNOWN_CATS.length; i++) {
-            if (fLow.indexOf(KNOWN_CATS[i].toLowerCase()) !== -1) hits.push(KNOWN_CATS[i]);
-          }
-          return hits.length === 1 ? hits[0] : 'Kemnaker';
+          const pHit = findClosestCat(primaryText, SPECIFIC_CATS);
+          if (pHit) return pHit;
+
+          // Ambil potongan terdekat sebelum tautan (tanpa mencampur teks deskripsi header halaman)
+          const nearBack = String(fallbackText || '').slice(-260);
+          const nearHit = findClosestCat(nearBack, SPECIFIC_CATS);
+          if (nearHit) return nearHit;
+
+          const fHit = findClosestCat(fallbackText, SPECIFIC_CATS);
+          if (fHit) return fHit;
+
+          if (/kementerian ketenagakerjaan/i.test(primaryText || '')) return 'Kemnaker';
+          return 'Kemnaker';
         }
 
         function isNoiseImageUrl(url) {
@@ -8533,7 +8598,7 @@
 
           for (let i = 0; i < matches.length; i++) {
             const cur = matches[i];
-            const backSpan = i === 0 ? 520 : 380;
+            const backSpan = 1200;
             const prevEnd = i > 0 ? matches[i - 1].end : Math.max(0, cur.start - backSpan);
             const nextStart = i + 1 < matches.length ? matches[i + 1].start : Math.min(mdText.length, cur.end + 180);
 
@@ -8545,6 +8610,13 @@
             const dateObj = formatNewsDate(dateMatch ? dateMatch[1] : '');
 
             if (dateMatch) rawLabel = rawLabel.replace(dateMatch[0], '').trim();
+            // Bersihkan prefix kategori atau nama hari yang menempel di judul
+            for (let c = 0; c < SPECIFIC_CATS.length; c++) {
+              const catRe = new RegExp('^' + SPECIFIC_CATS[c].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s•|:-]*', 'i');
+              rawLabel = rawLabel.replace(catRe, '').trim();
+            }
+            rawLabel = rawLabel.replace(/^(?:Senin|Selasa|Rabu|Kamis|Jumat|Jum'at|Sabtu|Minggu),?\s*/i, '').trim();
+
             if (rawLabel.length < 12 || /^baca\b|^selengkapnya\b/i.test(rawLabel)) {
               rawLabel = titleFromSlug(cur.link);
             }
@@ -8563,15 +8635,34 @@
               link: cur.link
             });
           }
-          return items.slice(0, 8);
+          return items.slice(0, 10);
+        }
+
+        async function fetchNewsCandidatesMerged() {
+          const merged = [];
+          const primaryMd = await fetchTextTimeout('https://r.jina.ai/' + TARGET_URL, 15000);
+          parseKemnakerMarkdown(primaryMd).forEach(function (it) {
+            upsertUniqueNews(merged, it);
+          });
+
+          const readyWithImg = merged.filter(function (it) { return Boolean(it.img); }).length;
+          if (merged.length < LIMIT || readyWithImg < LIMIT) {
+            await delay(350);
+            const secondaryMd = await fetchTextTimeout('https://r.jina.ai/' + SECONDARY_FEED_URL, 15000);
+            parseKemnakerMarkdown(secondaryMd).forEach(function (it) {
+              upsertUniqueNews(merged, it);
+            });
+          }
+
+          return merged.slice(0, 8);
         }
 
         async function fetchDetailMetaViaJina(articleUrl) {
           if (!articleUrl) return { img: '', cat: '' };
-          const detailMd = await fetchTextTimeout('https://r.jina.ai/' + articleUrl, 10000);
+          const detailMd = await fetchTextTimeout('https://r.jina.ai/' + articleUrl, 12000);
           if (!detailMd) return { img: '', cat: '' };
 
-          const detectedCat = detectCategorySafe(detailMd.slice(0, 2000), '');
+          const detectedCat = detectCategorySafe(detailMd.slice(0, 2200), '');
           const imgs = extractImagesFromText(detailMd);
 
           for (let i = 0; i < Math.min(imgs.length, 3); i++) {
@@ -8583,42 +8674,66 @@
           return { img: '', cat: detectedCat };
         }
 
+        const resolvedBySlug = {};
+
         async function resolveReadyNewsItems(candidates) {
-          const pool = candidates.slice(0, 6);
-          let detailQuota = 2; // Maksimal 2 panggilan detail paralel agar cepat & tidak terkena batas proxy
+          const pool = candidates.slice(0, 8);
 
-          const checked = await Promise.all(pool.map(async function (item) {
-            if (!item || !item.link) return null;
-
-            // 1. Jika foto sudah ada dari /news/all, langsung uji muat tanpa menembak halaman detail
+          // Tahap 1: uji muat foto langsung (via CDN publik/langsung) untuk 4 berita teratas secara paralel
+          const firstBatch = pool.slice(0, LIMIT);
+          await Promise.all(firstBatch.map(async function (item) {
+            if (!item || !item.link) return;
+            const slug = normalizeNewsSlug(item.link);
+            if (resolvedBySlug[slug]) return;
             if (item.img && !isNoiseImageUrl(item.img)) {
-              const directLoaded = await resolveLoadableImage(item.img);
-              if (directLoaded) {
-                item.img = directLoaded;
-                return item;
+              const loaded = await resolveLoadableImage(item.img);
+              if (loaded) {
+                resolvedBySlug[slug] = Object.assign({}, item, { img: loaded });
               }
             }
-
-            // 2. Hanya ambil halaman detail bila foto belum tertangkap di /news/all (misalnya kartu headline 1)
-            if (detailQuota > 0) {
-              detailQuota--;
-              const detailMeta = await fetchDetailMetaViaJina(item.link);
-              if (detailMeta.img) {
-                item.img = detailMeta.img;
-                if (item.cat === 'Kemnaker' && detailMeta.cat && detailMeta.cat !== 'Kemnaker') {
-                  item.cat = detailMeta.cat;
-                }
-                return item;
-              }
-            }
-
-            return null;
           }));
+
+          // Tahap 2: jika masih kurang dari 4, coba kandidat cadangan (indeks 4..7) yang sudah punya foto
+          let currentReadyCount = pool.filter(function (it) { return Boolean(resolvedBySlug[normalizeNewsSlug(it.link)]); }).length;
+          if (currentReadyCount < LIMIT && pool.length > LIMIT) {
+            await Promise.all(pool.slice(LIMIT).map(async function (item) {
+              if (!item || !item.link) return;
+              const slug = normalizeNewsSlug(item.link);
+              if (resolvedBySlug[slug]) return;
+              if (item.img && !isNoiseImageUrl(item.img)) {
+                const loaded = await resolveLoadableImage(item.img);
+                if (loaded) {
+                  resolvedBySlug[slug] = Object.assign({}, item, { img: loaded });
+                }
+              }
+            }));
+          }
+
+          // Tahap 3: ambil halaman detail secara berurutan (berjeda 350ms agar bebas limit r.jina.ai) hanya untuk item yang fotonya belum termuat
+          let detailCalls = 0;
+          for (let i = 0; i < pool.length && detailCalls < LIMIT; i++) {
+            const readyNow = pool.filter(function (it) { return Boolean(resolvedBySlug[normalizeNewsSlug(it.link)]); }).length;
+            if (readyNow >= LIMIT) break;
+
+            const item = pool[i];
+            if (!item || !item.link) continue;
+            const slug = normalizeNewsSlug(item.link);
+            if (resolvedBySlug[slug]) continue;
+
+            if (detailCalls > 0) await delay(350);
+            detailCalls++;
+            const detailMeta = await fetchDetailMetaViaJina(item.link);
+            if (detailMeta.img) {
+              const mergedCat = (item.cat === 'Kemnaker' && detailMeta.cat && detailMeta.cat !== 'Kemnaker') ? detailMeta.cat : item.cat;
+              resolvedBySlug[slug] = Object.assign({}, item, { img: detailMeta.img, cat: mergedCat });
+            }
+          }
 
           const ready = [];
           const usedImgs = new Set();
-          for (let i = 0; i < checked.length && ready.length < LIMIT; i++) {
-            const it = checked[i];
+          for (let i = 0; i < pool.length && ready.length < LIMIT; i++) {
+            const slug = normalizeNewsSlug(pool[i].link);
+            const it = resolvedBySlug[slug];
             if (it && it.img && !usedImgs.has(it.img)) {
               usedImgs.add(it.img);
               ready.push(it);
@@ -8655,6 +8770,7 @@
         }
 
         let newsLoaded = false;
+        let lastBestItems = [];
 
         async function runNewsSyncCycle() {
           if (newsLoaded) return true;
@@ -8663,18 +8779,20 @@
           for (let attempt = 1; attempt <= MAX_ATTEMPTS && !newsLoaded; attempt++) {
             setLoadingStatus(
               attempt === 1
-                ? 'Sedang memuat berita terbaru…'
-                : 'Menyinkronkan berita & foto terbaru (percobaan ' + attempt + ')…'
+                ? 'Sedang memuat 4 berita terbaru…'
+                : 'Melengkapi berita & foto terbaru (percobaan ' + attempt + ')…'
             );
 
             try {
-              const renderedMd = await fetchTextTimeout('https://r.jina.ai/' + TARGET_URL, 14000);
-              const candidates = parseKemnakerMarkdown(renderedMd);
-
+              const candidates = await fetchNewsCandidatesMerged();
               if (candidates.length) {
                 setLoadingStatus('Memuat foto berita terbaru…');
                 const readyItems = await resolveReadyNewsItems(candidates);
-                if (readyItems.length) {
+                if (readyItems.length > lastBestItems.length) {
+                  lastBestItems = readyItems;
+                }
+                const targetCount = Math.min(LIMIT, candidates.length);
+                if (readyItems.length >= targetCount) {
                   newsLoaded = true;
                   renderNewsCards(readyItems);
                   if (loadingWrap) loadingWrap.classList.add('is-hidden');
@@ -8684,9 +8802,17 @@
             } catch (err) {}
 
             if (!newsLoaded && attempt < MAX_ATTEMPTS) {
-              setLoadingStatus('Menunggu koneksi untuk memuat berita & foto terbaru…');
-              await delay(2000 * attempt);
+              setLoadingStatus('Menyinkronkan sisa foto berita terbaru…');
+              await delay(1800 * attempt);
             }
+          }
+
+          // Jika setelah seluruh percobaan ada berita yang sudah lulus verifikasi foto, tetap tampilkan agar halaman tidak kosong
+          if (!newsLoaded && lastBestItems.length) {
+            newsLoaded = true;
+            renderNewsCards(lastBestItems);
+            if (loadingWrap) loadingWrap.classList.add('is-hidden');
+            return true;
           }
 
           if (!newsLoaded) {
