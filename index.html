@@ -7867,6 +7867,14 @@
           const frame = document.getElementById('videoModalFrame');
           if (frame) frame.src = '';
         }
+        if (modal.id === 'modalSurvey') {
+          const curHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+          if (['skm', 'survei', 'survey', 'ikm', 'indeks-ikm'].indexOf(curHash) !== -1) {
+            try {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+            } catch (err) {}
+          }
+        }
         const anyOpen = document.querySelector('.modal-backdrop.is-open');
         if (!anyOpen) document.body.style.overflow = '';
       }
@@ -8423,6 +8431,47 @@
           }
         });
       }
+
+      /* Deep-Link Langsung ke Popup SKM (?skm / ?survei / #skm / #survei / #ikm) */
+      function handleDirectSurveyLink() {
+        const hash = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+        const params = new URLSearchParams(window.location.search || '');
+        const modalParam = (params.get('modal') || params.get('open') || '').trim().toLowerCase();
+        const skmParam = params.has('skm') ? (params.get('skm') || '1').trim().toLowerCase() : '';
+        const surveiParam = (params.has('survei') || params.has('survey'))
+          ? (params.get('survei') || params.get('survey') || '1').trim().toLowerCase()
+          : '';
+        const ikmParam = params.has('ikm');
+
+        const openOnIkm =
+          hash === 'ikm' ||
+          hash === 'indeks-ikm' ||
+          modalParam === 'ikm' ||
+          skmParam === 'ikm' ||
+          surveiParam === 'ikm' ||
+          ikmParam;
+
+        const openOnForm =
+          hash === 'skm' ||
+          hash === 'survei' ||
+          hash === 'survey' ||
+          modalParam === 'skm' ||
+          modalParam === 'survei' ||
+          modalParam === 'survey' ||
+          Boolean(skmParam) ||
+          Boolean(surveiParam);
+
+        if (openOnIkm) {
+          openModal('modalSurvey');
+          switchSkmTab('ikm', false);
+        } else if (openOnForm) {
+          openModal('modalSurvey');
+          switchSkmTab('identitas', true);
+        }
+      }
+
+      handleDirectSurveyLink();
+      window.addEventListener('hashchange', handleDirectSurveyLink);
 
       /* =======================================================================
          14. POPUP LOGIN SIAPKERJA (RINGKAS — TANPA KOLOM SAPAAN & TAB BARU)
